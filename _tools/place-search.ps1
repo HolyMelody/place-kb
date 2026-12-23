@@ -26,7 +26,7 @@ if (-not (Test-Path -LiteralPath $Root)) { Write-Output "库根不存在：$Root
 $terms = @($Query -split '\s+' | Where-Object { $_ })
 
 $files = Get-ChildItem -LiteralPath $Root -Recurse -File -Filter *.md -ErrorAction SilentlyContinue |
-    Where-Object { $_.FullName -notmatch '\\(_tmp|_skill|\.git)\\' }
+    Where-Object { $_.FullName -notmatch '\\(_tmp|_skill|_bak|\.git)\\' }
 
 $hits = New-Object System.Collections.ArrayList
 

@@ -43,10 +43,13 @@ section{margin-bottom:64px}
 .band .d{font-size:14px;color:var(--ink2);line-height:1.9;margin-top:12px}
 .band .d span{display:block}
 table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14.5px}
+.tscroll{overflow-x:auto;margin:20px 0;-webkit-overflow-scrolling:touch}
+.tscroll table{margin:0;font-size:13.5px}
+.tscroll th,.tscroll td{padding:9px 8px}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-weight:600;color:var(--ink3);font-size:12.5px;letter-spacing:.06em}
 td:first-child{white-space:nowrap;color:var(--ink3)}
-.villages{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:24px 0}
+.villages{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;margin:24px 0}
 details{background:var(--card);border:1px solid var(--line);padding:0}
 details[open]{border-color:var(--accent)}
 summary{padding:16px 18px;cursor:pointer;font-weight:600;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -205,13 +208,43 @@ nav a.active{background:#efe9dc;color:#23201c;font-weight:600}
 <!-- 五、八个村级单位 -->
 <section>
 <h2>五、八个村级单位，各自的地</h2>
-<p class="sub" style="margin-bottom:24px">点开看各村的海拔带与主产。数据到村一级，再往下（自然村级）目前没有。</p>
+<p class="sub" style="margin-bottom:24px">先看总表，再点开各村。注意：下面这些数<strong>年份从 2009 到 2026 不等</strong>，只能当结构用，不能当现状用。</p>
+
+<h3>先分清"村"是哪一层</h3>
+<p>宾居有 8 个村级单位、60 个自然村、122 个村民小组。三个层级都能被随口叫做"村"，报出来的数能差几十倍。</p>
+<table>
+<tr><th>说法</th><th>指什么</th><th>宾居有多少</th></tr>
+<tr><td>行政村（村级单位）</td><td>有村委会或社区居委会、有公章、有集体资产</td><td>8 个</td></tr>
+<tr><td>自然村</td><td>一个聚落，可能只有一个村民小组</td><td>60 个</td></tr>
+<tr><td>村民小组（居民小组）</td><td>最末一级，有小组长、有集体土地</td><td>122 个</td></tr>
+</table>
+<p class="note">问别人数之前先问一句<b>"你说的村是行政村还是自然村"</b>。"清河村 6427 人"说的是整个社区；"温官营村"其实只是清河社区下面的一个村民小组。这一层不弄清，后面所有数都会串。</p>
+
+<h3>八个单位总表</h3>
+<p style="font-size:13px;color:var(--ink3);margin-bottom:-6px">按面积从大到小排。手机屏上表格可左右滑动。</p>
+<div class="tscroll">
+<table>
+<tr><th>村级单位</th><th>面积</th><th>海拔</th><th>小组</th><th>人</th><th>年份</th></tr>
+<tr><td>乌龙坝村</td><td>58.36 km²</td><td>2580 m</td><td>9</td><td>2549</td><td>2024</td></tr>
+<tr><td>毘（毗）村</td><td>16.5 km²</td><td>未取得</td><td>14</td><td>3821</td><td>2014</td></tr>
+<tr><td>杨官村</td><td>15.12 km²</td><td>1510 m</td><td>16</td><td>6062</td><td>2014</td></tr>
+<tr><td>石马村</td><td>11.33 km²</td><td>1510 m</td><td>14</td><td>5040</td><td>2014</td></tr>
+<tr><td>龙泉村</td><td>10.08 km²</td><td>1530 m</td><td>16</td><td>5295</td><td>2014</td></tr>
+<tr><td>龙口村</td><td>3.29 km²</td><td>1560 m</td><td>11</td><td>3215</td><td>2009</td></tr>
+<tr><td>清河社区</td><td>未取得</td><td>—</td><td>29</td><td>6427</td><td>2025</td></tr>
+<tr><td>宾居社区</td><td>未取得</td><td>1540 m</td><td>未取得</td><td>5256</td><td>2026</td></tr>
+</table>
+</div>
+<p class="note">「毘村」政府网写<b>毘</b>，地图和旧资料多写<b>毗</b>，是同一个村，检索时两种都要试。人口最少的乌龙坝 2549 人，最多的清河 6427 人，差 2.5 倍；面积乌龙坝 58.36 km² 占全镇 37%，龙口只有 3.29 km²，差 17 倍。所以<b>"宾居平均"没有意义</b>——一个山区村的 2549 人和一个坝区社区的 6427 人，从产业到办事半径全不是一回事。</p>
+<p class="note">海拔上只有乌龙坝（2580 米）是真正离群的，其余 7 个全挤在 <b>1510—1560 米</b>这 50 米区间里。"半山区自然村"确实存在（干海子、白土坡、沙小、水常），但它们是<b>嵌在坝区村委会里的高海拔小块</b>，不是独立的山区行政村。所以宾居不是"坝区村 + 山区村"两分，而是"7 个坝区单位 + 1 个山区村，坝区单位内部再分海拔"。</p>
 
 <div class="villages">
 <details open>
 <summary>宾居社区<span class="tag">集镇 · 坝区</span></summary>
 <div class="body">
-<p>镇政府驻地，宾居街 41 号。越析广场在此，州城⇌下关专线停靠。全镇商贸、政务、医疗、教育的集中地。</p>
+<p><strong>5256 人（2026 口径）。</strong>面积、小组数、户数未取得。</p>
+<p>镇政府驻地，宾居街 41 号。越析广场在此，州城⇌下关专线停靠。全镇商贸、政务、医疗、教育的集中地。宾居街本身是<strong>中国传统村落</strong>（五部委公布）。</p>
+<p>除集镇街区外，社区还有半山区的自然村：<strong>干海子、白土坡</strong>（两地合计 120 户 400 人，2025 年 1 月村民自筹修通村路 2.5 公里）、<strong>石光箐</strong>（2025 年以工代赈项目点）。</p>
 <p>周边以柑橘、蔬菜为主。集镇范围内还有历史街区与文物点（李氏宗祠、家训坊、文昌宫、清真寺）。</p>
 </div>
 </details>
@@ -219,15 +252,20 @@ nav a.active{background:#efe9dc;color:#23201c;font-weight:600}
 <details>
 <summary>清河社区<span class="tag">坝区</span></summary>
 <div class="body">
-<p>与宾居社区同为社区建制，位于镇域坝区。主产柑橘、葡萄与蔬菜。</p>
-<p>村级人口、面积、海拔区间数据本次未取得，已列缺口。</p>
+<p><strong>1788 户 6427 人，7 个自然村，29 个居民小组（2025 口径）。</strong>全镇人口最多的村级单位。</p>
+<p>自然村：<strong>西营、大营、白依河</strong>（也写作"白衣和"）<strong>、向阳村、温官营、卢家庄</strong>。</p>
+<p>产业：2024 年柑橘葡萄大蒜等 4200 亩、产值 1.2 亿元、农民人均可支配收入 2.4 万元。村级集体经济 2024 年 77 万元，7 个小组合计 121 万元。</p>
+<p><strong>温官营</strong>是柑橘专业村，近 1000 亩果树，从上世纪 80 年代种起，99% 的农户有果园，还催生了修剪、疏果的劳务产业。</p>
+<p>注：同一社区 2022 年的报道写"1778 户 6546 人"，与 2025 年的 1788 户 6427 人两套并存，未合并。</p>
 </div>
 </details>
 
 <details>
 <summary>石马村<span class="tag">坝区 + 高海拔自然村</span></summary>
 <div class="body">
-<p><strong>石马—杨官—龙口一线连片柑橘 12000 亩</strong>，是全镇柑橘最集中的产业带，石马是这条带的起点。</p>
+<p><strong>1268 户 5040 人，14 个村民小组，国土 11.33 km²，海拔 1510 米，距镇 2 公里（2014 口径）。</strong>耕地 4112 亩，林地 6414.3 亩。</p>
+<p>自然村：<strong>石马坪、双墩、双沟营、三家村、下北山</strong>。</p>
+<p><strong>石马—杨官—龙口一线连片柑橘 12000 亩</strong>，是全镇柑橘最集中的产业带，石马是这条带的起点。石马坪、双墩两个自然村 2021 年靠移民后期扶持项目拓了村路（800 米 + 1100 米），就是为了让拉柑橘的大车能开进村。</p>
 <p>村内有高海拔自然村，是晚熟沃柑的分布区之一（靠海拔低温推迟成熟，6—8 月上市）。</p>
 </div>
 </details>
@@ -235,44 +273,60 @@ nav a.active{background:#efe9dc;color:#23201c;font-weight:600}
 <details>
 <summary>杨官村<span class="tag">坝区</span></summary>
 <div class="body">
-<p>处石马—杨官—龙口连片柑橘带中段，柑橘为主。</p>
-<p>村级人口与分品种面积数据未取得。</p>
+<p><strong>1665 户 6062 人（农业人口 5995），16 个村民小组，国土 15.12 km²，海拔 1510 米，距镇 1 公里（2014 口径）。</strong>耕地 5376 亩（田 3804 / 地 1572），林地 10311 亩。</p>
+<p>自然村：<strong>石榴园、杨官营、北山</strong>。</p>
+<p>处石马—杨官—龙口连片柑橘带中段，柑橘为主。<strong>石榴园</strong>另有一个特殊的产业：制种玉米 2000 多亩，亩产超 1 吨，2025 年农户效益超 800 万元，走"玉米—大蒜"轮作，一年两季不空地。</p>
+<p>县级非遗「杨官滇戏」在这个村。</p>
 </div>
 </details>
 
 <details>
 <summary>龙口村<span class="tag">坝区 + 高海拔自然村</span></summary>
 <div class="body">
-<p>连片柑橘带的一端，柑橘为主。村内高海拔自然村同样属晚熟沃柑分布区。</p>
+<p><strong>840 户 3215 人（2009）/ 883 户 3292 人（2012），11 个村民小组，国土 3.29 km²，海拔 1560 米，距镇 5 公里。</strong>面积是全镇最小的，只有乌龙坝的 1/17。</p>
+<p>耕地 4147 亩（田 1632 / 地 2515），<strong>林地只有 787 亩</strong>——典型的坝区人多地少村。</p>
+<p>自然村：<strong>龙西、龙东、海子田、沙小、上水常、李家庄、席草塘、水常、沙中</strong>。<strong>沙中村</strong>是半山区自然村，属龙口村委会，2024 年"以工代赈"修了两条机耕路接瓦溪公路，进集镇省约 20 分钟。</p>
+<p>连片柑橘带的一端，柑橘为主。村内高海拔自然村同样属晚熟沃柑分布区。<strong>水常</strong>是全镇烤烟种植核心区（48 户 138 人）。</p>
+<p>注：龙西、沙小、上水常、李家庄、席草塘 5 处是 2024 年镇政府地质灾害隐患点通知里点名的，都在本村。</p>
 </div>
 </details>
 
 <details>
 <summary>龙泉村<span class="tag">坝区 + 高海拔自然村</span></summary>
 <div class="body">
+<p><strong>1380 户 5295 人，16 个村民小组，海拔 1530 米，距镇 4 公里（2014 口径）。</strong>耕地 4477 亩（田 3208 / 地 1269），林地 3629.3 亩。年均温 17.1℃、年降水 520.4 毫米。</p>
+<p>自然村：<strong>东河头、甸心、小王柯</strong>（村委会驻地）<strong>、周家白坟、总府沟、王家山</strong>。<strong>东河头</strong> 27 户 123 人，2023 年全村自筹 3.69 万元把 200 多米村路从 2 米拓到 4 米。</p>
 <p>晚熟沃柑的主要分布村之一。海拔梯度带来成熟期差异，形成"同一品种、不同上市时间"的价格空间。</p>
+<p>注：国土面积两个口径打架——简介段写 10.08 km²，同页村情段又写 2.98 km²。上表取 10.08，2.98 疑为误填。人口同样两套：村委会口径 5295 人、人口卫生口径 5764 人。</p>
 </div>
 </details>
 
 <details>
-<summary>毘村<span class="tag">坝区</span></summary>
+<summary>毘村<span class="tag">镇西 · 5 km</span></summary>
 <div class="body">
-<p>位于镇域坝区，主产柑橘与蔬菜。村级细分数据未取得。</p>
+<p><strong>947 户 3821 人，14 个村民小组，国土 16.5 km²，距镇 5 公里（2014 口径）。</strong>耕地 3259 亩（田 2087 / 地 1172），林地 9738.7 亩。</p>
+<p>自然村：<strong>上毗、新庄、斜角冲、水磨箐</strong>。</p>
+<p>位于镇域西部，主产葡萄、柑橘、香葱。东邻杨官，南邻宾居，西邻乌龙坝，北邻龙口。</p>
 <p>注：「毘」字亦写作「毗」，不同资料两种写法并存，检索时两种都要试。</p>
+<p><strong>这个村的村情资料有硬错</strong>：原文写"海拔 3000 米，年平均气温 27℃，年降水量 800 毫米"。海拔 3000 米与年均温 27℃ 不可能共存，是模板串行错填。本村真实海拔与气候<strong>未取得</strong>，这两个数不要引用。</p>
 </div>
 </details>
 
 <details>
 <summary>乌龙坝村<span class="tag">高寒山区 · 2580 米</span></summary>
 <div class="body">
+<p><strong>614 户 2549 人，7 个自然村、9 个村民小组，国土 58.36 km²，海拔 2580 米（2024 口径）。</strong>全镇唯一山区村委会，白族聚居，2023 年入选第四批<strong>云南省森林乡村</strong>。</p>
 <p><strong>海拔 2580 米，年均温 8.1℃，年降水约 1500 毫米，森林覆盖率 52.4%。</strong>与坝区是两个世界。</p>
-<p><strong>三豆</strong>：豌豆、蚕豆、白芸豆，每项种植规模均在 1 万亩以上，年产值可达 2000 万元。因比其他地区晚约两个月上市，靠时间差拿价。</p>
+<p><strong>三豆</strong>：豌豆、蚕豆、白芸豆，2025 年种植 2.6 万亩、年产值 1.2 亿元，每项规模均超万亩。因比其他地区晚约两个月上市，靠时间差拿价。2024 年全村经济总收入 8000 万元、农民人均纯收入 31360 元。</p>
 <p>李子园、大箐片区错季豌豆合计约 5000 亩，日收购量 50—100 吨，2026 年 10 月田间价约 12 元/公斤，销往北京、上海、福建。</p>
-<p><strong>万亩果松</strong>：松子产业年增村集体收入 10 万余元，农民人均增收 1000 元。每年 9 月进入规模采摘期。</p>
-<p>自然村：新老村、李子园、大箐、小龙潭等。</p>
+<p><strong>万亩果松</strong>：松子产业年增村集体收入 10 万余元，农民人均增收 1000 元。每年 9 月进入规模采摘期。林地 4529 公顷、草地 140 公顷，森林覆盖率高出全州 12.5 个百分点；风电光伏装机 4.95 万千瓦。</p>
+<p>自然村：<strong>李子园、大箐、老村、小龙潭、新老村</strong>。</p>
 </div>
 </details>
 </div>
+
+<p class="note">上面各村列出的自然村名，都来自<b>官方文件或县级媒体报道的原话</b>（2024 年镇政府地质灾害隐患点通知、各年县融媒项目报道、村情采集口径）。全镇 60 个自然村，目前能指名到出处的约 40 个，<b>这不是完整名录</b>，剩余约 20 个没有公开来源可查。要拿到完整名录，只能去镇民政办或各村村委会要。</p>
+<p class="note">最后提醒一句年份：除宾居、清河、乌龙坝外，其余 5 个村的数是 <b>2014 年（个别 2009/2012）的村情采集口径</b>，多年未更新。能当结构用（谁大谁小、谁地多谁地少），<b>不能当现状用</b>——不能说"龙口现在 3215 人"。</p>
 </section>
 
 <!-- 六、边界 -->
@@ -281,9 +335,10 @@ nav a.active{background:#efe9dc;color:#23201c;font-weight:600}
 <table>
 <tr><th>能答</th><th>不能答</th></tr>
 <tr><td>镇级面积、人口、海拔带</td><td>某块地的四至、土壤、水源</td></tr>
-<tr><td>各村级单位的海拔带与主产</td><td>是否在禁养区（县级划定方案未取得）</td></tr>
+<tr><td>各村级单位的人口、面积、海拔、自然村名（带年份）</td><td>是否在禁养区（县级划定方案未取得）</td></tr>
 <tr><td>主导产业与产值（带年份）</td><td>各村分品种的当年面积产量</td></tr>
 <tr><td>气候基准与极端值</td><td>逐日气象序列（需去气象站取）</td></tr>
+<tr><td>—</td><td>60 个自然村的完整名录（约 40 个有名有出处，其余缺）</td></tr>
 </table>
 <p>最关键的一条：<strong>目前没有任何地块级数据</strong>。任何"这块地能不能养、能不能建"的问题，只能回答到乡镇级，再往下必须实地核。</p>
 </section>
@@ -317,12 +372,47 @@ nav a.active{background:#efe9dc;color:#23201c;font-weight:600}
 地方报道，2026-10-19<br>
 <code>http://news.qq.com/rain/a/20261019A0A3Q500</code></p>
 <p><strong>被弃用的数据</strong>：某气候数据集给宾川"年均温 20.4℃、年降水 921mm"。921mm 与"云南降水最少"直接冲突，且把低海拔河谷当全县平均，已判为错误，本页不采用。</p>
+
+<p style="margin-top:18px"><strong>—— 村级数据（第五节的表与各村卡片）——</strong></p>
+<p><strong>8 个村级单位构成、60 个自然村、122 个村民小组、11238 户 38439 人</strong><br>
+宾川县人民政府《宾居镇》，2026-11-23<br>
+<code>http://www.bc.gov.cn/bcxrmzf/xzzc/pc/content/2054784772171948032/content_2054784772171948032.html</code></p>
+<p><strong>12 处地质灾害隐患点及所在自然村（沙小、上水常、李家庄、龙西、席草塘、斜角冲、水磨箐、石光箐、白土坡、老村、石榴园、北山）</strong><br>
+宾居镇人民政府《关于做好 2024 年地质灾害综合防治工作的通知》，2024-04-23<br>
+<code>http://www.bc.gov.cn/bcxrmzf/c106658/pc/content/1984811178742878208/content_1984811178742878208.html</code></p>
+<p><strong>清河社区 1788 户 6427 人 / 7 自然村 / 29 居民小组</strong><br>
+宾川县融媒体中心，2025-03-17<br>
+<code>https://news.qq.com/rain/a/20250317A07VKC00</code></p>
+<p><strong>清河社区 1778 户 6546 人（另一口径）；西营、大营、白依河、向阳村 4 自然村</strong><br>
+2022-09-07 报道；云南网 2022-08-28<br>
+<code>http://news.qq.com/rain/a/20220907A073CX00</code><br>
+<code>https://m.yunnan.cn/system/2022/08/28/032251557.shtml</code></p>
+<p><strong>清河温官营柑橘近 1000 亩</strong><br>
+宾川县人民政府，2026-12-21<br>
+<code>http://www.bc.gov.cn/bcxrmzf/c102298/pc/content/2134922164224155648/content_2134922164224155648.html</code></p>
+<p><strong>乌龙坝 614 户 2549 人 / 7 自然村 / 9 小组 / 58.36 km²</strong><br>
+宾川县融媒体中心，2024-02-19<br>
+<code>https://news.qq.com/rain/a/20240219A06FOD00</code></p>
+<p><strong>宾居社区干海子、白土坡 120 户 400 人</strong><br>
+云南网，2025-01-14<br>
+<code>https://m.yunnan.cn/system/2025/01/14/033365553.shtml</code></p>
+<p><strong>龙泉东河头 27 户 123 人</strong><br>
+宾川县融媒体中心，2023-09-11<br>
+<code>http://www.bcrmtzx.com/folder50/folder58/2023-09-11/iBsW6UzIT00Jrdgi.html</code></p>
+<p><strong>杨官石榴园制种玉米 2000 多亩</strong><br>
+宾川县融媒体中心，2025-09-05<br>
+<code>http://news.qq.com/rain/a/20250905A07Z5B00</code></p>
+<p><strong>石马坪、双墩道路（2021）；双沟营道路硬化工程（2025 决算）</strong><br>
+<code>http://www.bcrmtzx.com/folder50/folder57/2021-05-12/RQzPsSgmz9E2DKXI.html</code><br>
+<code>http://www.bc.gov.cn/bcxrmzf/c106603/pc/content/2102341480351842304/content_2102341480351842304.html</code></p>
+<p><strong>杨官、石马、毘村、龙口、龙泉 5 个村的面积人口耕地（2014 及更早的村情采集口径）</strong><br>
+云南省村情采集模板，经抖音百科词条转录，<strong>未见政府网原文</strong>；已标注为历史口径，不作现状引用</p>
 </div>
 </section>
 
 <footer>
 <p><strong>核验声明</strong>：本页数据截至 2026-12-23 核验，均取自政府网站或公开报道，未编造任何数字。凡来源为报道口径的（如乌龙坝降水约 1500 毫米、三豆产值），正文已注明"报道口径"，非官方统计。</p>
-<p>口径不齐处已明确标注：柑橘面积用 2021 年数，产业总产值为 2026 年数，两者不可相减。</p>
+<p>口径不齐处已明确标注：柑橘面积用 2021 年数，产业总产值为 2026 年数，两者不可相减；村级人口除宾居、清河、乌龙坝外均为 2014 年及更早口径，不能当现状用。</p>
 <p>本页无任何外部依赖（不引 CDN、不引外链脚本与图片），离线双击即可打开。页面为《宾居镇地方知识库》的人类阅读层，同目录另有政策清单与政策时间线两页。</p>
 </footer>
 
