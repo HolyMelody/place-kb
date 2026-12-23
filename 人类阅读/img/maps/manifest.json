@@ -1,0 +1,467 @@
+[
+ {
+  "file": "binju-all-relief.webp",
+  "w": 1900,
+  "h": 2017,
+  "kb": 140,
+  "q": 82,
+  "z": 13.81,
+  "px": 9.82,
+  "bbox": [
+   100.386,
+   25.572,
+   100.572,
+   25.75
+  ],
+  "base": "relief",
+  "scene": "01",
+  "title": "① 宾居镇全域",
+  "sub": "镇域轮廓 · 8 个村（社区）· 坝区与半山区",
+  "groups": [
+   "town",
+   "village"
+  ],
+  "done": [
+   "binju-gov",
+   "binju-hosp",
+   "qinghe",
+   "picun",
+   "longkou",
+   "longquan",
+   "yangguan",
+   "shimai",
+   "wulongba",
+   "shazhong"
+  ]
+ },
+ {
+  "file": "binju-all-sat.webp",
+  "w": 1900,
+  "h": 2017,
+  "kb": 619,
+  "q": 74,
+  "z": 13.81,
+  "px": 9.82,
+  "bbox": [
+   100.386,
+   25.572,
+   100.572,
+   25.75
+  ],
+  "base": "sat",
+  "scene": "01",
+  "title": "① 宾居镇全域",
+  "sub": "镇域轮廓 · 8 个村（社区）· 坝区与半山区",
+  "groups": [
+   "town",
+   "village"
+  ],
+  "done": [
+   "binju-gov",
+   "binju-hosp",
+   "qinghe",
+   "picun",
+   "longkou",
+   "longquan",
+   "yangguan",
+   "shimai",
+   "wulongba",
+   "shazhong"
+  ]
+ },
+ {
+  "file": "binju-all-satb.webp",
+  "w": 2048,
+  "h": 2174,
+  "kb": 668,
+  "q": 58,
+  "z": 13.92,
+  "px": 9.11,
+  "bbox": [
+   100.386,
+   25.572,
+   100.572,
+   25.75
+  ],
+  "base": "satb",
+  "scene": "01",
+  "title": "① 宾居镇全域",
+  "sub": "镇域轮廓 · 8 个村（社区）· 坝区与半山区",
+  "groups": [
+   "town",
+   "village"
+  ],
+  "done": [
+   "binju-gov",
+   "binju-hosp",
+   "qinghe",
+   "picun",
+   "longkou",
+   "longquan",
+   "yangguan",
+   "shimai",
+   "wulongba",
+   "shazhong"
+  ]
+ },
+ {
+  "file": "binju-all-street.webp",
+  "w": 2048,
+  "h": 2174,
+  "kb": 221,
+  "q": 82,
+  "z": 13.92,
+  "px": 9.11,
+  "bbox": [
+   100.386,
+   25.572,
+   100.572,
+   25.75
+  ],
+  "base": "street",
+  "scene": "01",
+  "title": "① 宾居镇全域",
+  "sub": "镇域轮廓 · 8 个村（社区）· 坝区与半山区",
+  "groups": [
+   "town",
+   "village"
+  ],
+  "done": [
+   "binju-gov",
+   "binju-hosp",
+   "qinghe",
+   "picun",
+   "longkou",
+   "longquan",
+   "yangguan",
+   "shimai",
+   "wulongba",
+   "shazhong"
+  ]
+ },
+ {
+  "file": "binju-town-sat.webp",
+  "w": 1900,
+  "h": 2229,
+  "kb": 603,
+  "q": 78,
+  "z": 17.22,
+  "px": 0.92,
+  "bbox": [
+   100.512,
+   25.6815,
+   100.5295,
+   25.7
+  ],
+  "base": "sat",
+  "scene": "02",
+  "title": "② 宾居集镇",
+  "sub": "镇政府 · 越析广场 · 卫生院 · 派出所",
+  "groups": [
+   "town"
+  ],
+  "done": [
+   "binju-gov",
+   "yuexi",
+   "binju-hosp",
+   "binju-police"
+  ]
+ },
+ {
+  "file": "binju-town-satb.webp",
+  "w": 2048,
+  "h": 2403,
+  "kb": 732,
+  "q": 66,
+  "z": 17.33,
+  "px": 0.86,
+  "bbox": [
+   100.512,
+   25.6815,
+   100.5295,
+   25.7
+  ],
+  "base": "satb",
+  "scene": "02",
+  "title": "② 宾居集镇",
+  "sub": "镇政府 · 越析广场 · 卫生院 · 派出所",
+  "groups": [
+   "town"
+  ],
+  "done": [
+   "binju-gov",
+   "yuexi",
+   "binju-hosp",
+   "binju-police"
+  ]
+ },
+ {
+  "file": "binju-town-street.webp",
+  "w": 2048,
+  "h": 2403,
+  "kb": 120,
+  "q": 82,
+  "z": 17.33,
+  "px": 0.86,
+  "bbox": [
+   100.512,
+   25.6815,
+   100.5295,
+   25.7
+  ],
+  "base": "street",
+  "scene": "02",
+  "title": "② 宾居集镇",
+  "sub": "镇政府 · 越析广场 · 卫生院 · 派出所",
+  "groups": [
+   "town"
+  ],
+  "done": [
+   "binju-gov",
+   "yuexi",
+   "binju-hosp",
+   "binju-police"
+  ]
+ },
+ {
+  "file": "corridor-street.webp",
+  "w": 2048,
+  "h": 1603,
+  "kb": 295,
+  "q": 82,
+  "z": 12.57,
+  "px": 23.26,
+  "bbox": [
+   100.155,
+   25.535,
+   100.63,
+   25.87
+  ],
+  "base": "street",
+  "scene": "04",
+  "title": "④ 出行走廊：宾居—县城—下关",
+  "sub": "越析广场上车 · 9 路进县城 · 小马可达去下关",
+  "groups": [
+   "town",
+   "county",
+   "state"
+  ],
+  "done": [
+   "binju-gov",
+   "yuexi",
+   "bus",
+   "hospital",
+   "zhou-rm",
+   "zhou-dfy",
+   "zhou-fy",
+   "zhou-zy"
+  ]
+ },
+ {
+  "file": "county-town-sat.webp",
+  "w": 1900,
+  "h": 1658,
+  "kb": 672,
+  "q": 66,
+  "z": 15.96,
+  "px": 2.22,
+  "bbox": [
+   100.559,
+   25.805,
+   100.601,
+   25.838
+  ],
+  "base": "sat",
+  "scene": "03",
+  "title": "③ 宾川县城（金牛镇）",
+  "sub": "客运站 · 县医院 · 政务中心 · 九家办事机构",
+  "groups": [
+   "county"
+  ],
+  "done": [
+   "bus",
+   "hospital",
+   "govhall",
+   "civil",
+   "yibao",
+   "rsj",
+   "tax",
+   "police",
+   "traffic",
+   "cheguan"
+  ]
+ },
+ {
+  "file": "county-town-satb.webp",
+  "w": 2560,
+  "h": 2235,
+  "kb": 1200,
+  "q": 54,
+  "z": 16.39,
+  "px": 1.64,
+  "bbox": [
+   100.559,
+   25.805,
+   100.601,
+   25.838
+  ],
+  "base": "satb",
+  "scene": "03",
+  "title": "③ 宾川县城（金牛镇）",
+  "sub": "客运站 · 县医院 · 政务中心 · 九家办事机构",
+  "groups": [
+   "county"
+  ],
+  "done": [
+   "bus",
+   "hospital",
+   "govhall",
+   "civil",
+   "yibao",
+   "rsj",
+   "tax",
+   "police",
+   "traffic",
+   "cheguan"
+  ]
+ },
+ {
+  "file": "county-town-street.webp",
+  "w": 2560,
+  "h": 2235,
+  "kb": 240,
+  "q": 82,
+  "z": 16.39,
+  "px": 1.64,
+  "bbox": [
+   100.559,
+   25.805,
+   100.601,
+   25.838
+  ],
+  "base": "street",
+  "scene": "03",
+  "title": "③ 宾川县城（金牛镇）",
+  "sub": "客运站 · 县医院 · 政务中心 · 九家办事机构",
+  "groups": [
+   "county"
+  ],
+  "done": [
+   "bus",
+   "hospital",
+   "govhall",
+   "civil",
+   "yibao",
+   "rsj",
+   "tax",
+   "police",
+   "traffic",
+   "cheguan"
+  ]
+ },
+ {
+  "file": "shazhong-sat.webp",
+  "w": 1792,
+  "h": 1120,
+  "kb": 516,
+  "q": 82,
+  "z": 15.12,
+  "px": 3.97,
+  "bbox": [
+   100.449,
+   25.674,
+   100.52,
+   25.714
+  ],
+  "base": "sat",
+  "scene": "05",
+  "title": "⑤ 沙中村—集镇",
+  "sub": "机耕路 · 瓦溪公路 · 龙口村委会",
+  "groups": [
+   "village",
+   "town"
+  ],
+  "done": [
+   "binju-gov",
+   "yuexi",
+   "binju-hosp",
+   "binju-police",
+   "binju-shequ",
+   "picun",
+   "longkou",
+   "yangguan",
+   "shazhong",
+   "gahaizi"
+  ]
+ },
+ {
+  "file": "shazhong-satb.webp",
+  "w": 1792,
+  "h": 1120,
+  "kb": 585,
+  "q": 82,
+  "z": 15.12,
+  "px": 3.97,
+  "bbox": [
+   100.449,
+   25.674,
+   100.52,
+   25.714
+  ],
+  "base": "satb",
+  "scene": "05",
+  "title": "⑤ 沙中村—集镇",
+  "sub": "机耕路 · 瓦溪公路 · 龙口村委会",
+  "groups": [
+   "village",
+   "town"
+  ],
+  "done": [
+   "binju-gov",
+   "yuexi",
+   "binju-hosp",
+   "binju-police",
+   "binju-shequ",
+   "picun",
+   "longkou",
+   "yangguan",
+   "shazhong",
+   "gahaizi"
+  ]
+ },
+ {
+  "file": "shazhong-street.webp",
+  "w": 1792,
+  "h": 1120,
+  "kb": 62,
+  "q": 82,
+  "z": 15.12,
+  "px": 3.97,
+  "bbox": [
+   100.449,
+   25.674,
+   100.52,
+   25.714
+  ],
+  "base": "street",
+  "scene": "05",
+  "title": "⑤ 沙中村—集镇",
+  "sub": "机耕路 · 瓦溪公路 · 龙口村委会",
+  "groups": [
+   "village",
+   "town"
+  ],
+  "done": [
+   "binju-gov",
+   "yuexi",
+   "binju-hosp",
+   "binju-police",
+   "binju-shequ",
+   "picun",
+   "longkou",
+   "yangguan",
+   "shazhong",
+   "gahaizi"
+  ]
+ }
+]

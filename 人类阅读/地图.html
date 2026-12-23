@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>地图 · 宾居镇与宾川县城 · 自制离线底图</title>
+<style>
+:root{
+  --bg:#faf9f6; --ink:#23201c; --ink2:#5c5650; --ink3:#8b847c;
+  --line:#e3ded5; --accent:#8c5a3c; --green:#4a6b5d; --card:#fffefb;
+  --blue:#3f5f7a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:16px;line-height:1.85;letter-spacing:.01em;padding:0 20px}
+.wrap{max-width:760px;margin:0 auto;padding:52px 0 90px}
+h1,h2,h3{font-family:Georgia,"Songti SC","Times New Roman",serif;font-weight:600;letter-spacing:.02em}
+h1{font-size:clamp(28px,6.4vw,42px);line-height:1.28;margin-bottom:12px}
+h2{font-size:clamp(20px,4.4vw,25px);margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:26px 0 10px;color:var(--accent)}
+p{margin:0 0 15px;color:var(--ink2)}
+p.lead{font-size:17px;color:var(--ink);line-height:1.9}
+strong{color:var(--ink);font-weight:600}
+.kicker{font-size:12px;letter-spacing:.24em;color:var(--ink3);margin-bottom:16px}
+.sub{color:var(--ink3);font-size:14px;line-height:1.8;margin-bottom:40px}
+section{margin-bottom:58px}
+.cap{font-size:12.5px;color:var(--ink3);line-height:1.75;margin:0 0 20px;padding-left:2px}
+.cap b{color:var(--ink2);font-weight:600}
+.note{border-left:2px solid var(--accent);padding:2px 0 2px 15px;margin:20px 0;color:var(--ink2);font-size:15px}
+.note b{color:var(--accent)}
+.warn{border-left:2px solid #b4552d;background:#fdf4ef;padding:12px 15px;margin:20px 0;color:#6b3a26;font-size:14.5px;line-height:1.8}
+.warn b{color:#b4552d}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px}
+th,td{text-align:left;padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--ink3);font-size:12.5px;letter-spacing:.05em}
+td:first-child{color:var(--ink);font-weight:600}
+td.n{color:var(--ink2);font-weight:400}
+.tagline{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 20px}
+.tag{font-size:12px;background:#f1ece3;color:var(--ink2);padding:3px 9px;letter-spacing:.03em}
+.tag.g{background:#e7efe9;color:var(--green)}
+.tag.b{background:#e8eef3;color:var(--blue)}
+footer{border-top:1px solid var(--line);padding-top:22px;font-size:12.5px;color:var(--ink3);line-height:1.95}
+.src{font-size:12.5px;color:var(--ink3);line-height:1.9;word-break:break-all}
+nav{position:sticky;top:0;z-index:30;background:#faf8f2;border-bottom:1px solid #e3ddcf}
+.nav-inner{max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;gap:2px;align-items:center;padding:9px 0}
+.nav-brand{font-weight:700;margin-right:12px;font-size:13.5px;color:#23201c;letter-spacing:.03em}
+nav a{color:#6b6560;text-decoration:none;font-size:13px;padding:4px 9px;border-radius:6px;white-space:nowrap}
+nav a:hover{background:#efe9dc;color:#23201c}
+nav a.active{background:#efe9dc;color:#23201c;font-weight:600}
+
+/* —— 图层切换：纯 CSS，无脚本 —— */
+.layers{margin:22px 0 10px;border:1px solid var(--line);background:var(--card);padding:10px 10px 8px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+.layers input{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
+.layers label{font-size:12.5px;color:var(--ink2);background:#f4f0e8;border:1px solid #e6e0d4;
+  padding:4px 11px;cursor:pointer;letter-spacing:.04em;user-select:none}
+.layers label:hover{background:#efe9dc}
+.layers input:checked + label{background:var(--ink);border-color:var(--ink);color:#fff}
+.panes{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.panes img{display:block;min-width:720px;width:100%;height:auto;border:1px solid var(--line)}
+.pane{display:none}
+.big{display:block;font-size:12px;color:var(--ink3);margin-top:8px;text-decoration:none}
+.big:hover{color:var(--accent)}
+/* 每个场景三条状态 */
+#s1a:checked ~ .panes .p1a,#s1b:checked ~ .panes .p1b,#s1c:checked ~ .panes .p1c,
+#s2a:checked ~ .panes .p2a,#s2b:checked ~ .panes .p2b,
+#s3a:checked ~ .panes .p3a,#s3b:checked ~ .panes .p3b,
+#s4a:checked ~ .panes .p4a,
+#s5a:checked ~ .panes .p5a,#s5b:checked ~ .panes .p5b{display:block}
+
+@media(max-width:560px){
+  body{padding:0 16px}.wrap{padding:38px 0 70px}
+  section{margin-bottom:46px}
+  th,td{padding:9px 7px;font-size:13.5px}
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+@media(max-width:700px){nav a{font-size:12.5px;padding:3px 6px}.nav-brand{display:none}}
+
+  /* 街巷证据表：手机上别把「类别／名字」挤成竖排 */
+  table.ev{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.86rem}
+  table.ev th,table.ev td{padding:6px 6px;border-bottom:1px solid #e6e2d8;vertical-align:top;word-break:break-word}
+  table.ev col.c1{width:3.2em}table.ev col.c2{width:5.6em}
+  table.ev th:nth-child(1),table.ev th:nth-child(2){white-space:nowrap}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <span class="nav-brand">宾川地方库</span>
+    <a href="index.html">总览</a>
+    <a href="自然条件.html">自然条件</a>
+    <a href="产业底子.html">产业底子</a>
+    <a href="市场行情.html">市场行情</a>
+    <a href="宾居镇.html">宾居镇</a>
+    <a href="政策清单.html">政策清单</a>
+    <a href="政策时间线.html">政策时间线</a>
+    <a href="办事与出行.html">办事与出行</a>
+    <a href="地图.html" class="active">地图</a>
+  </div>
+</nav>
+<div class="wrap">
+
+<div class="kicker">宾川 · 宾居 · 沙中村</div>
+<h1>五屏底图把宾居看透：<br>从沙中村到县城到下关</h1>
+<p class="sub">街道、卫星、地形三层底图，全部本地自制，无外链、断网可开。每张图下面标了比例尺、分辨率与下载日期；点位坐标一律现查现记，查不到的写「未取得」，不拿估算填坑。制图与下载日 2026-12-23。</p>
+
+<div class="tagline">
+  <span class="tag">街道图＝按 OSM 矢量自绘</span>
+  <span class="tag g">卫星图＝必应影像（第二源 Esri 旧片）</span>
+  <span class="tag b">地形图＝晕渲看坝区与半山区</span>
+</div>
+
+<div class="note">
+<b>先说这三层图各自能干什么。</b>街道图回答「哪条路通到哪、村委会在哪条路边」；卫星图回答「这块地上到底有没有房子、集镇建成区已经铺到哪儿」；地形晕渲回答「哪片是坝区、哪片是半山区」——沙中村在西部半山，集镇在东部坝区，这张图上两者的分界一眼可见。
+</div>
+
+<section>
+<h2>一、宾居镇全域</h2>
+<p class="lead">镇域轮廓按 OSM 行政边界 relation 描出来，不是照印象画的方框。九个村级单位里，八个拿到了点位，毘村只拿到「毗村完小」的位置（地址注明在毘村村委会），村委会驻地坐标未取得。</p>
+
+<div class="layers">
+  <div class="tabs">
+    <input type="radio" name="s1" id="s1a" checked><label for="s1a">街道图</label>
+    <input type="radio" name="s1" id="s1b"><label for="s1b">卫星图</label>
+    <input type="radio" name="s1" id="s1c"><label for="s1c">地形晕渲</label>
+  </div>
+  <div class="panes">
+    <div class="pane p1a"><img src="img/maps/binju-all-street.webp" alt="宾居镇全域自绘街道图" width="2048" height="2174"><a class="big" href="img/maps/binju-all-street.webp">查看原图（2048×2174）</a></div>
+    <div class="pane p1b"><img src="img/maps/binju-all-satb.webp" alt="宾居镇全域卫星图（必应）" width="2048" height="2174"><a class="big" href="img/maps/binju-all-satb.webp">查看原图（2048×2174）</a><a class="big" href="img/maps/binju-all-sat.webp">Esri 旧影像（1900×2017）</a></div>
+    <div class="pane p1c"><img src="img/maps/binju-all-relief.webp" alt="宾居镇全域地形晕渲图" width="1900" height="2017"><a class="big" href="img/maps/binju-all-relief.webp">查看原图（1900×2017）</a></div>
+  </div>
+</div>
+<p class="cap"><b>比例尺 2 km，分辨率 9.1 m/px（街道、卫星）／9.8 m/px（地形）。</b>底图：街道图自绘，数据 © OpenStreetMap contributors（ODbL）；卫星 © Microsoft（必应国际版），Esri 旧影像与晕渲 © Esri, Maxar, Earthstar Geographics。下载日 2026-12-23。图上字小，手机上可左右滑动，或点「查看原图」按原尺寸看。</p>
+
+<h3>读这张图要抓住的三件事</h3>
+<p><strong>一是半山区与坝区的分界。</strong>镇域西半边（沙中村、龙口、乌龙坝方向）是褶皱山地，等高线密、居民点稀；东半边是坝区，居民点连片。切到「地形晕渲」看最清楚：浅色的平地一路铺到东北角，深色的山脊从西南压过来。</p>
+<p><strong>二是沙中村的位置。</strong>它在镇驻地西北约 6 公里、龙口村委会以西约 2 公里处，瓦溪公路从村南擦过。这是全库唯一一条「没有公共交通」的段落——图上能看出为什么：村与集镇之间没有一条像样的直线公路，走的是盘山道。</p>
+<p><strong>三是出镇的三个口子。</strong>东侧宾周线往州城、宾川；北侧瓦溪连接线上大永高速；西南乌龙坝线进山区。三条路的宽度在图上按等级给了不同笔触，高速是橙红粗线，乡道是白细线。</p>
+</section>
+
+<section>
+<h2>二、宾居集镇</h2>
+<p class="lead">越析广场、镇政府、派出所三个点挤在 200 米内，卫生院在集镇南端 1.1 公里处。这一屏的分辨率是全套里最高的：0.9 米一个像素，集镇上的每栋房子都能数出来。</p>
+
+<div class="layers">
+  <div class="tabs">
+    <input type="radio" name="s2" id="s2a" checked><label for="s2a">街道图</label>
+    <input type="radio" name="s2" id="s2b"><label for="s2b">卫星图</label>
+  </div>
+  <div class="panes">
+    <div class="pane p2a"><img src="img/maps/binju-town-street.webp" alt="宾居集镇自绘街道图" width="2048" height="2403"><a class="big" href="img/maps/binju-town-street.webp">查看原图（2048×2403）</a></div>
+    <div class="pane p2b"><img src="img/maps/binju-town-satb.webp" alt="宾居集镇卫星图（必应）" width="2048" height="2403"><a class="big" href="img/maps/binju-town-satb.webp">查看原图（2048×2403）</a><a class="big" href="img/maps/binju-town-sat.webp">Esri 旧影像（1900×2229）</a></div>
+  </div>
+</div>
+<p class="cap"><b>比例尺 200 m，分辨率 0.86 m/px（街道自绘）／0.43 m/px（必应卫星 z18；电脑版可放到 z19，约 0.15 m/px）。</b>卫星换用必应国际版（© Microsoft，WGS84，实测与 Esri 地物完全重合但更锐），Esri 旧影像保留作对照——<b>两套影像的成像时间不同</b>，同一位置屋顶、地块、脚手架会有差异，判读时看清是哪一套。</p>
+
+<div class="warn"><b>别把这张图当导航用。</b>集镇内部巷子窄、单行多，图上没画巷名，也画不出「哪条巷子过不去三轮车」。要进村入户，问人比看图快。</div>
+
+<h3>三个点在卫星图上的样子</h3>
+<p>把图层切到卫星，放大看：<strong>越析广场</strong>那块浅色空地就在镇政府北侧，广场雕塑在空地中央——班车就停在广场边上，图上那个点标的是上下客位置。<strong>镇政府</strong>是一组院落，门前那条东西向的路就是宾周公路。<strong>卫生院</strong>在集镇最南端、路东侧，一栋三层楼带院子。</p>
+
+<h3>街巷：四条有名字、二十一条编号</h3>
+<p>集镇街巷在 OSM 里<b>零命名</b>，公开渠道也查不到官方街巷名录。这一轮做了两件事：</p>
+<table class="ev">
+<colgroup><col class="c1"><col class="c2"><col></colgroup>
+<tr><th>类别</th><th>名字</th><th>证据</th></tr>
+<tr><td>门牌可证</td><td>宾居街</td><td class="n">镇政府 41 号、中心卫生院 58 号两处门牌都落在这条街上；但两点相距 1.0 km、中间无门牌，走向只认落点段</td></tr>
+<tr><td>登记地址</td><td>越析商贸街</td><td class="n">企查查／天眼查多家商户登记地址、韵达宾居分部派送范围</td></tr>
+<tr><td>登记地址</td><td>宾居商贸街</td><td class="n">启信宝·聚生堂大药房「宾居商贸街102号」，与上一条写法并存，无法判断是否同一路</td></tr>
+<tr><td>报道用语</td><td>宾居老街</td><td class="n">宾川县融媒体《宾居老街：越析诏旧地》，指传统村落核心老街</td></tr>
+</table>
+<p>上面四条都<b>没有可靠的几何证据</b>，所以图上一个字都不贴——贴了就等于替官方命名。图上给的是<b>编号</b>：A1—A4 是主干道（secondary／tertiary），B1—B17 是次干（unclassified），C 类巷道在本框内为 0 条。编号规则写在构建脚本 <code>_tools/gen-streets.py</code> 里：先北后南、先西后东，OSM 自带名字的路不编号。电脑版里“街巷编号”可以单独开关。</p>
+<div class="warn"><b>编号是本库自编，不是街巷名。</b>看到 A3 不要以为那条路叫「A3」——它只是这张图里的第 3 条主干道。官方街巷名录公开渠道未取得，要真名得去镇党政办或县民政局地名科要。</div>
+</section>
+
+<section>
+<h2>三、宾川县城（金牛镇）</h2>
+<p class="lead">九家办事机构、一家医院、一个客运站，全落在 3.4×3.3 公里的框里。这一屏是整套图里信息密度最高的一张：政务服务中心在东北角金城印象，车管所孤悬在西南角工业园区，两者直线距离 3 公里，跑错了就是半小时。</p>
+
+<div class="layers">
+  <div class="tabs">
+    <input type="radio" name="s3" id="s3a" checked><label for="s3a">街道图</label>
+    <input type="radio" name="s3" id="s3b"><label for="s3b">卫星图</label>
+  </div>
+  <div class="panes">
+    <div class="pane p3a"><img src="img/maps/county-town-street.webp" alt="宾川县城自绘街道图" width="2560" height="2235"><a class="big" href="img/maps/county-town-street.webp">查看原图（2560×2235）</a></div>
+    <div class="pane p3b"><img src="img/maps/county-town-satb.webp" alt="宾川县城卫星图（必应）" width="2560" height="2235"><a class="big" href="img/maps/county-town-satb.webp">查看原图（2560×2235）</a><a class="big" href="img/maps/county-town-sat.webp">Esri 旧影像（1900×1658）</a></div>
+  </div>
+</div>
+<p class="cap"><b>比例尺 500 m，分辨率 1.6 m/px（街道）／2.2 m/px（卫星）。</b>街道图路名取自 OSM 的 <code>name</code> 标签，金叶路、桑园路、宏强路、安康路、南苑路、桔乡路、全球通大道等 30 余条路名在图上；卫星 © Microsoft（必应国际版）。下载日 2026-12-23。</p>
+
+<h3>怎么用这一屏</h3>
+<p><strong>先看「一圈半」。</strong>以南苑路客运站为圆心，民政局、医保局、人社局、税务局都在 1 公里内，走路十来分钟；公安局、政务服务中心在东北 1.3 公里；车管所最远，西南 2.5 公里，得打车。</p>
+<p><strong>再看「别跑空」。</strong>政务服务中心（金城印象天街三楼）能办 1400 多项事，44 个县级部门进驻；但医保局、公安局、民政局、税务局是<strong>独立办公</strong>，不在天街里。图上这四家的点都单独标着，位置差着 1 公里以上。</p>
+<p><strong>县医院在西北角佛都路 123 号</strong>，图上离客运站 1.7 公里，是这一屏里唯一 24 小时开的点。</p>
+</section>
+
+<section>
+<h2>四、出行走廊：宾居—县城—下关</h2>
+<p class="lead">一张 48 公里宽的概览图，只为一件事：让你看清这三级之间到底有多远、路是从哪边绕过去的。宾居在东，县城在中北，下关在西南角，三点不在一根直线上。</p>
+
+<div class="layers">
+  <div class="tabs">
+    <input type="radio" name="s4" id="s4a" checked><label for="s4a">街道图</label>
+  </div>
+  <div class="panes">
+    <div class="pane p4a"><img src="img/maps/corridor-street.webp" alt="宾居—县城—下关出行走廊图" width="2048" height="1603"><a class="big" href="img/maps/corridor-street.webp">查看原图（2048×1603）</a></div>
+  </div>
+</div>
+<p class="cap"><b>比例尺 5 km，分辨率 23.3 m/px。</b>底图自绘，数据 © OpenStreetMap contributors（ODbL）。下载日 2026-12-23。此屏只保留城镇级地名，小地名全部隐去，避免糊成一片。</p>
+
+<h3>三条动线在这张图上的样子</h3>
+<p><strong>① 沙中村 → 集镇：</strong>约 6 公里，图上不到一个指甲盖，但这段没有公交，走的是瓦溪公路的盘山段。<strong>② 集镇 → 县城：</strong>9 路公交，走宾周线转关宾路，约 20 公里。<strong>③ 集镇 → 下关：</strong>小马可达在越析广场上车，走大永高速接昆楚大高速，图上那条穿过中部山区的橙红粗线就是它。</p>
+<div class="note"><b>为什么这条走廊图比导航软件有用。</b>导航只给你一条正在走的路；这张图给你三个点的相对位置——你能一眼看出「去下关不必先进县城」，也能看出「县城在下关的东北方 40 公里」，而不是凭感觉以为是顺路。</div>
+</section>
+
+<section>
+<h2>五、沙中村—集镇</h2>
+<p class="lead">这一段是整个链路里唯一的硬缺口：没有班车、没有固定时刻，靠摩托、三轮或搭车。图把它单列一屏，是为了把「村—村委会—集镇」这三级关系摆清楚。</p>
+
+<div class="layers">
+  <div class="tabs">
+    <input type="radio" name="s5" id="s5a" checked><label for="s5a">街道图</label>
+    <input type="radio" name="s5" id="s5b"><label for="s5b">卫星图</label>
+  </div>
+  <div class="panes">
+    <div class="pane p5a"><img src="img/maps/shazhong-street.webp" alt="沙中村到集镇自绘街道图" width="1792" height="1120"><a class="big" href="img/maps/shazhong-street.webp">查看原图（1792×1120）</a></div>
+    <div class="pane p5b"><img src="img/maps/shazhong-satb.webp" alt="沙中村到集镇卫星图（必应）" width="1792" height="1120"><a class="big" href="img/maps/shazhong-satb.webp">查看原图（1792×1120）</a><a class="big" href="img/maps/shazhong-sat.webp">Esri 旧影像（1792×1120）</a></div>
+  </div>
+</div>
+<p class="cap"><b>比例尺 1 km，分辨率 4.0 m/px。</b>底图同上。下载日 2026-12-23。<b>关于沙中村这个点：</b>坐标取自地名库「村庄级地名」条目（100.458872, 25.707311，火星坐标，已转 WGS84），与档案记载的「半山区、海拔约 1560 米、距镇约 7 公里」吻合，但<strong>没有做实地校准</strong>，误差按 POI 精度估计在 ±50 米内。</p>
+
+<h3>这段路上的三个锚点</h3>
+<p><strong>龙口村委会</strong>在农东线与杨官营公路交叉口东南 140 米，是沙中村之上的行政节点；<strong>瓦溪连接线</strong>从集镇西侧上山，是这段路的主干；<strong>干海子、白土坡</strong>是同一村委会的半山区自然村，图上标出来是为了让你知道「半山不止沙中一个村」。</p>
+<p>2024 年以工代赈修的机耕路（2.6 公里）把上毘村、沙中村串了起来，图上能看到那条细细的灰色 track 线——它比原来的绕行路线省约 20 分钟，但仍然只是机耕路，雨天不通小车。</p>
+</section>
+
+<section>
+<h2>六、点位与坐标：每一个都能追到出处</h2>
+<p>下表是全套图里用到的点位。坐标统一为 WGS84（与底图同一墨卡托投影）；来源是火星坐标（GCJ-02）的，构建时做了反解转换，并用另一份「大地坐标」交叉校验过，误差 0.3—36 米，都在 POI 精度以内。</p>
+<table>
+<tr><th>点位</th><th>坐标（WGS84）</th><th>电话</th><th>精度</th><th>地址 / 备注</th></tr>
+<!--TROWS-->
+<tr><td>宾居镇人民政府</td><td class="n">100.51891, 25.69608</td><td class="n">0872-7326696</td><td class="n">POI 级 ±50 m</td><td class="n">宾居街41号（镇政府驻址；POI 落点旁为 021 乡道、宾居镇中学）</td></tr>
+<tr><td>越析广场</td><td class="n">100.51907, 25.69693</td><td class="n">—</td><td class="n">POI 级 ±50 m</td><td class="n">宾居镇政府正对面（班车上下客点）</td></tr>
+<tr><td>宾居镇中心卫生院</td><td class="n">100.51902, 25.68670</td><td class="n">0872-7326617</td><td class="n">POI 级 ±50 m</td><td class="n">宾居镇宾居街 58 号</td></tr>
+<tr><td>宾居派出所</td><td class="n">100.51975, 25.69667</td><td class="n">0872-7326789</td><td class="n">POI 级 ±50 m</td><td class="n">宾周公路与杨官营公路交叉口西约 190 米</td></tr>
+<tr><td>沙中村</td><td class="n">100.45762, 25.71028</td><td class="n">—</td><td class="n">村庄级 ±50 m</td><td class="n">宾居镇龙口村委会沙中村（半山区，海拔约 1560 m）</td></tr>
+<tr><td>龙口村委会</td><td class="n">100.47717, 25.70928</td><td class="n">未取得</td><td class="n">村庄级 ±50 m</td><td class="n">农东线与杨官营公路交叉口东南 140 米</td></tr>
+<tr><td>清河社区</td><td class="n">100.54614, 25.69640</td><td class="n">未取得</td><td class="n">村庄级 ±50 m</td><td class="n">州城镇小乔甸线与铁瓦公路交叉口西 100 米</td></tr>
+<tr><td>龙泉村委会</td><td class="n">100.54333, 25.71390</td><td class="n">未取得</td><td class="n">村庄级 ±50 m</td><td class="n">人社社保服务窗口西侧 50 米</td></tr>
+<tr><td>杨官村委会</td><td class="n">100.51092, 25.69938</td><td class="n">未取得</td><td class="n">村庄级 ±50 m</td><td class="n">小乔甸线与杨官营公路交叉口西北 200 米</td></tr>
+<tr><td>石马村委会</td><td class="n">100.53141, 25.70920</td><td class="n">未取得</td><td class="n">村庄级 ±50 m</td><td class="n">宾居镇石马村 99 号</td></tr>
+<tr><td>毗村完小（村委会驻点未取得）</td><td class="n">100.47175, 25.70273</td><td class="n">未取得</td><td class="n">村庄级 ±50 m</td><td class="n">宾居镇毘村村委会辖内；点位取“毗村完小”，村委会驻点坐标未取得</td></tr>
+<tr><td>乌龙坝村委会</td><td class="n">100.44008, 25.64499</td><td class="n">未取得</td><td class="n">村庄级 ±50 m</td><td class="n">乌龙坝村（山区）</td></tr>
+<tr><td>宾川汽车客运站</td><td class="n">100.58191, 25.82509</td><td class="n">0872-7142147</td><td class="n">POI 级 ±50 m</td><td class="n">金牛镇南苑路 49 号</td></tr>
+<tr><td>宾川县人民医院</td><td class="n">100.57246, 25.83132</td><td class="n">0872-7140169</td><td class="n">POI 级 ±50 m</td><td class="n">金牛镇佛都路 123 号</td></tr>
+<tr><td>政务服务中心</td><td class="n">100.59258, 25.83135</td><td class="n">0872-7145026</td><td class="n">POI 级 ±50 m</td><td class="n">金城印象印象天街 19 栋 3 楼</td></tr>
+<tr><td>民政局</td><td class="n">100.58143, 25.83120</td><td class="n">0872-7144795</td><td class="n">POI 级 ±50 m</td><td class="n">桑园路 220 号（仁和路与桑园路交叉口东南 40 米）</td></tr>
+<tr><td>医保局</td><td class="n">100.57838, 25.82914</td><td class="n">0872-7310399</td><td class="n">POI 级 ±50 m</td><td class="n">宏强路 38 号</td></tr>
+<tr><td>人社局</td><td class="n">100.58000, 25.83093</td><td class="n">0872-7148274 / 7148800</td><td class="n">POI 级 ±50 m</td><td class="n">河滨路 7 号</td></tr>
+<tr><td>税务局办税厅</td><td class="n">100.58717, 25.83292</td><td class="n">0872-7311880</td><td class="n">POI 级 ±50 m</td><td class="n">金叶路 151 号</td></tr>
+<tr><td>公安局</td><td class="n">100.58724, 25.83578</td><td class="n">0872-7310938</td><td class="n">POI 级 ±50 m</td><td class="n">金川路 218 号</td></tr>
+<tr><td>交警大队</td><td class="n">100.57358, 25.82583</td><td class="n">0872-7140743</td><td class="n">POI 级 ±50 m</td><td class="n">安康路 36 号</td></tr>
+<tr><td>车管所</td><td class="n">100.56410, 25.81350</td><td class="n">0872-7140006</td><td class="n">POI 级 ±50 m</td><td class="n">杨公箐工业园区（关宾路东）</td></tr>
+<tr><td>大理州人民医院</td><td class="n">100.22054, 25.58191</td><td class="n">0872-2169395</td><td class="n">POI 级 ±50 m</td><td class="n">大理市下关镇人民南路 35 号</td></tr>
+<tr><td>大附一院</td><td class="n">100.21478, 25.60250</td><td class="n">0872-2201250</td><td class="n">POI 级 ±50 m</td><td class="n">大理市太和街道嘉士伯大道 32 号</td></tr>
+<tr><td>州妇幼保健院</td><td class="n">100.22216, 25.62415</td><td class="n">0872-2128935</td><td class="n">POI 级 ±50 m</td><td class="n">大理市太和街道盛林路 5 号</td></tr>
+<tr><td>州中医医院</td><td class="n">100.21709, 25.58517</td><td class="n">0872-2120923</td><td class="n">POI 级 ±50 m</td><td class="n">大理市下关龙溪路 26 号</td></tr>
+<!--/TROWS-->
+</table>
+<p class="cap">完整来源（每条的原始经纬度、抓取来源 URL、坐标基准、换算校验值、瓦片分层与缺片清单）写在库内 <b>地图底图与坐标·2026.md</b> 与构建脚本 <b>_tools/points.json</b> 里，可逐条复核。</p>
+</section>
+
+<section>
+<h2>七、这一套图没做到的事</h2>
+<div class="warn">
+<b>① 没有实时交通与路况。</b>这是离线静态底图，下载日 2026-12-23，之后新修的路、改道的线不会自己更新。<br>
+<b>② 官方街巷名未取得。</b>集镇街巷 OSM 零命名，公开渠道也查不到名录。图上给的是本库自编的 A/B/C 编号，另有四条有名字的街（宾居街、越析商贸街、宾居商贸街、宾居老街）只记名录、不上图。<br>
+<b>③ 八个村（社区）没有电话。</b>镇政府电话这一轮拿到了：0872-7326696（宾居街41号，五处来源互证）。宾居社区、清河社区、乌龙坝、毘村、龙口、龙泉、杨官、石马八个村（社区）的电话在企查查／天眼查／114 名录／政府网上都只有空字段，一律写「未取得」，注明「需到镇党政办索取」，没有拿镇总机充数。<br>
+<b>④ 没有一条点位是实地实测。</b>每个点标了精度等级：镇区与县城／州级是 POI 级 ±50 m，村委会与自然村是村庄级 ±50 m。沙中村只有村庄质心，村内门牌无从谈起。<br>
+<b>⑤ 毘村不是村委会驻地。</b>图上写死了「毗村完小（村委会驻点未取得）」——拿到的是完小位置，不是村委会本尊。<br>
+<b>⑥ 村界、地块权属界线没有。</b>公开数据里只有镇级边界（OSM），村级界线要向县自然资源局或民政局要，或者自己到图上勾。本库不画自绘村界：没有实地数据勾出来的村界，看着像界线，其实是猜的。
+</div>
+<p>这些缺口不是没查，是查了没有可靠来源。宁可写「未取得」，也不在图上画一个看着像那么回事的点——一张错位 300 米的地图，比没有地图更害人。</p>
+</section>
+
+<section>
+<h2>八、两个版本：手机看这张页，电脑开可缩放的那套</h2>
+<table>
+<tr><th>版本</th><th>在哪</th><th>能干什么</th></tr>
+<tr><td>手机版（本页）</td><td class="n">库内 <code>地图.html</code>，离线可开</td><td class="n">五屏十四张静态大图（卫星两套：必应为主、Esri 旧片对照），街道／卫星／地形纯 CSS 切换，零外链、零脚本，390 宽可读（横向滑动看细节）</td></tr>
+<tr><td>电脑版（局域网）</td><td class="n"><code>http://192.168.2.251:8099/kb/place/_map/</code></td><td class="n">Leaflet 可拖拽、滚轮缩放、点位可点开看名称与电话；瓦片与 JS 全在本地，断网也能开</td></tr>
+</table>
+<p class="cap">两版共用同一份点位数据（<code>points.json</code>，28 条），坐标只写一处，不做两份。电脑版只在内网，别往外网暴露。</p>
+
+<table style="margin-top:18px">
+<tr><th>对照项</th><th>手机版（静态）</th><th>电脑版（可缩放）</th></tr>
+<tr><td>落点</td><td class="n"><code>D:\Place\人类阅读\地图.html</code></td><td class="n"><code>http://192.168.2.251:8099/kb/place/_map/</code></td></tr>
+<tr><td>页面体积</td><td class="n">25 KB（HTML，零脚本零外链）</td><td class="n">11.9 KB HTML + Leaflet 本地库 165 KB（7 个文件）</td></tr>
+<tr><td>图像</td><td class="n">10 张 WebP，共 3.4 MB<br>尺寸 1792×1120 — 2560×2235，单张 ≤ 690 KB</td><td class="n">瓦片 1466 张，共 14.3 MB<br>卫星 733 张（10 KB—28 KB／张）／街道 733 张（1 KB—8 KB／张）</td></tr>
+<tr><td>层级</td><td class="n">一次性出图，每屏一个固定比例（0.86 m/px—23.3 m/px）</td><td class="n">全域 z12—14、集镇 z15—17、县城 z15—17、走廊 z9—12、沙中村 z14—16；再放大两级为模糊放大，不留灰洞</td></tr>
+<tr><td>缺片</td><td class="n">0（十四张全部出图）</td><td class="n">0（<code>tiles/_missing.log</code> 为空，无降级补位）</td></tr>
+<tr><td>点位</td><td class="n">名称烧进图里 + 表内逐条列坐标与电话</td><td class="n">地图上 28 个标记，点开看名称／地址／电话／来源／坐标基准</td></tr>
+</table>
+<p class="cap">手机连同一个 Wi-Fi，直接开那个 8099 地址就能用电脑版，不用装任何东西；两版都能在没有公网的情况下打开。</p>
+<p class="cap">两个「单文件版」页（《办事与出行·单文件版》《宾居镇·单文件版》）没有塞地图：它们靠「全在一个文件里」才好拷走，塞图会让体积翻几倍，所以保持原样，要看图走本页。</p>
+</section>
+
+<footer>
+<p><b>制图与核验</b>　图：本页全部底图于 2026-12-23 在本机下载并二次加工（矢量取 OSM 数据自绘，栅格取必应国际版（主）与 Esri（旧片对照）公开瓦片拼接后按经纬度框裁切，标注、比例尺、指北针、署名均为脚本叠加）。坐标：地名库与 poi86 大地坐标列、院方排污信息公示、OSM 节点，逐条记录在 points.json。</p>
+<p><b>署名</b>　街道图数据 © OpenStreetMap contributors（ODbL 1.0）；卫星影像 © Microsoft（必应国际版，WGS84），Esri 旧影像与地形晕渲 © Esri, Maxar, Earthstar Geographics。两套影像成像时间不同。本页仅个人离线使用，不对外分发、不转售、不做瓦片镜像。</p>
+<p><b>限制</b>　非导航数据，非实时底图；点位精度分「POI 级（±50 m）」「地址级（只知道在哪条街）」「未取得」三档，图上与表内均已标注。行政边界、路网走向以现场与官方地图为准。</p>
+</footer>
+
+</div>
+</body>
+</html>

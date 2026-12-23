@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes">
+<title>宾居镇地图 · 可缩放版（电脑／局域网）</title>
+<link rel="stylesheet" href="lib/leaflet.css">
+<style>
+  :root{
+    --ink:#2f2a24; --ink2:#6b6357; --line:#d8d0c0; --paper:#fbf9f3;
+    --accent:#8a6a3b; --warn:#a8542f;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;font-family:"Noto Serif SC","Songti SC",Georgia,"Microsoft YaHei",serif;
+    color:var(--ink);background:var(--paper)}
+  body{display:flex;flex-direction:column;overflow:hidden}
+  #map{position:relative;flex:1 1 auto;min-height:0;z-index:1}
+  .bar{
+    position:relative;z-index:900;flex:0 0 auto;display:flex;flex-wrap:wrap;gap:6px;
+    align-items:center;padding:8px 10px;background:rgba(251,249,243,.97);
+    border-bottom:1px solid var(--line);
+  }
+  .bar h1{font-size:14px;margin:0 8px 0 0;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+  .bar h1 small{font-weight:400;color:var(--ink2);font-size:11px;margin-left:4px}
+  .seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+  .seg button{
+    border:0;background:#fff;color:var(--ink2);font:inherit;font-size:12px;
+    padding:5px 10px;cursor:pointer;border-right:1px solid var(--line);white-space:nowrap;
+  }
+  .seg button:last-child{border-right:0}
+  .seg button.on{background:var(--ink);color:#fff}
+  .seg.layers button.on{background:var(--accent)}
+  .spacer{flex:1}
+  .hint{font-size:11px;color:var(--ink2);white-space:nowrap}
+
+  .leaflet-container{background:#e7e1d3;font-family:inherit}
+  .pin{
+    width:16px;height:16px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
+    border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35);
+  }
+  .pin.town{background:#c0392b}
+  .pin.county{background:#2c6e8f}
+  .pin.village{background:#6b8e4e}
+  .pin.state{background:#7a5a9e}
+  .leaflet-popup-content{font-family:inherit;font-size:13px;line-height:1.65;margin:10px 12px}
+  .leaflet-popup-content b{font-size:14px}
+  .pop-k{color:var(--ink2)}
+  .pop-tel a{color:#1f5f8b;text-decoration:none;font-variant-numeric:tabular-nums}
+  .pop-no{color:var(--warn)}
+  .pop-src{color:#8d8577;font-size:11px;line-height:1.5;margin-top:6px;border-top:1px dotted var(--line);padding-top:5px}
+  .scode{
+    font-size:10.5px;line-height:16px;text-align:center;color:#7a603a;background:rgba(255,253,246,.92);
+    border:1px solid rgba(150,136,112,.7);border-radius:4px;font-variant-numeric:tabular-nums;
+  }
+
+  .panel{
+    position:absolute;z-index:900;right:10px;bottom:10px;max-width:330px;background:rgba(251,249,243,.96);
+    border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.7;color:var(--ink2);
+    box-shadow:0 2px 10px rgba(0,0,0,.08);display:none;
+  }
+  .panel.on{display:block}
+  .panel b{color:var(--ink)}
+  .panel ul{margin:6px 0 0;padding-left:18px}
+  .panel li{margin:2px 0}
+  .leaflet-control-attribution{display:none}
+  .credit{
+    position:absolute;z-index:950;right:6px;bottom:6px;max-width:calc(100% - 12px);
+    font-size:10px;line-height:1.45;text-align:right;color:#4a443a;
+    background:rgba(255,255,255,.84);padding:2px 7px;border-radius:4px;
+    white-space:normal;word-break:break-word;pointer-events:none;
+  }
+  .leaflet-control-scale-line{font-size:10px}
+  @media (max-width:560px){
+    .bar{flex-wrap:wrap;padding:6px 8px;gap:5px 4px}
+    .bar > *{min-width:0}
+    .bar h1{display:none}
+    #scenes{flex:1 1 100%;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+    #scenes button{flex:0 0 auto}
+    #layers{flex:0 0 auto}
+    .spacer{display:none}
+    .bar .seg:last-child{flex:0 0 auto}
+    .seg button{padding:4px 7px;font-size:11.5px}
+    .panel{left:8px;right:8px;max-width:none}
+    .leaflet-control-attribution{font-size:10px}
+    .leaflet-container .leaflet-control-attribution{max-width:calc(100vw - 12px);white-space:normal;line-height:1.35}
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>宾居镇地图<small>可缩放 · 本地瓦片 · 2026-12-23</small></h1>
+  <div class="seg" id="scenes">
+    <button data-scene="02-town" class="on">集镇</button>
+    <button data-scene="01-all">全域</button>
+    <button data-scene="03-county">县城</button>
+    <button data-scene="05-shazhong">沙中村</button>
+    <button data-scene="04-corridor">走廊</button>
+  </div>
+  <div class="seg layers" id="layers">
+    <button data-layer="satb" class="on">卫星·必应</button>
+    <button data-layer="sat">卫星·Esri 旧</button>
+    <button data-layer="street">街道</button>
+    <button data-layer="tdtimg">卫星·天地图</button>
+    <button data-layer="tdtvec">街道·天地图</button>
+  </div>
+  <div class="spacer"></div>
+  <div class="seg"><button id="toggle-pts" class="on">点位</button><button id="toggle-bj">镇界</button><button id="toggle-cia" class="on">注记</button><button id="toggle-st">街巷编号</button><button id="toggle-info">说明</button></div>
+</div>
+
+<div id="map" role="application" aria-label="宾居镇可缩放地图"><div class="credit">卫星：必应国际版（主）© Microsoft · Esri 旧片 © Esri/Maxar · 天地图 © 国家基础地理信息中心（在线）<br>街道 © OpenStreetMap 贡献者（ODbL）· 天地图矢量 © 国家基础地理信息中心<br>街巷 A/B/C 编号为本库自编，非官方街巷名<br>必应/Esri 瓦片 2026-12-23 本地抓取 · 宾居镇地方知识库</div></div>
+
+<div class="panel" id="info">
+  <b>这一版是什么</b><br>
+  两套卫星影像并存：<b>必应国际版</b>（© Microsoft，WGS84，无 GCJ 偏移，实测与 Esri 地物完全重合但更锐）为主源；
+  <b>Esri World_Imagery</b>（© Esri, Maxar, Earthstar Geographics）保留整套旧片作第二源对照。
+  街道层是本机用 OSM 矢量按米制宽度自绘的纸感底图（© OpenStreetMap 贡献者，ODbL）。全部 2026-12-23 抓取/渲染，断网可用。
+  <ul>
+    <li>层级：全域 z12—16；集镇、县城到 <b>z19</b>（约 0.15 m/px，公开影像天花板）；沙中村 z14—16。街道层止于 z17，再深是拉伸上一级，不硬造细节。</li>
+    <li><b>影像不是同一年</b>：必应与 Esri 的成像时间不同（同一地物位置重合，但屋顶、地块、脚手架可见差异）。判读用哪张，弹窗和图例都注明来源名，别把两张当同一时相。</li>
+    <li>集镇街巷在 OSM 里零命名。图上 A1/B7 这类编号是<b>本库自编</b>（A 主干道、B 次干、C 巷道），不是官方街巷名；官方名录公开渠道未取得。</li>
+    <li><b>天地图两层是在线直连</b>（© 国家基础地理信息中心，需外网）：一是官方影像 z1—18 加影像注记，二是官方矢量街道加中文注记——后者是集镇街巷中文名的唯一公开来源。注记层无数据到 z19 会自动隐藏。</li>
+    <li>镇政府电话 0872-7326696（宾居街41号，5 处来源互证）；八个村（社区）电话公开渠道未取得，弹窗写明「需到镇党政办索取」，未拿镇总机充村线。</li>
+    <li>每个点带精度标签：POI 级 / 村庄级，均 ±50 m，没有一条是实地 GNSS 实测；毗村点位取毗村完小，村委会驻点坐标未取得。</li>
+    <li>镇界来自 OSM/Nominatim 多边形，是示意范围，不是勘界成果。村界、地块权属类界线公开数据里没有，本图不画。</li>
+  </ul>
+</div>
+
+<script src="config.js"></script>
+<script src="lib/leaflet.js"></script>
+<script>
+(function(){
+  "use strict";
+  var SCENES = {
+    "01-all":      {name:"全域",   b:[[25.5720,100.3860],[25.7500,100.5720]], z:[12,16]},
+    "02-town":     {name:"集镇",   b:[[25.6815,100.5120],[25.7000,100.5295]], z:[15,19]},
+    "03-county":   {name:"县城",   b:[[25.8050,100.5590],[25.8380,100.6010]], z:[15,19]},
+    "04-corridor": {name:"走廊",   b:[[25.5350,100.1550],[25.8700,100.6300]], z:[9,12]},
+    "05-shazhong": {name:"沙中村", b:[[25.6740,100.4490],[25.7140,100.5200]], z:[14,16]}
+  };
+  var EXT = {satb:"jpg", sat:"jpg", street:"png"};
+  // 天地图（在线直连，需外网；tk 在 config.js，不进版本库）
+  var TDT_TK = window.TDT_TK || "";
+  function tdtUrl(layer){
+    return "https://t{s}.tianditu.gov.cn/" + layer + "_w/wmts?SERVICE=WMTS&REQUEST=GetTile"
+      + "&VERSION=1.0.0&LAYER=" + layer + "&STYLE=default&TILEMATRIXSET=w&FORMAT=tiles"
+      + "&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&tk=" + TDT_TK;
+  }
+  // 各层能「原生」给的层级上限：街道图是本机自绘，深了没有新细节；Esri 旧片只下到 z17
+  var NATIVE = {
+    street: {"01-all":16, "02-town":17, "03-county":17, "04-corridor":12, "05-shazhong":16},
+    sat:    {"01-all":16, "02-town":17, "03-county":17, "04-corridor":12, "05-shazhong":16},
+    satb:   {"01-all":16, "02-town":19, "03-county":19, "04-corridor":12, "05-shazhong":16}
+  };
+  var COLORS = {town:"#c0392b", county:"#2c6e8f", village:"#6b8e4e", state:"#7a5a9e"};
+
+  var map = L.map("map", {
+    zoomControl:true, attributionControl:true, minZoom:8, maxZoom:20,
+    worldCopyJump:false, preferCanvas:false
+  });
+  map.attributionControl.setPrefix("");
+
+  var scene = "02-town", layer = "satb", stOnInit = false;
+  (function(){
+    var h = (location.hash || "").replace("#", "").split("/");
+    if (h[0] && SCENES[h[0]]) scene = h[0];
+    if (h[1] && (EXT[h[1]] || h[1] === "tdtimg" || h[1] === "tdtvec")) layer = h[1];
+    if (h[2] === "st") stOnInit = true;
+  })();
+  var tileLayer = null, ptsLayer = null, bjLayer = null, ptsOn = true;
+  var stLayer = null, stOn = false, STINFO = null;
+  var ciaOn = true;
+  var ALLPTS = [], pcount = 0;
+
+  // 兜底底层：本地必应瓦片只覆盖固定框，框外由天地图在线影像补满，避免出现米色空底
+  var baseFallback = null;
+  function ensureFallback(){
+    if (!baseFallback){
+      baseFallback = L.tileLayer(tdtUrl("img"), {
+        subdomains: "01234567", minZoom: 8, maxZoom: 22,
+        minNativeZoom: 3, maxNativeZoom: 18,
+        noWrap: true, keepBuffer: 2, tileSize: 256, updateWhenIdle: false
+      });
+    }
+    if (!map.hasLayer(baseFallback)) baseFallback.addTo(map);
+    baseFallback.bringToBack();
+  }
+  function dropFallback(){
+    if (baseFallback && map.hasLayer(baseFallback)) map.removeLayer(baseFallback);
+  }
+
+  function makeTiles(sc, ly){
+    var c = SCENES[sc], z = c.z;
+    var nat = (NATIVE[ly] || {})[sc] || z[1];
+    return L.tileLayer("tiles/" + sc + "/" + ly + "/{z}/{x}/{y}." + EXT[ly], {
+      minZoom: z[0], maxZoom: z[1] + 1,
+      minNativeZoom: z[0], maxNativeZoom: nat,
+      bounds: L.latLngBounds(c.b), noWrap: true, keepBuffer: 2,
+      attribution: "", tileSize: 256, updateWhenIdle: false
+    });
+  }
+
+  // 天地图在线层：img=影像，cia=影像注记（透明），vec=矢量街道，cva=矢量注记
+  function makeTdt(sc, kind){
+    var c = SCENES[sc], g = L.layerGroup();
+    var pair = kind === "img" ? [["img","jpg"],["cia","png"]] : [["vec","png"],["cva","png"]];
+    pair.forEach(function(pp){
+      L.tileLayer(tdtUrl(pp[0]), {
+        subdomains: "01234567",
+        minZoom: 8, maxZoom: c.z[1] + 2,
+        minNativeZoom: 3, maxNativeZoom: 18,
+        noWrap: true, keepBuffer: 2, tileSize: 256, updateWhenIdle: false
+      }).addTo(g);
+    });
+    return g;
+  }
+
+  // 独立注记叠层：矢量注记 cva（中文路名/村名/机构名，比影像注记 cia 密）。
+  // 天地图注记在 z17 返回空瓦片、z18 才有数据，故按原生层级分档取瓦片：
+  //   z<=17 取 z16（z17 放大 2 倍，字可读）、z>=18 取 z18（1:1，最锐）
+  var ciaCur = null, ciaNat = 0;
+  function ciaLayerFor(nat){
+    return L.tileLayer(tdtUrl("cva"), {
+      subdomains: "01234567", minZoom: 8, maxZoom: 22,
+      minNativeZoom: nat, maxNativeZoom: nat,
+      noWrap: true, keepBuffer: 3, tileSize: 256, updateWhenIdle: false
+    });
+  }
+  function syncCia(){
+    var z = map.getZoom();
+    var want = ciaOn && !!TDT_TK && layer !== "tdtimg" && layer !== "tdtvec";
+    if (!want){
+      if (ciaCur && map.hasLayer(ciaCur)) map.removeLayer(ciaCur);
+      return;
+    }
+    var nat = z >= 18 ? 18 : 16;
+    if (ciaNat !== nat){
+      if (ciaCur && map.hasLayer(ciaCur)) map.removeLayer(ciaCur);
+      ciaCur = ciaLayerFor(nat); ciaNat = nat;
+    }
+    if (!map.hasLayer(ciaCur)) ciaCur.addTo(map);
+  }
+
+  function inScene(p, c, pad){
+    pad = pad || 0;
+    var b = c.b, s = b[0][0], w = b[0][1], n = b[1][0], e = b[1][1];
+    var dy = (n - s) * pad, dx = (e - w) * pad;
+    return p.lat >= s - dy && p.lat <= n + dy && p.lon >= w - dx && p.lon <= e + dx;
+  }
+
+  var PJ = {};
+  function buildPts(){
+    if (ptsLayer) map.removeLayer(ptsLayer);
+    ptsLayer = L.layerGroup();
+    PJ = {};
+    var c = SCENES[scene];
+    pcount = 0;
+    ALLPTS.forEach(function(p){
+      if (!inScene(p, c, 0.02)) return;
+      pcount++;
+      var mk = L.marker([p.lat, p.lon], {icon:pinIcon(p), title:p.name, riseOnHover:true})
+        .bindPopup(popupHtml(p), {maxWidth:300, autoPanPadding:[20,70]})
+        .addTo(ptsLayer);
+      PJ[p.id] = mk;
+    });
+    if (ptsOn) ptsLayer.addTo(map);
+    var want = (location.search.match(/[?&]pt=([\w\-]+)/) || [])[1];
+    if (want && PJ[want]){
+      map.setView(PJ[want].getLatLng(), Math.max(map.getZoom(), 16));
+      PJ[want].openPopup();
+    }
+  }
+
+  function apply(){
+    if (tileLayer) map.removeLayer(tileLayer);
+    if (layer === "tdtimg") { dropFallback(); tileLayer = makeTdt(scene, "img"); }
+    else if (layer === "tdtvec") { dropFallback(); tileLayer = makeTdt(scene, "vec"); }
+    else { ensureFallback(); tileLayer = makeTiles(scene, layer); }
+    tileLayer.addTo(map);
+    syncCia();
+    document.querySelectorAll("#scenes button").forEach(function(b){
+      b.classList.toggle("on", b.dataset.scene === scene);
+    });
+    document.querySelectorAll("#layers button").forEach(function(b){
+      b.classList.toggle("on", b.dataset.layer === layer);
+    });
+    var c = SCENES[scene];
+    map.setMinZoom(Math.max(8, c.z[0]));
+    map.setMaxZoom(c.z[1] + 2);
+    var bb = L.latLngBounds(c.b);
+    map.setMaxBounds(bb.pad(0.45));
+    map.fitBounds(bb.pad(0.04));
+    var zWant = parseInt((location.search.match(/[?&]z=(\d+)/) || [])[1], 10);
+    if (zWant) map.setZoom(Math.min(zWant, c.z[1] + 2));
+    buildPts();
+    if (history.replaceState) history.replaceState(null, "", "#" + scene + "/" + layer);
+    var t = document.querySelector(".bar h1 small");
+    if (t && ALLPTS.length) t.textContent = "可缩放 · 本地瓦片 · 本屏 " + pcount + " 个点位 · 2026-12-23";
+  }
+
+  document.getElementById("scenes").addEventListener("click", function(e){
+    var b = e.target.closest("button"); if(!b) return;
+    scene = b.dataset.scene; apply();
+  });
+  document.getElementById("layers").addEventListener("click", function(e){
+    var b = e.target.closest("button"); if(!b) return;
+    layer = b.dataset.layer;
+    var zs = map.getZoom();
+    apply();
+    map.setZoom(Math.min(zs, SCENES[scene].z[1] + 2));
+  });
+
+  L.control.scale({imperial:false, metric:true, maxWidth:140}).addTo(map);
+
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function(ch){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[ch];
+    });
+  }
+  function popupHtml(p){
+    var ph = p.phone || "未取得";
+    var tel = ph === "未取得" || ph === "—" || ph === ""
+      ? '<span class="pop-no">' + esc(ph) + '</span>'
+      : '<a href="tel:' + esc(ph.replace(/[^0-9,\/]/g,"").split("/")[0]) + '">' + esc(ph) + '</a>';
+    var acc = p.accuracy ? (p.accuracy + (p.acc_m ? ' ±' + p.acc_m + ' m' : '')) : "—";
+    return '<b>' + esc(p.name) + '</b><br>'
+      + '<span class="pop-k">地址</span> ' + esc(p.addr || "未取得") + '<br>'
+      + '<span class="pop-k">电话</span> <span class="pop-tel">' + tel + '</span>'
+      + (ph === "未取得" && p.phone_note ? '<br><span class="pop-no">' + esc(p.phone_note) + '</span>' : '')
+      + '<br><span class="pop-k">精度</span> ' + esc(acc)
+      + (p.acc_note ? '<br><span class="pop-no">' + esc(p.acc_note) + '</span>' : '')
+      + (p.id === "picun" ? '<br><span class="pop-no">村委会驻点坐标未取得，点位取毗村完小</span>' : '')
+      + '<div class="pop-src">来源：' + esc(p.src) + '<br>坐标基准：源 ' + esc(p.datum_src)
+      + '→ 本图 WGS84</div>';
+  }
+
+  fetch("streets.json", {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(doc){
+    var CLSC = {A:"#a8542f", B:"#8a6a3b", C:"#7d7768"};
+    stLayer = L.layerGroup();
+    (doc.segs || []).forEach(function(s){
+      var latlngs = s.pts.map(function(p){ return [p[1], p[0]]; });
+      L.polyline(latlngs, {color:CLSC[s.cls] || "#8a6a3b", weight:s.cls === "A" ? 3 : 2,
+        opacity:.55, interactive:false}).addTo(stLayer);
+      if (!s.code) return;
+      var mid = latlngs[Math.floor(latlngs.length / 2)];
+      L.marker(mid, {interactive:true, icon:L.divIcon({
+        className:"", iconSize:[30,18], iconAnchor:[15,9],
+        html:'<div class="scode" title="本库自编编号，非官方街巷名">' + esc(s.code) + '</div>'
+      })}).bindTooltip(s.code + "（本库自编，非官方街巷名）", {direction:"top"}).addTo(stLayer);
+    });
+    STINFO = doc;
+    if (stOn) stLayer.addTo(map);
+  }).catch(function(){});
+
+  function pinIcon(p){
+    var col = COLORS[p.group] || "#8a6a3b";
+    return L.divIcon({
+      className: "", iconSize:[16,16], iconAnchor:[8,16], popupAnchor:[0,-14],
+      html: '<div class="pin ' + esc(p.group) + '" style="background:' + col + '"></div>'
+    });
+  }
+
+  fetch("points.json", {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(doc){
+    ALLPTS = doc.points;
+    buildPts();
+    document.querySelector(".bar h1 small").textContent =
+      "可缩放 · 本地瓦片 · 本屏 " + pcount + " 个点位 · 2026-12-23";
+  }).catch(function(err){
+    console.warn("points.json 读取失败", err);
+  });
+
+  fetch("boundary.json", {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(gj){
+    bjLayer = L.geoJSON(gj, {
+      interactive:false,
+      style:{color:"#8a3a2a", weight:2, opacity:.75, dashArray:"7 5", fill:false}
+    });
+  }).catch(function(){});
+
+  document.getElementById("toggle-pts").addEventListener("click", function(){
+    ptsOn = !ptsOn; this.classList.toggle("on", ptsOn);
+    if (!ptsLayer) return;
+    if (ptsOn) ptsLayer.addTo(map); else map.removeLayer(ptsLayer);
+  });
+  document.getElementById("toggle-bj").addEventListener("click", function(){
+    if (!bjLayer) return;
+    var on = this.classList.toggle("on");
+    if (on) bjLayer.addTo(map); else map.removeLayer(bjLayer);
+  });
+  document.getElementById("toggle-cia").addEventListener("click", function(){
+    ciaOn = this.classList.toggle("on");
+    syncCia();
+  });
+  document.getElementById("toggle-st").addEventListener("click", function(){
+    var on = this.classList.toggle("on");
+    stOn = on;
+    if (!stLayer) return;
+    if (on) stLayer.addTo(map); else map.removeLayer(stLayer);
+  });
+  document.getElementById("toggle-info").addEventListener("click", function(){
+    var on = this.classList.toggle("on");
+    document.getElementById("info").classList.toggle("on", on);
+  });
+
+  // 没有 tk 时：隐藏天地图相关按钮，选址若指向天地图层则回落必应
+  if (!TDT_TK){
+    ["tdtimg", "tdtvec"].forEach(function(l){
+      var b = document.querySelector('#layers button[data-layer="' + l + '"]');
+      if (b) b.style.display = "none";
+    });
+    var cb0 = document.getElementById("toggle-cia");
+    if (cb0) cb0.style.display = "none";
+    if (layer === "tdtimg" || layer === "tdtvec") layer = "satb";
+  }
+  map.on("zoomend", syncCia);
+  apply();
+  if (stOnInit){
+    stOn = true;
+    var tb = document.getElementById("toggle-st");
+    if (tb) tb.classList.add("on");
+    if (stLayer) stLayer.addTo(map);
+  }
+  setTimeout(function(){ map.invalidateSize(); }, 150);
+  window.addEventListener("resize", function(){ map.invalidateSize(); });
+})();
+</script>
+</body>
+</html>

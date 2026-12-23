@@ -6,3 +6,18 @@ Thumbs.db
 _台账/_bak/
 # 发人用的图片内联单文件版，由生成脚本产出，不进版本库
 人类阅读/*·单文件版.html
+# 天地图密钥：个人配置，不进版本库（模板见 人类阅读/_map/config.example.js）
+人类阅读/_map/config.js
+# 电脑版地图瓦片：可再生资产（重跑取瓦片脚本即可），不进版本库
+人类阅读/_map/tiles/
+# 地图核对截图与临时页面
+人类阅读/_map/_*
+# 地图工具的抓取缓存与探测样张（脚本保留，缓存可再生）
+人类阅读/_tools/osmdata/
+人类阅读/_tools/tilecache/
+人类阅读/_tools/_*
+人类阅读/_tools/p-*.png
+人类阅读/_tools/t_*.json
+人类阅读/_tools/_tiles.log
+# _map 下的图片副本（正文引用的是 人类阅读/img/maps/）
+人类阅读/_map/img/
