@@ -21,8 +21,12 @@ description: 回答"某个地方能不能干、有没有补贴、本地什么价
 ### 第一步 查库，标出库内日期
 
 ```powershell
-powershell -File C:\Users\xyh\Doubao\skills\kb-pipeline\scripts\kb-search.ps1 "关键词" -Root "D:\Place"
+powershell -File "D:\Place\_tools\place-search.ps1" "关键词" -Limit 10
 ```
+
+这个脚本只依赖 PowerShell 本身，用 `$PSScriptRoot` 定位库根，**整个库打包到别处也能跑**，不依赖 Kensaku。
+
+不要用 `kb-search.ps1`：那个是书库专用，写死了 cards/livestock 目录正则，混用会互相污染。
 
 检索不到就直接列目录找。找到后记下三件事：**文件路径、文件里写的发布日期、入库日期**。
 
