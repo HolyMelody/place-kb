@@ -66,6 +66,19 @@ nav a{color:#6b6560;text-decoration:none;font-size:13px;padding:4px 9px;border-r
 nav a:hover{background:#efe9dc;color:#23201c}
 nav a.active{background:#efe9dc;color:#23201c;font-weight:600}
 @media(max-width:700px){nav a{font-size:12.5px;padding:3px 6px}.nav-brand{display:none}}
+/* —— 图表 —— */
+.fig{margin:24px 0;border:1px solid var(--line);background:var(--card);padding:18px 16px 12px}
+.fig svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+.fig svg text{font-family:inherit}
+.fig figcaption{font-size:12.5px;color:var(--ink3);margin-top:10px;line-height:1.8}
+.fig figcaption b{color:var(--ink);font-weight:600}
+.fig figcaption .fig-src{display:block;font-size:11.5px;color:var(--ink3);margin-top:5px;word-break:break-all}
+@media(max-width:520px){.fig{padding:14px 10px 10px}}
+
+/* —— 窄屏补偿：489px 下让图吃满可用宽度，viewBox 内的字号才不被压到 12px 以下 —— */
+@media(max-width:520px){
+  .fig{margin-left:-10px;margin-right:-10px;padding:10px 6px 8px}
+}
 </style>
 </head>
 <body>
@@ -117,8 +130,8 @@ nav a.active{background:#efe9dc;color:#23201c;font-weight:600}
   </defs>
   <rect width="780" height="450" fill="#fffefb"/>
   <line x1="400" y1="72" x2="400" y2="404" stroke="#e2dccd" stroke-width="1" stroke-dasharray="5 7"/>
-  <text x="200" y="62" font-size="12" text-anchor="middle" fill="#b8b0a4" font-family="sans-serif" letter-spacing="3">半 山 区</text>
-  <text x="592" y="62" font-size="12" text-anchor="middle" fill="#b8b0a4" font-family="sans-serif" letter-spacing="3">坝 区</text>
+  <text x="200" y="62" font-size="12.5" text-anchor="middle" fill="#b8b0a4" font-family="sans-serif" letter-spacing="3">半 山 区</text>
+  <text x="592" y="62" font-size="12.5" text-anchor="middle" fill="#b8b0a4" font-family="sans-serif" letter-spacing="3">坝 区</text>
   <text x="20" y="36" font-size="11.5" fill="#b8b0a4" font-family="sans-serif">示意方位图 · 非等比例 · 不用于导航</text>
   <g transform="translate(744,30)">
     <path d="M0,0 L7,21 L0,16 L-7,21 Z" fill="#b4552d"/>
@@ -199,6 +212,59 @@ nav a.active{background:#efe9dc;color:#23201c;font-weight:600}
 <div class="warn">
 <b>票价有冲突，以窗口为准</b>：官方线路信息表列宾川—下关 21 元；2025 年 3 月新闻称已降为 15 元、全程约 80 分钟；2026 年 4 月小马可达开通的报道仍写"原价 21 元/座"，可见 21 元更像常态价、15 元未延续。<strong>三套口径并存，本页照录不合并</strong>，买票按窗口实收。昆明班次另有 07:30、08:40、10:10、12:00 等版本（另一来源），同样以站内时刻为准。
 </div>
+<figure class="fig">
+<svg viewBox="0 0 460 348" role="img" aria-label="宾川汽车客运站九条去向的每日发车班次与票价条形图">
+  <text x="106" y="40" font-size="12.5" fill="#8b847c">班/天（每日发车班次）</text>
+  <text x="452" y="40" font-size="12.5" text-anchor="end" fill="#8b847c">票价</text>
+  <line x1="178.0" y1="50" x2="178.0" y2="292" stroke="#e3ded5" stroke-width="1"/>
+  <text x="178.0" y="308" font-size="12.5" text-anchor="middle" fill="#8b847c">10</text>
+  <line x1="250.0" y1="50" x2="250.0" y2="292" stroke="#e3ded5" stroke-width="1"/>
+  <text x="250.0" y="308" font-size="12.5" text-anchor="middle" fill="#8b847c">20</text>
+  <line x1="322.0" y1="50" x2="322.0" y2="292" stroke="#e3ded5" stroke-width="1"/>
+  <text x="322.0" y="308" font-size="12.5" text-anchor="middle" fill="#8b847c">30</text>
+  <line x1="106" y1="50" x2="106" y2="292" stroke="#cdc6b8" stroke-width="1"/>
+  <text x="106" y="308" font-size="12.5" text-anchor="middle" fill="#8b847c">0</text>
+  <text x="98" y="70" font-size="12.5" text-anchor="end" fill="#23201c">下关</text>
+  <rect x="106" y="59" width="252.0" height="14" fill="#8c5a3c"/>
+  <text x="363.0" y="70" font-size="12.5" fill="#23201c">35</text>
+  <text x="452" y="70" font-size="12.5" text-anchor="end" fill="#5c5650">21 元</text>
+  <text x="98" y="96" font-size="12.5" text-anchor="end" fill="#23201c">祥云</text>
+  <rect x="106" y="85" width="252.0" height="14" fill="#8c5a3c"/>
+  <text x="363.0" y="96" font-size="12.5" fill="#23201c">35</text>
+  <text x="452" y="96" font-size="12.5" text-anchor="end" fill="#5c5650">20 元</text>
+  <text x="98" y="122" font-size="12.5" text-anchor="end" fill="#23201c">鸡足山</text>
+  <rect x="106" y="111" width="108.0" height="14" fill="#8c5a3c"/>
+  <text x="219.0" y="122" font-size="12.5" fill="#23201c">15</text>
+  <text x="452" y="122" font-size="12.5" text-anchor="end" fill="#5c5650">15 元</text>
+  <text x="98" y="148" font-size="12.5" text-anchor="end" fill="#23201c">黄坪</text>
+  <rect x="106" y="137" width="50.4" height="14" fill="#8c5a3c"/>
+  <text x="161.4" y="148" font-size="12.5" fill="#23201c">7</text>
+  <text x="452" y="148" font-size="12.5" text-anchor="end" fill="#5c5650">17 元</text>
+  <text x="98" y="174" font-size="12.5" text-anchor="end" fill="#23201c">南涧</text>
+  <rect x="106" y="163" width="43.2" height="14" fill="#8c5a3c"/>
+  <text x="154.2" y="174" font-size="12.5" fill="#23201c">6</text>
+  <text x="452" y="174" font-size="12.5" text-anchor="end" fill="#5c5650">34 元</text>
+  <text x="98" y="200" font-size="12.5" text-anchor="end" fill="#23201c">昆明</text>
+  <rect x="106" y="189" width="36.0" height="14" fill="#8c5a3c"/>
+  <text x="147.0" y="200" font-size="12.5" fill="#23201c">5</text>
+  <text x="452" y="200" font-size="12.5" text-anchor="end" fill="#5c5650">79 元</text>
+  <text x="98" y="226" font-size="12.5" text-anchor="end" fill="#23201c">攀枝花</text>
+  <rect x="106" y="215" width="28.8" height="14" fill="#8c5a3c"/>
+  <text x="139.8" y="226" font-size="12.5" fill="#23201c">4</text>
+  <text x="452" y="226" font-size="12.5" text-anchor="end" fill="#5c5650">110 元</text>
+  <text x="98" y="252" font-size="12.5" text-anchor="end" fill="#23201c">丽江</text>
+  <rect x="106" y="241" width="14.4" height="14" fill="#8c5a3c"/>
+  <text x="125.4" y="252" font-size="12.5" fill="#23201c">2</text>
+  <text x="452" y="252" font-size="12.5" text-anchor="end" fill="#5c5650">116 元</text>
+  <text x="98" y="278" font-size="12.5" text-anchor="end" fill="#23201c">永胜</text>
+  <rect x="106" y="267" width="7.2" height="14" fill="#8c5a3c"/>
+  <text x="118.2" y="278" font-size="12.5" fill="#23201c">1</text>
+  <text x="452" y="278" font-size="12.5" text-anchor="end" fill="#5c5650">30 元</text>
+</svg>
+<figcaption><b>图 1｜宾川汽车客运站九条去向的每日班次（班/天）与票价（元）</b>
+横轴为每日发车班次（0—30 班刻度，35 班封顶），右侧列为票价；两项照抄站内线路信息表，核验日 2026-12-23。票价三套口径并存的下关线（21 元／2025-03 新闻称降为 15 元／2026-04 报道仍写原价 21 元），图上只落 21 元，并列不合并、不取平均，买票以窗口实收为准；本图不画里程与耗时。
+<span class="fig-src">来源：宾川汽车客运站线路信息表；县交通运输局公开线路信息（明细见本页"八、这些数据从哪来"）</span></figcaption>
+</figure>
 </section><section>
 <h2>三、县城里，各机构到底在哪</h2>
 <p class="lead">县城是<strong>金牛镇</strong>。外地人第一次来最容易犯的错，是以为"政府部门都在县政府大院"——实际上办事窗口高度集中在<strong>金城印象（印象天街）</strong>这一个商业综合体里，不在政府大院。</p>
@@ -221,35 +287,35 @@ nav a.active{background:#efe9dc;color:#23201c;font-weight:600}
   <text x="380" y="382" font-size="11" text-anchor="middle" fill="#a9a29a" font-family="sans-serif" paint-order="stroke" stroke="#fffefb" stroke-width="4">原点 · 到县城先到这里</text>
 
   <circle cx="186" cy="238" r="12" fill="#b4552d"/>
-  <text x="186" y="243" font-size="12" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">1</text>
+  <text x="186" y="243" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">1</text>
   <text x="186" y="212" font-size="13" text-anchor="middle" fill="#3a352e" font-family="sans-serif" paint-order="stroke" stroke="#fffefb" stroke-width="4">县人民医院</text>
 
   <circle cx="328" cy="241" r="12" fill="#4a6b5d"/>
-  <text x="328" y="246" font-size="12" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">2</text>
+  <text x="328" y="246" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">2</text>
   <text x="328" y="222" font-size="13" text-anchor="middle" fill="#3a352e" font-family="sans-serif" paint-order="stroke" stroke="#fffefb" stroke-width="4">民政局</text>
 
   <circle cx="334" cy="275" r="12" fill="#b4552d"/>
-  <text x="334" y="280" font-size="12" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">3</text>
+  <text x="334" y="280" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">3</text>
   <text x="334" y="302" font-size="13" text-anchor="middle" fill="#3a352e" font-family="sans-serif" paint-order="stroke" stroke="#fffefb" stroke-width="4">医保局</text>
 
   <circle cx="401" cy="214" r="12" fill="#4a6b5d"/>
-  <text x="401" y="219" font-size="12" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">4</text>
+  <text x="401" y="219" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">4</text>
   <text x="387" y="198" font-size="13" text-anchor="end" fill="#3a352e" font-family="sans-serif" paint-order="stroke" stroke="#fffefb" stroke-width="4">税务局办税厅</text>
 
   <circle cx="473" cy="240" r="12" fill="#4a6b5d"/>
-  <text x="473" y="245" font-size="12" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">5</text>
+  <text x="473" y="245" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">5</text>
   <text x="473" y="266" font-size="13" text-anchor="middle" fill="#3a352e" font-family="sans-serif" paint-order="stroke" stroke="#fffefb" stroke-width="4">金城印象 · 天街</text>
 
   <circle cx="449" cy="176" r="12" fill="#4a6b5d"/>
-  <text x="449" y="181" font-size="12" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">6</text>
+  <text x="449" y="181" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">6</text>
   <text x="449" y="152" font-size="13" text-anchor="middle" fill="#3a352e" font-family="sans-serif" paint-order="stroke" stroke="#fffefb" stroke-width="4">县公安局</text>
 
   <circle cx="226" cy="319" r="12" fill="#4a6b5d"/>
-  <text x="226" y="324" font-size="12" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">7</text>
+  <text x="226" y="324" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">7</text>
   <text x="226" y="345" font-size="13" text-anchor="middle" fill="#3a352e" font-family="sans-serif" paint-order="stroke" stroke="#fffefb" stroke-width="4">交警大队</text>
 
   <circle cx="103" cy="497" r="12" fill="#4a6b5d"/>
-  <text x="103" y="502" font-size="12" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">8</text>
+  <text x="103" y="502" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">8</text>
   <text x="103" y="523" font-size="13" text-anchor="middle" fill="#3a352e" font-family="sans-serif" paint-order="stroke" stroke="#fffefb" stroke-width="4">车管所 · 杨公箐</text>
 
   <line x1="380" y1="330" x2="103" y2="497" stroke="#ddd6c6" stroke-width="1.2" stroke-dasharray="3 5"/>

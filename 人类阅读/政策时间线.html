@@ -74,6 +74,20 @@ nav a{color:#6b6560;text-decoration:none;font-size:13px;padding:4px 9px;border-r
 nav a:hover{background:#efe9dc;color:#23201c}
 nav a.active{background:#efe9dc;color:#23201c;font-weight:600}
 @media(max-width:700px){nav a{font-size:12.5px;padding:3px 6px}.nav-brand{display:none}}
+/* —— 图表 —— */
+.fig{margin:20px 0;background:#fbf9f3;border:1px solid var(--line);border-radius:12px;padding:16px 14px 10px}
+.fig svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+.fig svg text{font-family:inherit}
+.fig figcaption{font-size:12.5px;color:var(--sub);line-height:1.75;margin-top:10px}
+.fig figcaption b{color:var(--ink);font-weight:600}
+.fig figcaption .fig-src{display:block;font-size:11.5px;color:var(--gray);margin-top:5px;word-break:break-all}
+.fig .fig-key{display:block;font-size:12px;color:var(--sub);margin-top:6px}
+@media(max-width:520px){.fig{padding:12px 10px 8px}}
+
+/* —— 窄屏补偿：489px 下让图吃满可用宽度，viewBox 内的字号才不被压到 12px 以下 —— */
+@media(max-width:520px){
+  .fig{margin-left:-12px;margin-right:-12px;padding:10px 6px 8px}
+}
 </style>
 </head>
 <body>
@@ -188,6 +202,145 @@ nav a.active{background:#efe9dc;color:#23201c;font-weight:600}
       <li><b>省级待核：</b>《云南省固体废物污染环境防治条例》上位法已废止，目前仅见 2026-09-18 修正决定，未见省人大清理废止决定，按待核对待；DB53/T 1467-2026《畜禽养殖污染防治技术指南》2026-07-10 发布、2026-10-10 实施，标准原文未取得。</li>
     </ul>
   </div>
+</section>
+
+<!-- ===== 图 1：四线转折点时间轴 ===== -->
+<section class="wrap">
+<figure class="fig">
+<svg viewBox="0 0 460 384" role="img" aria-label="补贴、准入、环保、用地四条政策线 2006—2026 年转折点时间轴：实心点为单年节点，半透明竖条为区间节点，颜色按现行、待核未取得、已废止已到期区分">
+  <line x1="150" y1="30" x2="150" y2="366" stroke="#e3ddcf" stroke-width="1"/>
+  <line x1="250" y1="30" x2="250" y2="366" stroke="#e3ddcf" stroke-width="1"/>
+  <line x1="350" y1="30" x2="350" y2="366" stroke="#e3ddcf" stroke-width="1"/>
+  <line x1="50" y1="30" x2="450" y2="30" stroke="#e3ddcf" stroke-width="1"/>
+  <line x1="50" y1="46" x2="450" y2="46" stroke="#eee9dc" stroke-width="1"/>
+  <line x1="50" y1="62" x2="450" y2="62" stroke="#eee9dc" stroke-width="1"/>
+  <line x1="50" y1="78" x2="450" y2="78" stroke="#eee9dc" stroke-width="1"/>
+  <line x1="50" y1="94" x2="450" y2="94" stroke="#eee9dc" stroke-width="1"/>
+  <line x1="50" y1="110" x2="450" y2="110" stroke="#eee9dc" stroke-width="1"/>
+  <line x1="50" y1="126" x2="450" y2="126" stroke="#eee9dc" stroke-width="1"/>
+  <line x1="50" y1="142" x2="450" y2="142" stroke="#eee9dc" stroke-width="1"/>
+  <line x1="50" y1="158" x2="450" y2="158" stroke="#eee9dc" stroke-width="1"/>
+  <line x1="50" y1="174" x2="450" y2="174" stroke="#eee9dc" stroke-width="1"/>
+  <line x1="50" y1="190" x2="450" y2="190" stroke="#eee9dc" stroke-width="1"/>
+  <line x1="50" y1="206" x2="450" y2="206" stroke="#eee9dc" stroke-width="1"/>
+  <line x1="50" y1="222" x2="450" y2="222" stroke="#eee9dc" stroke-width="1"/>
+  <line x1="50" y1="238" x2="450" y2="238" stroke="#eee9dc" stroke-width="1"/>
+  <line x1="50" y1="254" x2="450" y2="254" stroke="#eee9dc" stroke-width="1"/>
+  <line x1="50" y1="270" x2="450" y2="270" stroke="#eee9dc" stroke-width="1"/>
+  <line x1="50" y1="286" x2="450" y2="286" stroke="#eee9dc" stroke-width="1"/>
+  <line x1="50" y1="302" x2="450" y2="302" stroke="#eee9dc" stroke-width="1"/>
+  <line x1="50" y1="318" x2="450" y2="318" stroke="#eee9dc" stroke-width="1"/>
+  <line x1="50" y1="334" x2="450" y2="334" stroke="#eee9dc" stroke-width="1"/>
+  <line x1="50" y1="350" x2="450" y2="350" stroke="#eee9dc" stroke-width="1"/>
+  <line x1="50" y1="366" x2="450" y2="366" stroke="#e3ddcf" stroke-width="1"/>
+  <text x="44" y="42" text-anchor="end" font-size="12.5" fill="#5c626b">2006</text>
+  <text x="44" y="74" text-anchor="end" font-size="12.5" fill="#5c626b">2008</text>
+  <text x="44" y="106" text-anchor="end" font-size="12.5" fill="#5c626b">2010</text>
+  <text x="44" y="138" text-anchor="end" font-size="12.5" fill="#5c626b">2012</text>
+  <text x="44" y="170" text-anchor="end" font-size="12.5" fill="#5c626b">2014</text>
+  <text x="44" y="202" text-anchor="end" font-size="12.5" fill="#5c626b">2016</text>
+  <text x="44" y="234" text-anchor="end" font-size="12.5" fill="#5c626b">2018</text>
+  <text x="44" y="266" text-anchor="end" font-size="12.5" fill="#5c626b">2020</text>
+  <text x="44" y="298" text-anchor="end" font-size="12.5" fill="#5c626b">2022</text>
+  <text x="44" y="330" text-anchor="end" font-size="12.5" fill="#5c626b">2024</text>
+  <text x="44" y="362" text-anchor="end" font-size="12.5" fill="#5c626b">2026</text>
+  <text x="100" y="20" text-anchor="middle" font-size="12.5" fill="#22262c" font-weight="600">补贴线</text>
+  <text x="200" y="20" text-anchor="middle" font-size="12.5" fill="#22262c" font-weight="600">准入线</text>
+  <text x="300" y="20" text-anchor="middle" font-size="12.5" fill="#22262c" font-weight="600">环保线</text>
+  <text x="400" y="20" text-anchor="middle" font-size="12.5" fill="#22262c" font-weight="600">用地线</text>
+  <rect x="94" y="254" width="12" height="112" fill="#3a6ea5" fill-opacity="0.22" stroke="#3a6ea5" stroke-opacity="0.5" stroke-width="0.8"/>
+  <rect x="88" y="270" width="12" height="96" fill="#3a6b5c" fill-opacity="0.22" stroke="#3a6b5c" stroke-opacity="0.5" stroke-width="0.8"/>
+  <rect x="100" y="286" width="12" height="80" fill="#3a6b5c" fill-opacity="0.22" stroke="#3a6b5c" stroke-opacity="0.5" stroke-width="0.8"/>
+  <rect x="112" y="270" width="12" height="96" fill="#3a6b5c" fill-opacity="0.22" stroke="#3a6b5c" stroke-opacity="0.5" stroke-width="0.8"/>
+  <rect x="194" y="142" width="12" height="32" fill="#3a6b5c" fill-opacity="0.22" stroke="#3a6b5c" stroke-opacity="0.5" stroke-width="0.8"/>
+  <rect x="294" y="142" width="12" height="32" fill="#3a6b5c" fill-opacity="0.22" stroke="#3a6b5c" stroke-opacity="0.5" stroke-width="0.8"/>
+  <rect x="294" y="254" width="12" height="112" fill="#c9c2b3" fill-opacity="0.25" stroke="#c9c2b3" stroke-opacity="0.6" stroke-width="0.8"/>
+  <circle cx="100" cy="246" r="4" fill="#b4552d" stroke="#fff" stroke-width="1"/>
+  <circle cx="100" cy="278" r="4" fill="#3a6b5c" stroke="#fff" stroke-width="1"/>
+  <circle cx="100" cy="342" r="4" fill="#3a6b5c" stroke="#fff" stroke-width="1"/>
+  <circle cx="200" cy="214" r="4" fill="#b4552d" stroke="#fff" stroke-width="1"/>
+  <circle cx="192" cy="278" r="4" fill="#3a6ea5" stroke="#fff" stroke-width="1"/>
+  <circle cx="200" cy="246" r="4" fill="#3a6b5c" stroke="#fff" stroke-width="1"/>
+  <circle cx="200" cy="294" r="4" fill="#3a6b5c" stroke="#fff" stroke-width="1"/>
+  <circle cx="200" cy="342" r="4" fill="#3a6b5c" stroke="#fff" stroke-width="1"/>
+  <circle cx="208" cy="38" r="4" fill="#3a6b5c" stroke="#fff" stroke-width="1"/>
+  <circle cx="208" cy="86" r="4" fill="#3a6b5c" stroke="#fff" stroke-width="1"/>
+  <circle cx="208" cy="278" r="4" fill="#3a6b5c" stroke="#fff" stroke-width="1"/>
+  <circle cx="200" cy="310" r="4" fill="#3a6b5c" stroke="#fff" stroke-width="1"/>
+  <circle cx="300" cy="214" r="4" fill="#3a6b5c" stroke="#fff" stroke-width="1"/>
+  <circle cx="300" cy="246" r="4" fill="#3a6b5c" stroke="#fff" stroke-width="1"/>
+  <circle cx="292" cy="262" r="4" fill="#b4552d" stroke="#fff" stroke-width="1"/>
+  <circle cx="308" cy="358" r="4" fill="#3a6b5c" stroke="#fff" stroke-width="1"/>
+  <circle cx="300" cy="278" r="4" fill="#3a6b5c" stroke="#fff" stroke-width="1"/>
+  <circle cx="300" cy="294" r="4" fill="#3a6ea5" stroke="#fff" stroke-width="1"/>
+  <circle cx="300" cy="326" r="4" fill="#3a6b5c" stroke="#fff" stroke-width="1"/>
+  <circle cx="300" cy="310" r="4" fill="#3a6ea5" stroke="#fff" stroke-width="1"/>
+  <circle cx="292" cy="358" r="4" fill="#3a6ea5" stroke="#fff" stroke-width="1"/>
+  <circle cx="400" cy="166" r="4" fill="#b4552d" stroke="#fff" stroke-width="1"/>
+  <circle cx="400" cy="246" r="4" fill="#b4552d" stroke="#fff" stroke-width="1"/>
+  <circle cx="400" cy="262" r="4" fill="#b4552d" stroke="#fff" stroke-width="1"/>
+  <circle cx="400" cy="342" r="4" fill="#3a6ea5" stroke="#fff" stroke-width="1"/>
+  <circle cx="400" cy="358" r="4" fill="#3a6b5c" stroke="#fff" stroke-width="1"/>
+  <circle cx="54" cy="378" r="4" fill="#3a6b5c"/>
+  <text x="64" y="382" font-size="12.5" fill="#5c626b">现行</text>
+  <circle cx="120" cy="378" r="4" fill="#3a6ea5"/>
+  <text x="130" y="382" font-size="12.5" fill="#5c626b">待核 / 未取得</text>
+  <circle cx="226" cy="378" r="4" fill="#b4552d"/>
+  <text x="236" y="382" font-size="12.5" fill="#5c626b">已废止 / 已到期</text>
+</svg>
+<figcaption><b>图 1｜四条线转折点时间轴（2006—2026）</b>
+纵轴为年份（2006—2026，每两年标注一次，未标注年份按行对齐读出），横轴为补贴、准入、环保、用地四条线；实心点＝单年节点，半透明竖条＝区间节点，条覆盖起止年份。颜色：<b>现行</b>为绿色，<b>待核 / 未取得</b>为蓝色，<b>已废止 / 已到期</b>为赭色。
+<span class="fig-key">并列年份落点：准入线「2006 / 2009 / 2021 / 2023」一条原文并列 4 个年份，补贴线「2021 / 2025」并列 2 个年份，环保线「2023 / 2026」并列 2 个年份，均按原文各年分别落点。补贴线「2021 起」原文为起点表述，图上以 2026 为绘图截止年收口。</span>
+<span class="fig-key">双徽章节点：环保线「2020 → 2026」一条挂「原法已废止」与「对位法典 §1231 现行」两枚徽章，2020 端赭色、2026 端绿色，中段灰色条衔接。</span>
+<span class="fig-key">无年份节点不入年份轴：补贴线「外县案例（非宾川，禁止套用）」、准入线「缺口 · 省级转述标准与宾川禁养区方案（未取得）」、用地线「缺口 · 大理州 / 宾川县级备案细则（未取得）」，均无年份，未在轴上落点。</span>
+<span class="fig-src">来源：<code>90-卡片\政策演变_总览.md</code>；<code>90-卡片\政策演变_补贴线.md</code>；<code>90-卡片\政策演变_准入线.md</code>；<code>90-卡片\政策演变_环保线.md</code>；<code>90-卡片\政策演变_用地线.md</code>（状态徽章以本页台账为准）</span>
+</figcaption>
+</figure>
+
+<!-- ===== 图 2：四线节点状态构成 ===== -->
+<figure class="fig">
+<svg viewBox="0 0 460 216" role="img" aria-label="四条政策线节点状态构成堆叠横条：现行类、待核未取得、已废止已到期徽章枚数，分补贴、准入、环保、用地四行">
+  <text x="12" y="48" font-size="12.5" fill="#22262c">补贴线</text>
+  <rect x="78" y="34" width="144" height="28" fill="#3a6b5c"/>
+  <text x="150" y="53" text-anchor="middle" font-size="13" fill="#fff">4</text>
+  <rect x="222" y="34" width="72" height="28" fill="#3a6ea5"/>
+  <text x="258" y="53" text-anchor="middle" font-size="13" fill="#fff">2</text>
+  <rect x="294" y="34" width="36" height="28" fill="#b4552d"/>
+  <text x="312" y="53" text-anchor="middle" font-size="13" fill="#fff">1</text>
+  <text x="338" y="53" font-size="12.5" fill="#5c626b">共 7</text>
+  <text x="12" y="96" font-size="12.5" fill="#22262c">准入线</text>
+  <rect x="78" y="82" width="180" height="28" fill="#3a6b5c"/>
+  <text x="168" y="101" text-anchor="middle" font-size="13" fill="#fff">5</text>
+  <rect x="258" y="82" width="72" height="28" fill="#3a6ea5"/>
+  <text x="294" y="101" text-anchor="middle" font-size="13" fill="#fff">2</text>
+  <rect x="330" y="82" width="36" height="28" fill="#b4552d"/>
+  <text x="348" y="101" text-anchor="middle" font-size="13" fill="#fff">1</text>
+  <text x="374" y="101" font-size="12.5" fill="#5c626b">共 8</text>
+  <text x="12" y="144" font-size="12.5" fill="#22262c">环保线</text>
+  <rect x="78" y="130" width="216" height="28" fill="#3a6b5c"/>
+  <text x="186" y="149" text-anchor="middle" font-size="13" fill="#fff">6</text>
+  <rect x="294" y="130" width="72" height="28" fill="#3a6ea5"/>
+  <text x="330" y="149" text-anchor="middle" font-size="13" fill="#fff">2</text>
+  <rect x="366" y="130" width="36" height="28" fill="#b4552d"/>
+  <text x="384" y="149" text-anchor="middle" font-size="13" fill="#fff">1</text>
+  <text x="410" y="149" font-size="12.5" fill="#5c626b">共 9</text>
+  <text x="12" y="192" font-size="12.5" fill="#22262c">用地线</text>
+  <rect x="78" y="178" width="36" height="28" fill="#3a6b5c"/>
+  <text x="96" y="197" text-anchor="middle" font-size="13" fill="#fff">1</text>
+  <rect x="114" y="178" width="72" height="28" fill="#3a6ea5"/>
+  <text x="150" y="197" text-anchor="middle" font-size="13" fill="#fff">2</text>
+  <rect x="186" y="178" width="108" height="28" fill="#b4552d"/>
+  <text x="240" y="197" text-anchor="middle" font-size="13" fill="#fff">3</text>
+  <text x="302" y="197" font-size="12.5" fill="#5c626b">共 6</text>
+</svg>
+<figcaption><b>图 2｜四条线节点状态构成（单位：枚状态徽章，截至 2026-12-23 核验）</b>
+按页面徽章一枚一枚计数，分现行类、待核·未取得、已废止·已到期三类堆叠；条内数字为该类徽章枚数。逐线合计：补贴线 7 枚（现行 4 / 待核·未取得 2 / 已废止·已到期 1），准入线 8 枚（5 / 2 / 1），环保线 9 枚（6 / 2 / 1），用地线 6 枚（1 / 2 / 3）；四线合计 30 枚徽章。
+<span class="fig-key">色块：绿＝现行类，蓝＝待核·未取得，赭＝已废止·已到期。</span>
+<span class="fig-key">节点数 ≠ 徽章数：环保线「2020 → 2026」一条挂「已废止」与「现行」两枚徽章，故环保线现行与已废止各计 1 枚；该线节点为 8 个、徽章为 9 枚。</span>
+<span class="fig-key">未取得 / 缺口节点计入待核·未取得一类：补贴线外县案例、准入线缺口、用地线缺口均归此类。补贴线 2019「部分条款已到期」、用地线 2019「5 年有效期届满」计入已废止·已到期一类。</span>
+<span class="fig-src">来源：<code>90-卡片\政策演变_总览.md</code>；<code>90-卡片\政策演变_补贴线.md</code>；<code>90-卡片\政策演变_准入线.md</code>；<code>90-卡片\政策演变_环保线.md</code>；<code>90-卡片\政策演变_用地线.md</code></span>
+</figcaption>
+</figure>
 </section>
 
 <!-- ===== 补贴线 ===== -->

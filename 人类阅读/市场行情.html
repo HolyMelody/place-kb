@@ -39,6 +39,20 @@ code{background:#f3eee2;padding:1px 5px;border-radius:4px;font-size:12px;color:v
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 footer{margin:28px 0 40px;color:var(--gray);font-size:12.5px}
 @media(max-width:720px){.two-col{grid-template-columns:1fr}}
+/* —— 图表 —— */
+.fig{margin:20px 0;background:#fbf9f3;border:1px solid var(--line);border-radius:12px;padding:16px 14px 10px}
+.fig svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+.fig svg text{font-family:inherit}
+.fig figcaption{font-size:12.5px;color:var(--sub);line-height:1.75;margin-top:10px}
+.fig figcaption b{color:var(--ink);font-weight:600}
+.fig figcaption .fig-src{display:block;font-size:11.5px;color:var(--gray);margin-top:5px;word-break:break-all}
+.fig .fig-key{display:block;font-size:12px;color:var(--sub);margin-top:6px}
+@media(max-width:520px){.fig{padding:12px 10px 8px}}
+
+/* —— 窄屏补偿：489px 下让图吃满可用宽度，viewBox 内的字号才不被压到 12px 以下 —— */
+@media(max-width:520px){
+  .fig{margin-left:-12px;margin-right:-12px;padding:10px 6px 8px}
+}
 </style>
 </head>
 <body>
@@ -84,6 +98,65 @@ footer{margin:28px 0 40px;color:var(--gray);font-size:12.5px}
     <p class="note">原表单位为元/千克（公斤），未换算为元/吨；1 吨 = 1000 公斤，换算由使用方自行完成。月报、周报均未单列大理州、宾川县价格，也未列葡萄、柑桔、大蒜、小葱、贡菜等果蔬品种。</p>
   </div>
 
+  <figure class="fig">
+  <svg viewBox="0 0 460 318" role="img" aria-label="云南 2026-11 月报与全国 2026-12-10 周报五品种集市价分组条形图：仔猪、生猪、猪肉、玉米、豆粕，各标云南与全国数值">
+    <rect x="60" y="14" width="12" height="12" fill="#3a6b5c"/>
+    <text x="78" y="24" font-size="12.5" fill="#5c626b">云南 2026-11 月报</text>
+    <rect x="200" y="14" width="12" height="12" fill="#3a6ea5"/>
+    <text x="218" y="24" font-size="12.5" fill="#5c626b">全国 2026-12-10 采集</text>
+    <text x="430" y="24" text-anchor="end" font-size="12.5" fill="#5c626b">单位：元/千克</text>
+
+    <line x1="118" y1="40" x2="118" y2="282" stroke="#e3ddcf" stroke-width="1"/>
+    <line x1="180.4" y1="40" x2="180.4" y2="282" stroke="#e3ddcf" stroke-width="1"/>
+    <line x1="242.8" y1="40" x2="242.8" y2="282" stroke="#e3ddcf" stroke-width="1"/>
+    <line x1="305.2" y1="40" x2="305.2" y2="282" stroke="#e3ddcf" stroke-width="1"/>
+    <line x1="367.6" y1="40" x2="367.6" y2="282" stroke="#e3ddcf" stroke-width="1"/>
+    <line x1="430" y1="40" x2="430" y2="282" stroke="#e3ddcf" stroke-width="1"/>
+
+    <text x="112" y="62" text-anchor="end" font-size="12.5" fill="#22262c">仔猪</text>
+    <rect x="118" y="48" width="235.12" height="12" fill="#3a6b5c"/>
+    <text x="359.1" y="58" font-size="13" fill="#22262c">18.84</text>
+    <rect x="118" y="64" width="208.04" height="12" fill="#3a6ea5"/>
+    <text x="332.0" y="74" font-size="13" fill="#22262c">16.67</text>
+
+    <text x="112" y="106" text-anchor="end" font-size="12.5" fill="#22262c">生猪</text>
+    <text x="112" y="122" text-anchor="end" font-size="12.5" fill="#22262c">（集市价）</text>
+    <rect x="118" y="96" width="140.28" height="12" fill="#3a6b5c"/>
+    <text x="264.3" y="106" font-size="13" fill="#22262c">11.24</text>
+    <rect x="118" y="112" width="127.30" height="12" fill="#3a6ea5"/>
+    <text x="251.3" y="122" font-size="13" fill="#22262c">10.20</text>
+
+    <text x="112" y="158" text-anchor="end" font-size="12.5" fill="#22262c">猪肉</text>
+    <rect x="118" y="144" width="288.91" height="12" fill="#3a6b5c"/>
+    <text x="412.9" y="154" font-size="13" fill="#22262c">23.15</text>
+    <rect x="118" y="160" width="248.60" height="12" fill="#3a6ea5"/>
+    <text x="372.6" y="170" font-size="13" fill="#22262c">19.92</text>
+
+    <text x="112" y="206" text-anchor="end" font-size="12.5" fill="#22262c">玉米</text>
+    <rect x="118" y="192" width="31.82" height="12" fill="#3a6b5c"/>
+    <text x="155.8" y="202" font-size="13" fill="#22262c">2.55</text>
+    <rect x="118" y="208" width="29.83" height="12" fill="#3a6ea5"/>
+    <text x="153.8" y="218" font-size="13" fill="#22262c">2.39</text>
+
+    <text x="112" y="254" text-anchor="end" font-size="12.5" fill="#22262c">豆粕</text>
+    <rect x="118" y="240" width="42.81" height="12" fill="#3a6b5c"/>
+    <text x="166.8" y="250" font-size="13" fill="#22262c">3.43</text>
+    <rect x="118" y="256" width="41.93" height="12" fill="#3a6ea5"/>
+    <text x="165.9" y="266" font-size="13" fill="#22262c">3.36</text>
+
+    <line x1="118" y1="282" x2="430" y2="282" stroke="#c9c2b3" stroke-width="1"/>
+    <text x="118" y="298" text-anchor="middle" font-size="12.5" fill="#5c626b">0</text>
+    <text x="180.4" y="298" text-anchor="middle" font-size="12.5" fill="#5c626b">5</text>
+    <text x="242.8" y="298" text-anchor="middle" font-size="12.5" fill="#5c626b">10</text>
+    <text x="305.2" y="298" text-anchor="middle" font-size="12.5" fill="#5c626b">15</text>
+    <text x="367.6" y="298" text-anchor="middle" font-size="12.5" fill="#5c626b">20</text>
+    <text x="430" y="298" text-anchor="middle" font-size="12.5" fill="#5c626b">25</text>
+  </svg>
+  <figcaption><b>图 1｜外地参照价对比（集市价口径，元/千克；云南 2026-11 月报 · 全国 2026-12-10 采集）</b>
+  横向分组条：绿条＝云南省月报集市价，蓝条＝全国周报集市价，条端数值为该口径监测价。这是集市价，不是养殖端出场价，也不是产地收购价；月报、周报均未单列大理州与宾川县，也未列葡萄、柑桔、大蒜、小葱、贡菜等果蔬品种。两组数据日期不同（云南 2026-11、全国 2026-12-10），仅作行情背景，不得相减，也不得顶替宾川收购价。
+  <span class="fig-src">来源：04-市场\报价\2026_云南省畜产品和饲料集市价格月报（11月）.md；04-市场\报价\2026_全国畜产品和饲料集市价格周报（12月第2周）.md</span></figcaption>
+  </figure>
+
   <!-- 猪粮比 -->
   <div class="card">
     <h2>猪粮比价（2026-11，云南省发改委口径）</h2>
@@ -98,6 +171,43 @@ footer{margin:28px 0 40px;color:var(--gray);font-size:12.5px}
     </div>
     <p class="note">通行以 6:1 作为盈亏参考线，4.65 低于该线，与《产业底子》页牧业产值 -12.7% 同向；<strong>这是算术对照，不是官方定性。</strong>出场价、批发价与上表集市价口径不同，不可混用；集市价、出场价、收购价、零售价是四种口径，跨表相减就是错。</p>
   </div>
+
+  <figure class="fig">
+  <svg viewBox="0 0 460 200" role="img" aria-label="2026 年 11 月云南省发改委口径猪粮比价刻度尺，标出 4.65 与 6:1 盈亏参考线，算式 11.49 除以 2.47 等于 4.65">
+    <text x="60" y="24" font-size="12.5" fill="#5c626b">猪粮比价</text>
+    <text x="420" y="24" text-anchor="end" font-size="12.5" fill="#5c626b">单位：猪粮比（无量纲）</text>
+
+    <line x1="60" y1="80" x2="60" y2="110" stroke="#e3ddcf" stroke-width="1"/>
+    <line x1="120" y1="80" x2="120" y2="110" stroke="#e3ddcf" stroke-width="1"/>
+    <line x1="180" y1="80" x2="180" y2="110" stroke="#e3ddcf" stroke-width="1"/>
+    <line x1="240" y1="80" x2="240" y2="110" stroke="#e3ddcf" stroke-width="1"/>
+    <line x1="300" y1="80" x2="300" y2="110" stroke="#e3ddcf" stroke-width="1"/>
+    <line x1="360" y1="80" x2="360" y2="110" stroke="#e3ddcf" stroke-width="1"/>
+    <line x1="420" y1="80" x2="420" y2="110" stroke="#e3ddcf" stroke-width="1"/>
+
+    <line x1="60" y1="110" x2="420" y2="110" stroke="#c9c2b3" stroke-width="1"/>
+    <text x="60" y="130" text-anchor="middle" font-size="12.5" fill="#5c626b">1</text>
+    <text x="120" y="130" text-anchor="middle" font-size="12.5" fill="#5c626b">2</text>
+    <text x="180" y="130" text-anchor="middle" font-size="12.5" fill="#5c626b">3</text>
+    <text x="240" y="130" text-anchor="middle" font-size="12.5" fill="#5c626b">4</text>
+    <text x="300" y="130" text-anchor="middle" font-size="12.5" fill="#5c626b">5</text>
+    <text x="360" y="130" text-anchor="middle" font-size="12.5" fill="#5c626b">6</text>
+    <text x="420" y="130" text-anchor="middle" font-size="12.5" fill="#5c626b">7</text>
+
+    <line x1="360" y1="64" x2="360" y2="126" stroke="#3a6ea5" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="360" y="56" text-anchor="middle" font-size="12.5" fill="#3a6ea5">6:1 盈亏参考线</text>
+
+    <line x1="279" y1="78" x2="279" y2="110" stroke="#b4552d" stroke-width="2.5"/>
+    <circle cx="279" cy="110" r="5" fill="#b4552d"/>
+    <text x="279" y="70" text-anchor="middle" font-size="14" fill="#b4552d">4.65</text>
+
+    <text x="60" y="156" font-size="12.5" fill="#5c626b">11.49（规模场出场价，元/公斤）</text>
+    <text x="60" y="172" font-size="12.5" fill="#5c626b">÷ 2.47（玉米平均批发价，元/公斤）= 4.65</text>
+  </svg>
+  <figcaption><b>图 2｜猪粮比价刻度尺（2026-11，云南省发改委口径；单位：猪粮比）</b>
+  尺轴 1—7；红线为本月猪粮比 4.65:1，蓝虚线为通行 6:1 盈亏参考线。算式：11.49（规模场出场价，元/公斤）÷ 2.47（玉米平均批发价，元/公斤）= 4.65，与公布值一致。4.65 低于 6:1 是算术对照，不是官方定性；出场价、批发价与上图集市价口径不同，不可混用，也不得跨表相减。本图非宾川价、非产地收购价。
+  <span class="fig-src">来源：云南省发展和改革委员会价格监测与成本调查处 <code>https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202612/t20261210_4398039.html</code>；口径对照见 <code>04-市场\报价\口径对照表.md</code></span></figcaption>
+  </figure>
 
   <!-- 本地个案 -->
   <div class="gap-box">

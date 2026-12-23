@@ -80,6 +80,20 @@ nav a{color:#6b6560;text-decoration:none;font-size:13px;padding:4px 9px;border-r
 nav a:hover{background:#efe9dc;color:#23201c}
 nav a.active{background:#efe9dc;color:#23201c;font-weight:600}
 @media(max-width:700px){nav a{font-size:12.5px;padding:3px 6px}.nav-brand{display:none}}
+/* —— 图表 —— */
+.fig{margin:26px 0;background:var(--card);border:1px solid var(--line);padding:18px 16px 12px}
+.fig svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+.fig svg text{font-family:inherit}
+.fig figcaption{font-size:12.5px;color:var(--ink3);line-height:1.8;margin-top:10px}
+.fig figcaption b{color:var(--ink);font-weight:600}
+.fig figcaption .fig-src{display:block;font-size:11.5px;color:var(--ink3);margin-top:5px;word-break:break-all}
+.fig .fig-key{display:block;font-size:12px;color:var(--ink2);margin-top:6px}
+@media(max-width:520px){.fig{padding:14px 10px 10px}}
+
+/* —— 窄屏补偿：489px 下让图吃满可用宽度，viewBox 内的字号才不被压到 12px 以下 —— */
+@media(max-width:520px){
+  .fig{margin-left:-10px;margin-right:-10px;padding:10px 6px 8px}
+}
 </style>
 </head>
 <body>
@@ -222,6 +236,22 @@ nav a.active{background:#efe9dc;color:#23201c;font-weight:600}
 </table>
 <p class="note">问别人数之前先问一句<b>"你说的村是行政村还是自然村"</b>。"清河村 6427 人"说的是整个社区；"温官营村"其实只是清河社区下面的一个村民小组。这一层不弄清，后面所有数都会串。</p>
 
+<figure class="fig">
+<svg viewBox="0 0 460 258" role="img" aria-label="村的三层级示意：8 个行政村下辖 60 个自然村，自然村再分 122 个村民小组">
+  <rect x="24" y="22" width="412" height="130" fill="#f3ece4" stroke="#8c5a3c" stroke-width="1.5"/>
+  <text x="36" y="44" font-size="13" fill="#23201c">8 个行政村（村级单位）</text>
+  <rect x="76" y="56" width="308" height="70" fill="#eef2ee" stroke="#4a6b5d" stroke-width="1.5"/>
+  <text x="88" y="78" font-size="13" fill="#23201c">60 个自然村</text>
+  <rect x="132" y="84" width="196" height="28" fill="#e3ded5" stroke="#8b847c" stroke-width="1.5"/>
+  <text x="230" y="103" text-anchor="middle" font-size="13" fill="#23201c">122 个村民小组</text>
+  <text x="24" y="182" font-size="12.5" fill="#5c5650">60 ÷ 8 = 7.5：每个行政村约含 7.5 个自然村</text>
+  <text x="24" y="206" font-size="12.5" fill="#5c5650">122 ÷ 60 ≈ 2.0：每个自然村约含 2.0 个村民小组</text>
+</svg>
+<figcaption><b>图 1｜"村"的三层级：行政村 → 自然村 → 村民小组</b>
+8 个村级单位（行政村）下辖 60 个自然村，自然村再分 122 个村民小组。60 个自然村里能指名到出处的约 52 个，不是完整名录；122 个村民小组无公开名录。
+<span class="fig-src">来源：05-行政\区划\2026_宾居镇村级单位一览.md</span></figcaption>
+</figure>
+
 <h3>八个单位总表</h3>
 <p style="font-size:13px;color:var(--ink3);margin-bottom:-6px">按面积从大到小排。手机屏上表格可左右滑动。</p>
 <div class="tscroll">
@@ -239,6 +269,137 @@ nav a.active{background:#efe9dc;color:#23201c;font-weight:600}
 </div>
 <p class="note">「毘村」政府网写<b>毘</b>，地图和旧资料多写<b>毗</b>，是同一个村，检索时两种都要试。人口最少的乌龙坝 2549 人，最多的清河 6427 人，差 2.5 倍；面积乌龙坝 58.36 km² 占全镇 37%，龙口只有 3.29 km²，差 17 倍。所以<b>"宾居平均"没有意义</b>——一个山区村的 2549 人和一个坝区社区的 6427 人，从产业到办事半径全不是一回事。</p>
 <p class="note">海拔上只有乌龙坝（2580 米）是真正离群的，其余 7 个全挤在 <b>1510—1560 米</b>这 50 米区间里。"半山区自然村"确实存在（干海子、白土坡、沙小、水常），但它们是<b>嵌在坝区村委会里的高海拔小块</b>，不是独立的山区行政村。所以宾居不是"坝区村 + 山区村"两分，而是"7 个坝区单位 + 1 个山区村，坝区单位内部再分海拔"。</p>
+
+<figure class="fig">
+<svg viewBox="0 0 460 292" role="img" aria-label="八个村级单位国土面积排序横向条形图，单位平方公里，清河社区与宾居社区面积未取得">
+  <line x1="118" y1="268" x2="430" y2="268" stroke="#e3ded5" stroke-width="1"/>
+  <text x="118" y="284" text-anchor="middle" font-size="12.5" fill="#8b847c">0</text>
+  <text x="196" y="284" text-anchor="middle" font-size="12.5" fill="#8b847c">15</text>
+  <text x="274" y="284" text-anchor="middle" font-size="12.5" fill="#8b847c">30</text>
+  <text x="352" y="284" text-anchor="middle" font-size="12.5" fill="#8b847c">45</text>
+  <text x="430" y="284" text-anchor="middle" font-size="12.5" fill="#8b847c">60</text>
+  <text x="12" y="16" font-size="12.5" fill="#8b847c">km²</text>
+  <text x="108" y="26" text-anchor="end" font-size="13" fill="#5c5650">乌龙坝村</text>
+  <rect x="118" y="14" width="303.6" height="16" fill="#8c5a3c"/>
+  <text x="415.6" y="26" text-anchor="end" font-size="13" fill="#ffffff">58.36</text>
+  <text x="108" y="58" text-anchor="end" font-size="13" fill="#5c5650">毘（毗）村</text>
+  <rect x="118" y="46" width="85.8" height="16" fill="#8c5a3c"/>
+  <text x="197.8" y="58" text-anchor="end" font-size="13" fill="#ffffff">16.5</text>
+  <text x="108" y="90" text-anchor="end" font-size="13" fill="#5c5650">杨官村</text>
+  <rect x="118" y="78" width="78.6" height="16" fill="#8c5a3c"/>
+  <text x="190.6" y="90" text-anchor="end" font-size="13" fill="#ffffff">15.12</text>
+  <text x="108" y="122" text-anchor="end" font-size="13" fill="#5c5650">石马村</text>
+  <rect x="118" y="110" width="58.9" height="16" fill="#8c5a3c"/>
+  <text x="182.9" y="122" text-anchor="start" font-size="13" fill="#23201c">11.33</text>
+  <text x="108" y="154" text-anchor="end" font-size="13" fill="#5c5650">龙泉村</text>
+  <rect x="118" y="142" width="52.4" height="16" fill="#8c5a3c"/>
+  <text x="176.4" y="154" text-anchor="start" font-size="13" fill="#23201c">10.08</text>
+  <text x="108" y="186" text-anchor="end" font-size="13" fill="#5c5650">龙口村</text>
+  <rect x="118" y="174" width="17.1" height="16" fill="#8c5a3c"/>
+  <text x="141.1" y="186" text-anchor="start" font-size="13" fill="#23201c">3.29</text>
+  <text x="108" y="210" text-anchor="end" font-size="13" fill="#5c5650">清河社区</text>
+  <text x="108" y="224" text-anchor="end" font-size="12.5" fill="#8b847c">面积未取得</text>
+  <rect x="118" y="206" width="120" height="16" fill="#e3ded5" stroke="#8b847c" stroke-dasharray="4 3"/>
+  <text x="126" y="218" font-size="12.5" fill="#8b847c">未取得</text>
+  <text x="108" y="242" text-anchor="end" font-size="13" fill="#5c5650">宾居社区</text>
+  <text x="108" y="256" text-anchor="end" font-size="12.5" fill="#8b847c">面积未取得</text>
+  <rect x="118" y="238" width="120" height="16" fill="#e3ded5" stroke="#8b847c" stroke-dasharray="4 3"/>
+  <text x="126" y="250" font-size="12.5" fill="#8b847c">未取得</text>
+</svg>
+<figcaption><b>图 2｜八个村级单位国土面积排序（km²）</b>
+按面积从大到小排列；清河社区、宾居社区面积未取得，以灰色占位条表示，未按 0 绘制。全镇国土面积 158.23 km²，已取得六项合计 114.68 km²（=58.36+16.5+15.12+11.33+10.08+3.29），两社区面积差集合计 43.55 km²（=158.23−114.68），拆不开。乌龙坝 58.36 km² 占全镇 37%（58.36÷158.23≈36.9%）。各村面积为村情采集或报道口径，年份见总表。
+<span class="fig-src">来源：05-行政\区划\2026_宾居镇村级单位一览.md；05-行政\区划\2026_宾居镇概况与海拔分带.md</span></figcaption>
+</figure>
+
+<figure class="fig">
+<svg viewBox="0 0 460 292" role="img" aria-label="八个村级单位人口排序横向条形图，单位人，每根条标注各自数据年份">
+  <line x1="118" y1="268" x2="430" y2="268" stroke="#e3ded5" stroke-width="1"/>
+  <text x="118" y="284" text-anchor="middle" font-size="12.5" fill="#8b847c">0</text>
+  <text x="207.4" y="284" text-anchor="middle" font-size="12.5" fill="#8b847c">2000</text>
+  <text x="296.9" y="284" text-anchor="middle" font-size="12.5" fill="#8b847c">4000</text>
+  <text x="386.3" y="284" text-anchor="middle" font-size="12.5" fill="#8b847c">6000</text>
+  <text x="12" y="16" font-size="12.5" fill="#8b847c">人</text>
+  <text x="108" y="19" text-anchor="end" font-size="13" fill="#5c5650">清河社区</text>
+  <text x="108" y="33" text-anchor="end" font-size="12.5" fill="#8b847c">2025 口径</text>
+  <rect x="118" y="14" width="286.7" height="16" fill="#8c5a3c"/>
+  <text x="400.7" y="26" text-anchor="end" font-size="13" fill="#ffffff">6427</text>
+  <text x="108" y="51" text-anchor="end" font-size="13" fill="#5c5650">杨官村</text>
+  <text x="108" y="65" text-anchor="end" font-size="12.5" fill="#8b847c">2014 口径</text>
+  <rect x="118" y="46" width="270.4" height="16" fill="#8c5a3c"/>
+  <text x="388.4" y="58" text-anchor="end" font-size="13" fill="#ffffff">6062</text>
+  <text x="108" y="83" text-anchor="end" font-size="13" fill="#5c5650">龙泉村</text>
+  <text x="108" y="97" text-anchor="end" font-size="12.5" fill="#8b847c">2014 口径</text>
+  <rect x="118" y="78" width="236.2" height="16" fill="#8c5a3c"/>
+  <text x="354.2" y="90" text-anchor="end" font-size="13" fill="#ffffff">5295</text>
+  <text x="108" y="115" text-anchor="end" font-size="13" fill="#5c5650">宾居社区</text>
+  <text x="108" y="129" text-anchor="end" font-size="12.5" fill="#8b847c">2026 口径</text>
+  <rect x="118" y="110" width="234.5" height="16" fill="#8c5a3c"/>
+  <text x="352.5" y="122" text-anchor="end" font-size="13" fill="#ffffff">5256</text>
+  <text x="108" y="147" text-anchor="end" font-size="13" fill="#5c5650">石马村</text>
+  <text x="108" y="161" text-anchor="end" font-size="12.5" fill="#8b847c">2014 口径</text>
+  <rect x="118" y="142" width="224.8" height="16" fill="#8c5a3c"/>
+  <text x="342.8" y="154" text-anchor="end" font-size="13" fill="#ffffff">5040</text>
+  <text x="108" y="179" text-anchor="end" font-size="13" fill="#5c5650">毘（毗）村</text>
+  <text x="108" y="193" text-anchor="end" font-size="12.5" fill="#8b847c">2014 口径</text>
+  <rect x="118" y="174" width="170.4" height="16" fill="#8c5a3c"/>
+  <text x="288.4" y="186" text-anchor="end" font-size="13" fill="#ffffff">3821</text>
+  <text x="108" y="211" text-anchor="end" font-size="13" fill="#5c5650">龙口村</text>
+  <text x="108" y="225" text-anchor="end" font-size="12.5" fill="#8b847c">2009 口径</text>
+  <rect x="118" y="206" width="143.3" height="16" fill="#8c5a3c"/>
+  <text x="261.3" y="218" text-anchor="end" font-size="13" fill="#ffffff">3215</text>
+  <text x="108" y="243" text-anchor="end" font-size="13" fill="#5c5650">乌龙坝村</text>
+  <text x="108" y="257" text-anchor="end" font-size="12.5" fill="#8b847c">2024 口径</text>
+  <rect x="118" y="238" width="113.6" height="16" fill="#8c5a3c"/>
+  <text x="231.6" y="250" text-anchor="end" font-size="13" fill="#ffffff">2549</text>
+</svg>
+<figcaption><b>图 3｜八个村级单位人口排序（人，年份口径见表内标签）</b>
+按人口从大到小排列，每根条标注各自数据年份。各单位年份从 2009 到 2026 不等，只能当结构用，不能当同一年现状横比。人口极差 6427−2549=3878 人，6427÷2549≈2.5 倍。
+<span class="fig-src">来源：05-行政\区划\2026_宾居镇村级单位一览.md</span></figcaption>
+</figure>
+
+<figure class="fig">
+<svg viewBox="0 0 460 286" role="img" aria-label="八个村级单位海拔分布点线图，横轴 1400 至 2700 米，清河社区与毘村海拔未取得">
+  <line x1="118" y1="14" x2="118" y2="254" stroke="#e3ded5" stroke-width="1"/>
+  <line x1="190" y1="14" x2="190" y2="254" stroke="#e3ded5" stroke-width="1"/>
+  <line x1="262" y1="14" x2="262" y2="254" stroke="#e3ded5" stroke-width="1"/>
+  <line x1="334" y1="14" x2="334" y2="254" stroke="#e3ded5" stroke-width="1"/>
+  <line x1="406" y1="14" x2="406" y2="254" stroke="#e3ded5" stroke-width="1"/>
+  <line x1="118" y1="254" x2="430" y2="254" stroke="#e3ded5" stroke-width="1"/>
+  <text x="118" y="270" text-anchor="middle" font-size="12.5" fill="#8b847c">1400</text>
+  <text x="190" y="270" text-anchor="middle" font-size="12.5" fill="#8b847c">1700</text>
+  <text x="262" y="270" text-anchor="middle" font-size="12.5" fill="#8b847c">2000</text>
+  <text x="334" y="270" text-anchor="middle" font-size="12.5" fill="#8b847c">2300</text>
+  <text x="406" y="270" text-anchor="middle" font-size="12.5" fill="#8b847c">2600</text>
+  <text x="12" y="16" font-size="12.5" fill="#8b847c">米</text>
+  <text x="108" y="26" text-anchor="end" font-size="13" fill="#5c5650">乌龙坝村</text>
+  <circle cx="401.6" cy="22" r="5" fill="#8c5a3c"/>
+  <text x="393.6" y="26" text-anchor="end" font-size="12.5" fill="#23201c">2580 m</text>
+  <text x="108" y="58" text-anchor="end" font-size="13" fill="#5c5650">毘（毗）村</text>
+  <rect x="118" y="47" width="110" height="14" fill="#e3ded5" stroke="#8b847c" stroke-dasharray="4 3"/>
+  <text x="126" y="58" font-size="12.5" fill="#8b847c">未取得</text>
+  <text x="108" y="90" text-anchor="end" font-size="13" fill="#5c5650">杨官村</text>
+  <circle cx="144.4" cy="86" r="5" fill="#8c5a3c"/>
+  <text x="152.4" y="90" font-size="12.5" fill="#23201c">1510 m</text>
+  <text x="108" y="122" text-anchor="end" font-size="13" fill="#5c5650">石马村</text>
+  <circle cx="144.4" cy="118" r="5" fill="#8c5a3c"/>
+  <text x="152.4" y="122" font-size="12.5" fill="#23201c">1510 m</text>
+  <text x="108" y="154" text-anchor="end" font-size="13" fill="#5c5650">龙泉村</text>
+  <circle cx="149.2" cy="150" r="5" fill="#8c5a3c"/>
+  <text x="157.2" y="154" font-size="12.5" fill="#23201c">1530 m</text>
+  <text x="108" y="186" text-anchor="end" font-size="13" fill="#5c5650">龙口村</text>
+  <circle cx="156.4" cy="182" r="5" fill="#8c5a3c"/>
+  <text x="164.4" y="186" font-size="12.5" fill="#23201c">1560 m</text>
+  <text x="108" y="218" text-anchor="end" font-size="13" fill="#5c5650">清河社区</text>
+  <rect x="118" y="207" width="110" height="14" fill="#e3ded5" stroke="#8b847c" stroke-dasharray="4 3"/>
+  <text x="126" y="218" font-size="12.5" fill="#8b847c">未取得</text>
+  <text x="108" y="250" text-anchor="end" font-size="13" fill="#5c5650">宾居社区</text>
+  <circle cx="151.6" cy="246" r="5" fill="#8c5a3c"/>
+  <text x="159.6" y="250" font-size="12.5" fill="#23201c">1540 m</text>
+</svg>
+<figcaption><b>图 4｜八个村级单位海拔分布（米）</b>
+横轴 1400—2700 米。表内取得海拔的 5 个单位均落在 1510—1560 米区间；乌龙坝 2580 米为离群点；清河社区、毘村海拔未取得，以灰色占位。正文判断：除乌龙坝外 7 个单位属此海拔带。坝区与乌龙坝温差约 10℃（同一镇内气温差约 10℃）；镇域平均海拔 1540 米。
+<span class="fig-src">来源：05-行政\区划\2026_宾居镇村级单位一览.md；05-行政\区划\2026_宾居镇概况与海拔分带.md</span></figcaption>
+</figure>
 
 <div class="villages">
 <details open>

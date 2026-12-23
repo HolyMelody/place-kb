@@ -41,6 +41,20 @@ code{background:#f3eee2;padding:1px 5px;border-radius:4px;font-size:12px;color:v
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 footer{margin:28px 0 40px;color:var(--gray);font-size:12.5px}
 @media(max-width:720px){.two-col{grid-template-columns:1fr}}
+/* —— 图表 —— */
+.fig{margin:20px 0;background:#fbf9f3;border:1px solid var(--line);border-radius:12px;padding:16px 14px 10px}
+.fig svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+.fig svg text{font-family:inherit}
+.fig figcaption{font-size:12.5px;color:var(--sub);line-height:1.75;margin-top:10px}
+.fig figcaption b{color:var(--ink);font-weight:600}
+.fig figcaption .fig-src{display:block;font-size:11.5px;color:var(--gray);margin-top:5px;word-break:break-all}
+.fig .fig-key{display:block;font-size:12px;color:var(--sub);margin-top:6px}
+@media(max-width:520px){.fig{padding:12px 10px 8px}}
+
+/* —— 窄屏补偿：489px 下让图吃满可用宽度，viewBox 内的字号才不被压到 12px 以下 —— */
+@media(max-width:520px){
+  .fig{margin-left:-12px;margin-right:-12px;padding:10px 6px 8px}
+}
 </style>
 </head>
 <body>
@@ -68,18 +82,50 @@ footer{margin:28px 0 40px;color:var(--gray);font-size:12.5px}
   <!-- 结构条 -->
   <div class="card">
     <h2>2025 年农林牧渔业总产值结构（公报口径）</h2>
-    <div class="bar" role="img" aria-label="种植业 139.21 亿、牧业 12.24 亿、渔业 1.68 亿、林业 3.11 亿">
-      <div style="width:89.1%;background:#3a6b5c"></div>
-      <div style="width:7.8%;background:#b4552d"></div>
-      <div style="width:1.1%;background:#3a6ea5"></div>
-      <div style="width:2.0%;background:#8a6d2b"></div>
-    </div>
-    <div class="bar-legend">
-      <span><span class="dot" style="background:#3a6b5c"></span>种植业 139.21 亿元</span>
-      <span><span class="dot" style="background:#b4552d"></span>牧业 12.24 亿元（-12.7%）</span>
-      <span><span class="dot" style="background:#3a6ea5"></span>渔业 1.68 亿元</span>
-      <span><span class="dot" style="background:#8a6d2b"></span>林业 3.11 亿元</span>
-    </div>
+    <figure class="fig">
+    <svg viewBox="0 0 460 236" role="img" aria-label="2025 年农林牧渔业总产值结构（公报口径）：种植业 139.21 亿元、牧业 12.24 亿元、林业 3.11 亿元、渔业 1.68 亿元，合计 161.72 亿元，另有未单列未拆分差额 5.48 亿元">
+      <defs>
+        <pattern id="gapHatch" patternUnits="userSpaceOnUse" width="6" height="6">
+          <rect width="6" height="6" fill="#d9d6cc"/>
+          <path d="M0 6 L6 0" stroke="#8a8f98" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <text x="118" y="22" font-size="12.5" fill="#5c626b">总产值合计 161.72 亿元（100% 堆叠）</text>
+      <rect x="118" y="32" width="284.07" height="24" fill="#3a6b5c"/>
+      <rect x="402.07" y="32" width="24.98" height="24" fill="#b4552d"/>
+      <rect x="427.05" y="32" width="3.43" height="24" fill="#3a6ea5"/>
+      <rect x="430.48" y="32" width="6.35" height="24" fill="#8a6d2b"/>
+      <rect x="436.83" y="32" width="11.18" height="24" fill="url(#gapHatch)"/>
+      <text x="260" y="48" text-anchor="middle" font-size="13" fill="#ffffff">种植业 86.1%</text>
+      <rect x="118" y="70" width="12" height="12" fill="url(#gapHatch)"/>
+      <text x="138" y="80" font-size="12.5" fill="#5c626b">差额 5.48 亿元（3.4%，未拆分）</text>
+      <line x1="118" y1="96" x2="118" y2="202" stroke="#c9c2b3" stroke-width="1"/>
+      <line x1="200.5" y1="96" x2="200.5" y2="202" stroke="#e3ddcf" stroke-width="1"/>
+      <line x1="283" y1="96" x2="283" y2="202" stroke="#e3ddcf" stroke-width="1"/>
+      <line x1="365.5" y1="96" x2="365.5" y2="202" stroke="#e3ddcf" stroke-width="1"/>
+      <line x1="448" y1="96" x2="448" y2="202" stroke="#e3ddcf" stroke-width="1"/>
+      <text x="112" y="111" text-anchor="end" font-size="13" fill="#22262c">种植业</text>
+      <rect x="118" y="96" width="287.12" height="22" fill="#3a6b5c"/>
+      <text x="399" y="111" text-anchor="end" font-size="13" fill="#ffffff">139.21 亿元（86.1%）</text>
+      <text x="112" y="139" text-anchor="end" font-size="13" fill="#22262c">牧业</text>
+      <rect x="118" y="124" width="25.25" height="22" fill="#b4552d"/>
+      <text x="149.25" y="139" font-size="13" fill="#22262c">12.24 亿元（7.6%），-12.7%</text>
+      <text x="112" y="167" text-anchor="end" font-size="13" fill="#22262c">林业</text>
+      <rect x="118" y="152" width="6.41" height="22" fill="#8a6d2b"/>
+      <text x="130.41" y="167" font-size="13" fill="#22262c">3.11 亿元（1.9%）</text>
+      <text x="112" y="195" text-anchor="end" font-size="13" fill="#22262c">渔业</text>
+      <rect x="118" y="180" width="3.47" height="22" fill="#3a6ea5"/>
+      <text x="127.47" y="195" font-size="13" fill="#22262c">1.68 亿元（1.0%）</text>
+      <text x="118" y="218" text-anchor="middle" font-size="12.5" fill="#5c626b">0</text>
+      <text x="200.5" y="218" text-anchor="middle" font-size="12.5" fill="#5c626b">40</text>
+      <text x="283" y="218" text-anchor="middle" font-size="12.5" fill="#5c626b">80</text>
+      <text x="365.5" y="218" text-anchor="middle" font-size="12.5" fill="#5c626b">120</text>
+      <text x="448" y="218" text-anchor="end" font-size="12.5" fill="#5c626b">160</text>
+    </svg>
+    <figcaption><b>图 1｜2025 年农林牧渔业总产值结构（公报口径，单位：亿元）</b>
+    四条按产值从大到小排列；占比以总产值合计 161.72 亿元为分母：种植业 139.21÷161.72≈86.1%，牧业 12.24÷161.72≈7.6%，林业 3.11÷161.72≈1.9%，渔业 1.68÷161.72≈1.0%。四项之和 156.24=139.21+12.24+1.68+3.11；差额 5.48=161.72−156.24，为算术差额，库内未单列、未拆分，不等于某一具体门类；差额占比 5.48÷161.72≈3.4%。牧业产值同比 -12.7%。
+    <span class="fig-src">来源：宾川县 2025 年统计公报；库内 <code>03-产业\水果\2021_宾川县水果面积产量产值趋势.md</code>、<code>03-产业\其他\2025_宾川县蔬菜面积产量产值.md</code>（URL 见本页出处）</span></figcaption>
+    </figure>
     <p class="note">农林牧渔业总产值合计 161.72 亿元。公报列示的种植业/牧业/渔业/林业四项之和与总产值的差额部分（如农林牧渔服务业），库内未单列，未做拆分。渔业水产品产量 8378 吨（年鉴与决算一致）。</p>
   </div>
 
@@ -98,6 +144,55 @@ footer{margin:28px 0 40px;color:var(--gray);font-size:12.5px}
         </tbody>
       </table>
     </div>
+    <figure class="fig">
+    <svg viewBox="0 0 460 246" role="img" aria-label="2023—2025 年水果面积（亩）与产量（万吨）三年轨迹：左栏面积柱，右栏产量点线，逐年标数值与同比">
+      <text x="52" y="22" font-size="12.5" fill="#5c626b">面积（亩）</text>
+      <line x1="52" y1="190" x2="214" y2="190" stroke="#c9c2b3" stroke-width="1"/>
+      <line x1="52" y1="140" x2="214" y2="140" stroke="#e3ddcf" stroke-width="1"/>
+      <line x1="52" y1="90" x2="214" y2="90" stroke="#e3ddcf" stroke-width="1"/>
+      <line x1="52" y1="40" x2="214" y2="40" stroke="#e3ddcf" stroke-width="1"/>
+      <text x="50" y="194" text-anchor="end" font-size="12.5" fill="#5c626b">0</text>
+      <text x="50" y="144" text-anchor="end" font-size="12.5" fill="#5c626b">150000</text>
+      <text x="50" y="94" text-anchor="end" font-size="12.5" fill="#5c626b">300000</text>
+      <text x="50" y="44" text-anchor="end" font-size="12.5" fill="#5c626b">450000</text>
+      <rect x="62" y="66.48" width="36" height="123.52" fill="#3a6b5c"/>
+      <rect x="110" y="66.93" width="36" height="123.07" fill="#3a6b5c"/>
+      <rect x="158" y="47.42" width="36" height="142.58" fill="#3a6b5c"/>
+      <text x="80" y="59" text-anchor="middle" font-size="13" fill="#22262c">370552</text>
+      <text x="128" y="42" text-anchor="middle" font-size="13" fill="#22262c">369207.05</text>
+      <text x="176" y="26" text-anchor="middle" font-size="13" fill="#22262c">427737</text>
+      <text x="80" y="204" text-anchor="middle" font-size="12.5" fill="#5c626b">2023</text>
+      <text x="128" y="204" text-anchor="middle" font-size="12.5" fill="#5c626b">2024</text>
+      <text x="176" y="204" text-anchor="middle" font-size="12.5" fill="#5c626b">2025</text>
+      <text x="128" y="220" text-anchor="middle" font-size="12.5" fill="#5c626b">−1345 亩</text>
+      <text x="176" y="234" text-anchor="middle" font-size="12.5" fill="#5c626b">+15.9%</text>
+      <line x1="238" y1="36" x2="238" y2="190" stroke="#e3ddcf" stroke-width="1"/>
+      <text x="262" y="22" font-size="12.5" fill="#5c626b">产量（万吨）</text>
+      <line x1="262" y1="190" x2="440" y2="190" stroke="#c9c2b3" stroke-width="1"/>
+      <line x1="262" y1="140" x2="440" y2="140" stroke="#e3ddcf" stroke-width="1"/>
+      <line x1="262" y1="90" x2="440" y2="90" stroke="#e3ddcf" stroke-width="1"/>
+      <line x1="262" y1="40" x2="440" y2="40" stroke="#e3ddcf" stroke-width="1"/>
+      <text x="256" y="194" text-anchor="end" font-size="12.5" fill="#5c626b">0</text>
+      <text x="256" y="144" text-anchor="end" font-size="12.5" fill="#5c626b">40</text>
+      <text x="256" y="94" text-anchor="end" font-size="12.5" fill="#5c626b">80</text>
+      <text x="256" y="44" text-anchor="end" font-size="12.5" fill="#5c626b">120</text>
+      <polyline points="290,75.36 350,64.39 410,50.86" fill="none" stroke="#3a6ea5" stroke-width="2"/>
+      <circle cx="290" cy="75.36" r="5" fill="#3a6ea5" stroke="#fffdf9" stroke-width="2"/>
+      <circle cx="350" cy="64.39" r="5" fill="#3a6ea5" stroke="#fffdf9" stroke-width="2"/>
+      <circle cx="410" cy="50.86" r="5" fill="#3a6ea5" stroke="#fffdf9" stroke-width="2"/>
+      <text x="290" y="68" text-anchor="middle" font-size="13" fill="#22262c">91.71</text>
+      <text x="350" y="57" text-anchor="middle" font-size="13" fill="#22262c">100.49</text>
+      <text x="410" y="44" text-anchor="middle" font-size="13" fill="#22262c">111.31</text>
+      <text x="290" y="204" text-anchor="middle" font-size="12.5" fill="#5c626b">2023</text>
+      <text x="350" y="204" text-anchor="middle" font-size="12.5" fill="#5c626b">2024</text>
+      <text x="410" y="204" text-anchor="middle" font-size="12.5" fill="#5c626b">2025</text>
+      <text x="350" y="220" text-anchor="middle" font-size="12.5" fill="#5c626b">+9.6%</text>
+      <text x="410" y="234" text-anchor="middle" font-size="12.5" fill="#5c626b">+10.8%</text>
+    </svg>
+    <figcaption><b>图 2｜2023—2025 年水果面积与产量（统计口径；左栏单位：亩，右栏单位：万吨）</b>
+    只有 3 个年度值：2021、2022 年官方未取得；不画 5 年线、不拟合趋势线，不据此下趋势结论。2024 年面积减少 1345 亩、产量 +9.6%；2025 年面积 +15.9%、产量 +10.8%（指标表）。2025 年全县水果产值未取得，本图不含产值，不做增速外推。
+    <span class="fig-src">来源：库内 <code>03-产业\水果\2021_宾川县水果面积产量产值趋势.md</code>；宾川县 2025 年统计公报、2024 年公报对照表（URL 见本页出处）</span></figcaption>
+    </figure>
     <div class="two-col" style="margin-top:14px">
       <div>
         <div class="table-scroll">
@@ -120,6 +215,32 @@ footer{margin:28px 0 40px;color:var(--gray);font-size:12.5px}
         </div>
       </div>
     </div>
+    <figure class="fig">
+    <svg viewBox="0 0 460 184" role="img" aria-label="2025 年葡萄、柑橘面积与较 2024 年增量：葡萄 221211 亩增 37760 亩，柑橘 138073 亩增 20505 亩">
+      <line x1="96" y1="36" x2="96" y2="152" stroke="#c9c2b3" stroke-width="1"/>
+      <line x1="179.5" y1="36" x2="179.5" y2="152" stroke="#e3ddcf" stroke-width="1"/>
+      <line x1="263" y1="36" x2="263" y2="152" stroke="#e3ddcf" stroke-width="1"/>
+      <line x1="346.5" y1="36" x2="346.5" y2="152" stroke="#e3ddcf" stroke-width="1"/>
+      <line x1="430" y1="36" x2="430" y2="152" stroke="#e3ddcf" stroke-width="1"/>
+      <text x="90" y="52" text-anchor="end" font-size="13" fill="#22262c">葡萄</text>
+      <rect x="96" y="36" width="307.85" height="24" fill="#3a6b5c"/>
+      <text x="396" y="52" text-anchor="end" font-size="13" fill="#ffffff">221211 亩</text>
+      <text x="96" y="76" font-size="12.5" fill="#5c626b">较 2024 年 183450.89 亩增 37760 亩（+20.6%）</text>
+      <text x="96" y="91" font-size="12.5" fill="#5c626b">占水果面积 51.7%</text>
+      <text x="90" y="120" text-anchor="end" font-size="13" fill="#22262c">柑橘（桔果）</text>
+      <rect x="96" y="104" width="192.15" height="24" fill="#8a6d2b"/>
+      <text x="280" y="120" text-anchor="end" font-size="13" fill="#ffffff">138073 亩</text>
+      <text x="96" y="136" font-size="12.5" fill="#5c626b">较 2024 年 117568 亩增 20505 亩（+17.4%）</text>
+      <text x="96" y="168" text-anchor="middle" font-size="12.5" fill="#5c626b">0</text>
+      <text x="179.5" y="168" text-anchor="middle" font-size="12.5" fill="#5c626b">60000</text>
+      <text x="263" y="168" text-anchor="middle" font-size="12.5" fill="#5c626b">120000</text>
+      <text x="346.5" y="168" text-anchor="middle" font-size="12.5" fill="#5c626b">180000</text>
+      <text x="430" y="168" text-anchor="middle" font-size="12.5" fill="#5c626b">240000</text>
+    </svg>
+    <figcaption><b>图 3｜2025 年葡萄、柑橘面积与较 2024 年增量（统计口径，单位：亩）</b>
+    条体为 2025 年面积；增量为 2025 年与 2024 年同期之差：葡萄 221211−183450.89≈37760 亩（+20.6%，页面口径取整），柑橘 138073−117568=20505 亩（+17.4%）；葡萄占全县水果面积 51.7%。本图不补其他品种面积数。
+    <span class="fig-src">来源：库内 <code>03-产业\水果\2025_宾川县葡萄产业.md</code>、<code>03-产业\水果\2025_宾川县柑橘产业.md</code>、<code>03-产业\水果\2021_宾川县水果面积产量产值趋势.md</code></span></figcaption>
+    </figure>
     <p class="note">2021、2022 年水果面积产量官方页面未取得，“近 5 年趋势”实际只有 3 个点，不能画成 5 年线。决算单列小品类：蓝莓 2600 亩、1720 吨、1.2 亿元；脆蜜金柑 2898 亩（挂果 909 亩）、1169.12 吨、4460.55 万元；西梅 637 亩（挂果 150 亩）、180 吨、810 万元。</p>
   </div>
 
