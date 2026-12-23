@@ -108,10 +108,21 @@
     <button data-layer="tdtvec">街道·天地图</button>
   </div>
   <div class="spacer"></div>
-  <div class="seg"><button id="toggle-pts" class="on">点位</button><button id="toggle-bj">镇界</button><button id="toggle-cia" class="on">注记</button><button id="toggle-st">街巷编号</button><button id="toggle-info">说明</button></div>
+  <div class="seg"><button id="toggle-pts" class="on">点位</button><button id="toggle-bj">镇界</button><button id="toggle-cia" class="on">注记</button><button id="toggle-st">街巷编号</button><button id="toggle-lc">土地覆盖</button><button id="toggle-info">说明</button></div>
 </div>
 
-<div id="map" role="application" aria-label="宾居镇可缩放地图"><div class="credit">卫星：必应国际版（主）© Microsoft · Esri 旧片 © Esri/Maxar · 天地图 © 国家基础地理信息中心（在线）<br>街道 © OpenStreetMap 贡献者（ODbL）· 天地图矢量 © 国家基础地理信息中心<br>街巷 A/B/C 编号为本库自编，非官方街巷名<br>必应/Esri 瓦片 2026-12-23 本地抓取 · 宾居镇地方知识库</div></div>
+<div id="map" role="application" aria-label="宾居镇可缩放地图"><div class="credit">卫星：必应国际版（主）© Microsoft · Esri 旧片 © Esri/Maxar · 天地图 © 国家基础地理信息中心（在线）<br>街道 © OpenStreetMap 贡献者（ODbL）· 天地图矢量 © 国家基础地理信息中心<br>街巷 A/B/C 编号为本库自编，非官方街巷名<br>必应/Esri 瓦片 2026-12-23 本地抓取 · 宾居镇地方知识库</div>
+<div id="lc-legend" style="display:none;position:absolute;right:14px;bottom:108px;z-index:900;background:rgba(255,255,255,.95);border:1px solid #c9c2b4;border-radius:6px;padding:9px 12px;font-size:12.5px;line-height:1.85;color:#2a2a2a">
+<b>10 米土地覆盖</b><br>
+<span style="display:inline-block;width:11px;height:11px;border:1px solid #888;vertical-align:-1px;margin-right:6px;background:#006400"></span>树冠覆盖 70.36 km²<br>
+<span style="display:inline-block;width:11px;height:11px;border:1px solid #888;vertical-align:-1px;margin-right:6px;background:#f096ff"></span>耕地 45.91 km²<br>
+<span style="display:inline-block;width:11px;height:11px;border:1px solid #888;vertical-align:-1px;margin-right:6px;background:#ffec78"></span>草地 37.86 km²<br>
+<span style="display:inline-block;width:11px;height:11px;border:1px solid #888;vertical-align:-1px;margin-right:6px;background:#d62828"></span>建成区 4.57 km²<br>
+<span style="display:inline-block;width:11px;height:11px;border:1px solid #888;vertical-align:-1px;margin-right:6px;background:#b0b0b0"></span>裸地·稀疏 1.05 km²<br>
+<span style="display:inline-block;width:11px;height:11px;border:1px solid #888;vertical-align:-1px;margin-right:6px;background:#0064c8"></span>水体 0.97 km²<br>
+<span style="color:#8a8a8a;font-size:11px">ESA WorldCover 2021 v200 · 10m</span>
+</div>
+</div>
 
 <div class="panel" id="info">
   <b>这一版是什么</b><br>
@@ -122,9 +133,9 @@
     <li>层级：全域 z12—16 铺满，八个村与沙中村各 5×5 瓦片再补到 <b>z18／z19</b>（哪一级有片就用哪一级，其余位置是素底——别以为是缺片）；集镇、县城整块到 <b>z19</b>（约 0.15 m/px，公开影像天花板）；沙中村 z14—16。街道层止于 z17，再深是拉伸上一级，不硬造细节。</li>
     <li><b>影像不是同一年</b>：必应与 Esri 的成像时间不同（同一地物位置重合，但屋顶、地块、脚手架可见差异）。判读用哪张，弹窗和图例都注明来源名，别把两张当同一时相。</li>
     <li>集镇街巷在 OSM 里零命名。图上 A1/B7 这类编号是<b>本库自编</b>（A 主干道、B 次干、C 巷道），不是官方街巷名；官方名录公开渠道未取得。</li>
-    <li><b>天地图两层是在线直连</b>（© 国家基础地理信息中心，需外网）：一是官方影像 z1—18 加影像注记，二是官方矢量街道加中文注记——后者是集镇街巷中文名的唯一公开来源。分辨率约 0.5 m，不如必应 z19，价值在「官方口径」。<b>tk 还没申请</b>，配置位留在 <code>config.js</code> 的 <code>window.TDT_TK</code>，留空则这两个按钮自动隐藏。</li>
+    <li><b>天地图两层是在线直连</b>（© 国家基础地理信息中心，需外网）：一是官方影像 z1—18 加影像注记，二是官方矢量街道加中文注记——后者是集镇街巷中文名的唯一公开来源。分辨率约 0.5 m，不如必应 z19，价值在「官方口径」。密钥由本人 2026-12-23 自行注册，写进 <code>config.js</code> 的 <code>window.TDT_TK</code>（该文件不入库）；未配置时这两个按钮自动隐藏。天地图官方影像只到 z18、注记 z17 空档，深层的字取上级瓦片放大，会略钝。</li>
     <li>镇政府电话 0872-7326696（宾居街41号，5 处来源互证）；八个村（社区）电话公开渠道未取得，弹窗写明「需到镇党政办索取」，未拿镇总机充村线。</li>
-    <li>每个点带精度标签：POI 级 / 村庄级，均 ±50 m，没有一条是实地 GNSS 实测；毗村点位取毗村完小，村委会驻点坐标未取得。</li>
+    <li>每个点带精度标签：POI 级 / 村庄级，均 ±50 m，没有一条是实地 GNSS 实测；毗村已补到村委会驻点（天地图 POI 记在村名同一点，2026-12-23 取）。</li>
     <li>镇界来自 OSM/Nominatim 多边形，是示意范围，不是勘界成果。村界、地块权属类界线公开数据里没有，本图不画。</li>
   </ul>
 </div>
@@ -281,8 +292,9 @@
     });
     if (ptsOn) ptsLayer.addTo(map);
     var want = (location.search.match(/[?&]pt=([\w\-]+)/) || [])[1];
+    var zz = parseInt((location.search.match(/[?&]z=(\d+)/) || [])[1] || "0", 10);
     if (want && PJ[want]){
-      map.setView(PJ[want].getLatLng(), Math.max(map.getZoom(), 16));
+      map.setView(PJ[want].getLatLng(), zz || Math.max(map.getZoom(), 16));
       PJ[want].openPopup();
     }
   }
@@ -412,7 +424,16 @@
     if (!stLayer) return;
     if (on) stLayer.addTo(map); else map.removeLayer(stLayer);
   });
-  document.getElementById("toggle-info").addEventListener("click", function(){
+
+  var lcLayer = L.imageOverlay("lc-overlay.webp",
+    [[25.577083, 100.392333], [25.745417, 100.563583]],
+    {opacity: 1, interactive: false});
+  document.getElementById("toggle-lc").addEventListener("click", function(){
+    var on = this.classList.toggle("on");
+    var lg = document.getElementById("lc-legend");
+    if (lg) lg.style.display = on ? "block" : "none";
+    if (on) { lcLayer.addTo(map); lcLayer.bringToFront(); } else { map.removeLayer(lcLayer); }
+  });  document.getElementById("toggle-info").addEventListener("click", function(){
     var on = this.classList.toggle("on");
     document.getElementById("info").classList.toggle("on", on);
   });

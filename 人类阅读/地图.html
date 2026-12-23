@@ -187,6 +187,28 @@ nav a.active{background:#efe9dc;color:#23201c;font-weight:600}
 <p>电脑版和这张页的卫星图都换成了同一套组合：<b>必应高清影像打底 + 天地图矢量注记透明叠加</b>。图上那些小而清楚的中文（下村、宾居邮政所、宾居线）就是叠上去的，不是后期 P 的。</p>
 <div class="shot"><img src="img/maps/binju-town-anno.webp" alt="宾居集镇：必应影像叠加天地图中文注记" width="2560" height="1600"><a class="big" href="img/maps/binju-town-anno.webp">查看原图（2560×1600）</a></div>
 <p class="cap">比例尺约 1 : 9000，中心分辨率约 0.6 m/px（必应 z17）。注记在 z17 是取 z16 瓦片放大两倍显示的（天地图 z17 注记层为空、z18 才有数据），所以字比原生略钝，但没有缺。</p>
+
+<h3>把地划开：43.8% 树冠、28.6% 耕地、2.8% 建成区</h3>
+<p>前面几张都是「看」，这一张是「算」：ESA WorldCover 2021 的 10 米土地覆盖栅格，裁到宾居镇界，逐格统计——每格 10×10 米，界内共 20.8 万格。</p>
+<div class="shot"><img src="img/maps/binju-landcover.webp" alt="宾居镇土地覆盖 10 米分类图：树冠、耕地、草地、建成区、裸地、水体" width="1620" height="1592"><a class="big" href="img/maps/binju-landcover.webp">查看原图（1620×1592）</a></div>
+<p class="cap"><b>图上只落色块和一条 5 km 比例尺，颜色对应下表的六个方框。</b>底图 ESA WorldCover 2021 v200（10m，2021 年时相），镇界取 OSM 行政示意。</p>
+<table class="ev">
+<tr><th>类别</th><th>面积</th><th>占比</th></tr>
+<tr><td><span style="display:inline-block;width:13px;height:13px;border:1px solid #8a8a8a;vertical-align:-2px;margin-right:7px;background:#006400"></span>树冠覆盖</td><td>70.36 km²</td><td class="n">43.8%</td></tr>
+<tr><td><span style="display:inline-block;width:13px;height:13px;border:1px solid #8a8a8a;vertical-align:-2px;margin-right:7px;background:#f096ff"></span>耕地</td><td>45.91 km²</td><td class="n">28.6%</td></tr>
+<tr><td><span style="display:inline-block;width:13px;height:13px;border:1px solid #8a8a8a;vertical-align:-2px;margin-right:7px;background:#ffec78"></span>草地</td><td>37.86 km²</td><td class="n">23.6%</td></tr>
+<tr><td><span style="display:inline-block;width:13px;height:13px;border:1px solid #8a8a8a;vertical-align:-2px;margin-right:7px;background:#d62828"></span>建成区</td><td>4.57 km²</td><td class="n">2.8%</td></tr>
+<tr><td><span style="display:inline-block;width:13px;height:13px;border:1px solid #8a8a8a;vertical-align:-2px;margin-right:7px;background:#b0b0b0"></span>裸地·稀疏</td><td>1.05 km²</td><td class="n">0.7%</td></tr>
+<tr><td><span style="display:inline-block;width:13px;height:13px;border:1px solid #8a8a8a;vertical-align:-2px;margin-right:7px;background:#0064c8"></span>水体</td><td>0.97 km²</td><td class="n">0.6%</td></tr>
+<tr><td>界内合计</td><td>160.72 km²</td><td class="n">—</td></tr>
+</table>
+<p><b>三句话读这张图。</b>一、<b>树冠 43.8% 不等于林地 43.8%</b>：ESA 只有「tree cover」一类，天然林和成林的果园同色，宾居的柑橘园、葡萄园都算进去了——报「森林覆盖率」时不能直接用这个数。二、<b>耕地 45.9 km² 是可核的硬数</b>：遥感口径，与二调／三调口径会差一成到两成，引用时必须写明是哪个口径。三、<b>草地 37.9 km² 几乎都在山上</b>：海拔 2580 m 的乌龙坝一侧和干热河谷的荒草坡，这类地不宜开垦，但宜放牧、宜光伏。</p>
+<div class="warn"><b>两张表不能混用。</b>左侧「界内合计 160.72」，对外口径全镇 158.23 km²，差 1.6%——差别全来自镇界：这张用的是 OSM 描的行政示意，不是勘界成果。要做正式统计，得用民政部门的勘界图重算一遍。</div>
+<div class="shot"><img src="img/maps/binju-landcover-town.webp" alt="宾居集镇周边土地覆盖放大图" width="1220" height="1220"><a class="big" href="img/maps/binju-landcover-town.webp">查看原图（1220×1220）</a></div>
+<p class="cap">同一份数据放大到集镇周边约 5 公里见方：中间那团红是集镇建成区，四周大片粉是坝区耕地，右侧深绿是山脚林带。10 米一格，地块边界只有 ±10 米的精度，看不出田埂，但看得出坝子和山的分界。</p>
+
+<h4>这张图的局限，先说清楚</h4>
+<p>分辨率 10 米，小于 10 米的窄条（沟渠、机耕路、单排行道树）会被并入邻格；时相是 2021 年，之后新开的果园、新修的厂房不在此列；ESA 没有「园地」「设施农用地」这两个中国地类，园地散在「树冠」与「耕地」里。所以它适合回答「这块地大概是耕地还是山」，不适合回答「这块地是不是基本农田」——后者只有自然资源局的图斑能答。</p>
 </section>
 
 <section>
@@ -305,7 +327,7 @@ nav a.active{background:#efe9dc;color:#23201c;font-weight:600}
 <h2>八、两个版本：手机看这张页，电脑开可缩放的那套</h2>
 <table>
 <tr><th>版本</th><th>在哪</th><th>能干什么</th></tr>
-<tr><td>手机版（本页）</td><td class="n">库内 <code>地图.html</code>，离线可开</td><td class="n">五屏十六张静态大图（卫星两套：必应为主、Esri 旧片对照，另加天地图中文注记与官方街道层两张），街道／卫星／地形纯 CSS 切换，零外链、零脚本，390 宽可读（横向滑动看细节）</td></tr>
+<tr><td>手机版（本页）</td><td class="n">库内 <code>地图.html</code>，离线可开</td><td class="n">五屏十八张静态大图（卫星两套：必应为主、Esri 旧片对照，另加天地图中文注记与官方街道层两张，加 10 米土地覆盖全镇／集镇两张），街道／卫星／地形纯 CSS 切换，零外链、零脚本，390 宽可读（横向滑动看细节）</td></tr>
 <tr><td>电脑版（局域网）</td><td class="n"><code>http://192.168.2.251:8099/kb/place/_map/</code></td><td class="n">Leaflet 可拖拽、滚轮缩放、点位可点开看名称与电话；<b>另接天地图影像与矢量街道两层（在线，需外网）</b>及「注记」透明叠加开关；本地瓦片与 JS 全在库里，断网仍可开</td></tr>
 </table>
 <p class="cap">两版共用同一份点位数据（<code>points.json</code>，53 条），坐标只写一处，不做两份。电脑版只在内网，别往外网暴露；天地图密钥在 <code>_map/config.js</code>，不进版本库。</p>
@@ -315,7 +337,7 @@ nav a.active{background:#efe9dc;color:#23201c;font-weight:600}
 <tr><td>落点</td><td class="n"><code>D:\Place\人类阅读\地图.html</code></td><td class="n"><code>http://192.168.2.251:8099/kb/place/_map/</code></td></tr>
 <tr><td>页面体积</td><td class="n">21 KB（HTML，零脚本零外链）</td><td class="n">11.9 KB HTML + Leaflet 本地库 165 KB（7 个文件）</td></tr>
 <tr><td>图像</td><td class="n">14 张 WebP，共 6.5 MB（卫星两套：必应 4 张 + Esri 旧片 4 张）<br>尺寸 1792×1120 — 2560×2235，单张 ≤ 1.2 MB</td><td class="n">瓦片 1466 张，共 14.3 MB<br>卫星 733 张（10 KB—28 KB／张）／街道 733 张（1 KB—8 KB／张）</td></tr>
-<tr><td>层级</td><td class="n">一次性出图，每屏一个固定比例（0.86 m/px—23.3 m/px）</td><td class="n">全域 z12—14、集镇 z15—17、县城 z15—17、走廊 z9—12、沙中村 z14—16；再放大两级为模糊放大，不留灰洞</td></tr>
+<tr><td>层级</td><td class="n">一次性出图，每屏一个固定比例（0.86 m/px—23.3 m/px）</td><td class="n">全域 z12—16 铺满，八个村与沙中村各 5×5 补到 z18／z19；集镇、县城整块到 z19（0.15 m/px，公开影像天花板）；走廊 z9—12；沙中村 z14—16。街道层止于 z17，再深是拉伸上一级，不硬造细节</td></tr>
 <tr><td>缺片</td><td class="n">0（十四张全部出图）</td><td class="n">0（<code>tiles/_missing.log</code> 为空，无降级补位）</td></tr>
 <tr><td>点位</td><td class="n">名称烧进图里 + 表内逐条列坐标与电话</td><td class="n">地图上 28 个标记，点开看名称／地址／电话／来源／坐标基准</td></tr>
 </table>

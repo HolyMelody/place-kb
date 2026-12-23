@@ -62,7 +62,7 @@ A("|---|---|---|")
 A("| 落点 | `D:\\Place\\人类阅读\\地图.html` | `http://192.168.2.251:8099/kb/place/_map/` |")
 A("| 形态 | 十四张静态 WebP 大图（街道／必应卫星／Esri 旧卫星／地形），纯 CSS 切换，零脚本、零外链 | Leaflet 1.9.4 + 本地瓦片金字塔，可拖拽、滚轮缩放，卫星两源可切、街巷编号可开关 |")
 A("| 点位 | 构建时把名称打进图里，另有表格逐条列坐标与电话 | 前端 `fetch('points.json')`，点标记弹窗显示名称／地址／电话／来源 |")
-A(("| 体积 | 图 %d 张共 %.1f MB（单张 ≤ 1.2 MB（最大一张是县城必应 z17）） | 瓦片 %d 张共 %.1f MB，另有 Leaflet 本地库 %.2f MB（%d 个文件） |"
+A(("| 体积 | 图 %d 张共 %.1f MB（单张 ≤ 1.2 MB，最大一张是县城必应） | 瓦片 %d 张共 %.1f MB，另有 Leaflet 本地库 %.2f MB（%d 个文件） |"
    % (img_n, img_mb, tile_total, sum(float(r[6]) for r in rows), lib_mb, lib_n)))
 A("| 离线 | 断网直接开文件 | 局域网内断公网可用（瓦片、JS、点位全在 251 本地） |")
 A("| 共用 | 同一份 `_tools/points.json` 源；电脑版由 `_tools/gen-map-points.py` 换基准后生成 `_map/points.json` | |")
