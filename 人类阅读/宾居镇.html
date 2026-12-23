@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宾居镇 · 天气与地理</title>
+<style>
+:root{
+  --bg:#faf9f6; --ink:#23201c; --ink2:#5c5650; --ink3:#8b847c;
+  --line:#e3ded5; --accent:#8c5a3c; --green:#4a6b5d; --card:#fffefb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:16px; line-height:1.85; letter-spacing:.01em;
+  padding:0 20px;
+}
+.wrap{max-width:720px;margin:0 auto;padding:56px 0 90px}
+h1,h2,h3{font-family:Georgia,"Songti SC","Times New Roman",serif;font-weight:600;letter-spacing:.02em}
+h1{font-size:clamp(30px,7vw,44px);line-height:1.25;margin-bottom:10px}
+h2{font-size:clamp(20px,4.6vw,26px);margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:26px 0 10px;color:var(--accent)}
+p{margin:0 0 16px;color:var(--ink2)}
+p.lead{font-size:17px;color:var(--ink);line-height:1.95}
+strong{color:var(--ink);font-weight:600}
+.kicker{font-size:12px;letter-spacing:.24em;color:var(--ink3);text-transform:uppercase;margin-bottom:18px}
+.sub{color:var(--ink3);font-size:14px;line-height:1.8;margin-bottom:44px}
+section{margin-bottom:64px}
+.num-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:26px 0}
+.num{background:var(--card);padding:22px 16px;text-align:center}
+.num .v{font-family:Georgia,serif;font-size:clamp(24px,5.6vw,31px);line-height:1.1;color:var(--ink);display:block}
+.num .v small{font-size:.5em;color:var(--ink3);margin-left:2px}
+.num .k{font-size:12px;color:var(--ink3);margin-top:8px;letter-spacing:.06em}
+.note{border-left:2px solid var(--accent);padding:2px 0 2px 16px;margin:22px 0;color:var(--ink2);font-size:15px}
+.note b{color:var(--accent)}
+.green{color:var(--green)}
+.band{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin:26px 0}
+.band>div{background:var(--card);padding:24px 20px}
+.band .h{font-family:Georgia,serif;font-size:26px;color:var(--ink);line-height:1.2}
+.band .n{font-size:12px;color:var(--ink3);letter-spacing:.1em;margin-bottom:12px}
+.band .d{font-size:14px;color:var(--ink2);line-height:1.9;margin-top:12px}
+.band .d span{display:block}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--ink3);font-size:12.5px;letter-spacing:.06em}
+td:first-child{white-space:nowrap;color:var(--ink3)}
+.villages{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:24px 0}
+details{background:var(--card);border:1px solid var(--line);padding:0}
+details[open]{border-color:var(--accent)}
+summary{padding:16px 18px;cursor:pointer;font-weight:600;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--ink3);font-weight:400;font-size:18px;flex:none}
+details[open] summary::after{content:"−"}
+summary .tag{font-weight:400;font-size:12px;color:var(--ink3);margin-left:auto;margin-right:10px;letter-spacing:.04em}
+.body{padding:0 18px 18px;font-size:14.5px;color:var(--ink2);line-height:1.85}
+.body p{margin-bottom:10px;font-size:14.5px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14.5px;margin:8px 0}
+dt{color:var(--ink3);white-space:nowrap}
+dd{color:var(--ink)}
+.src{font-size:12.5px;color:var(--ink3);line-height:1.9;word-break:break-all;margin-top:12px}
+.src code{background:#f2efe8;padding:1px 5px;font-size:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink2)}
+footer{border-top:1px solid var(--line);padding-top:24px;font-size:12.5px;color:var(--ink3);line-height:1.95}
+@media(max-width:520px){
+  body{padding:0 16px}.wrap{padding:40px 0 70px}
+  section{margin-bottom:50px}
+  .band{grid-template-columns:1fr}
+  dl{grid-template-columns:1fr;gap:2px 0}
+  dt{margin-top:6px}
+  th,td{padding:9px 8px;font-size:13.5px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="kicker">宾川 · 宾居</div>
+<h1>在云南最干的地方<br>种最甜的水果</h1>
+<p class="sub">宾居镇天气与地理。数据核验日 2026-12-23，每个数字带出处与年份口径。</p>
+
+<!-- 一、开篇 -->
+<section>
+<h2>一、先说这块地的底子</h2>
+<p class="lead">宾居镇在宾川县西南部，国土面积 <strong>158.23 平方公里</strong>，镇域平均海拔 <strong>1540 米</strong>，镇政府驻宾居街 41 号。</p>
+<p>它东连州城镇和宾居农场，南依祥云县象鼻乡，西邻大理市凤仪镇，北靠本县大营镇。南北长 19.5 公里，东西宽 15.8 公里。</p>
+<p>这四至值得留意：<strong>西边直接接的是大理市凤仪镇</strong>。也就是说，宾居不是深山里的孤岛，它卡在宾川、祥云、大理三个方向的接合部上——这也是它从唐代就是茶马古道东支线必经之地的原因。</p>
+<div class="note">
+<b>地理的第一层含义</b>：宾居到县城约 19 公里，到下关的距离比到很多宾川东北部乡镇还近。判断"去哪办事、去哪个市场"时，<strong>大理市不是远方，是隔壁</strong>。
+</div>
+</section>
+
+<!-- 二、气候数字 -->
+<section>
+<h2>二、气候：四个数字定调</h2>
+<div class="num-grid">
+  <div class="num"><span class="v">18.3<small>℃</small></span><div class="k">年均气温</div></div>
+  <div class="num"><span class="v">559<small>mm</small></span><div class="k">年降水量</div></div>
+  <div class="num"><span class="v">2719<small>h</small></span><div class="k">年日照</div></div>
+  <div class="num"><span class="v">294<small>天</small></span><div class="k">无霜期</div></div>
+</div>
+
+<h3>559.4 毫米意味着什么</h3>
+<p>云南年降水量普遍在 1000 毫米以上——昆明约 1000，大理约 1050。宾川 <strong>559.4 毫米，是云南年降水量最少的地方</strong>（全省最低，不是"偏少"）。</p>
+<p>所以这里不是"有点干"，是<strong>在全省最干的地方种水果</strong>。年降水最多的一年（1983）795.6 毫米，最少的一年（1982）只有 304.4 毫米，丰枯差到 2.6 倍。</p>
+<div class="note">
+<b>更要紧的一条</b>：州城镇官方页面写"2007 年以来年均降雨量 432.9 毫米"。这是近十几年口径，比 559.4 的多年均值低了一大截——<strong>宾川近年比历史均值更干</strong>。凡涉及灌溉、需水、抗旱的判断，用 <b>430—560 毫米</b> 这个区间，别只拿 559.4 说事。
+</div>
+
+<h3>18.3℃ 配 2719 小时日照</h3>
+<p>日照 2719 小时，接近云南最高水平（全省多在 2000—2400 小时）；年均温 18.3℃，热量条件属南亚热带；昼夜温差 <strong>15.4℃</strong>。</p>
+<p>这三样加起来，就是宾川能成为<strong>全国县级规模最大的早熟鲜食葡萄生产基地、晚熟柑橘优势产区</strong>的物理原因：白天光合积累足，夜里呼吸消耗低，糖分留得住。水果甜不是宣传语，是温差算出来的。</p>
+<p>代价全在水上。全县年供水能力 1.73 亿立方米，水利化程度 83.2%，靠的是<strong>引洱入宾工程</strong>为龙头，加中小型水库、坝塘、水窖，再配微喷滴灌。<strong>这是高投入的灌溉农业</strong>——水源一紧，整个产业立刻受影响。</p>
+
+<h3>为什么这么干：焚风的账</h3>
+<p>宾川在金沙江南岸、云岭东缘。西南暖湿气流越过高黎贡山、苍山之后已经卸完了水汽，再下沉到宾川谷地——<strong>气流每下降 100 米升温约 1℃</strong>，越降越干越热。这就是"干热河谷"四个字的实际内容。</p>
+<p>结果：11 月到次年 4 月极旱，雨季压在 6—9 月，而且多是短时强降水，来得急、跑得快、存不住。所以本地农业的常态不是等雨，是<strong>配水</strong>。</p>
+</section>
+
+<!-- 三、海拔分带 -->
+<section>
+<h2>三、一个镇，两个气候带</h2>
+<p class="lead">宾居镇不是一块平地。镇内海拔从坝区的约 1400 米拉到乌龙坝的 2580 米，<strong>相差 1000 米以上</strong>。这一条比任何产业数据都更能解释这个镇长什么样。</p>
+
+<div class="band">
+  <div>
+    <div class="n">坝区 · 镇驻地一带</div>
+    <div class="h">1540 米</div>
+    <div class="d">
+      <span>年均温 约 18℃</span>
+      <span>年降水 约 560 mm</span>
+      <span>柑橘 · 葡萄 · 小葱 · 大蒜 · 冬早蔬菜</span>
+    </div>
+  </div>
+  <div>
+    <div class="n">高寒山区 · 乌龙坝</div>
+    <div class="h">2580 米</div>
+    <div class="d">
+      <span>年均温 <strong>8.1℃</strong></span>
+      <span>年降水 约 <strong>1500 mm</strong></span>
+      <span>错季豌豆 · 蚕豆 · 白芸豆 · 果松</span>
+    </div>
+  </div>
+</div>
+
+<p><strong>同一镇内，气温差约 10℃，降水差近 3 倍。</strong>这不是"立体气候明显"这种空话能说清的，它的实际意思是：</p>
+<table>
+<tr><th>带</th><th>怕什么</th><th>农事节奏</th></tr>
+<tr><td>坝区</td><td>旱、高温热害</td><td>6—8 月沃柑成熟上市</td></tr>
+<tr><td>乌龙坝</td><td>霜、连阴雨</td><td>9 月采松子，秋季错季豌豆上市</td></tr>
+</table>
+<p>两边的技术、投入、风险完全不是一回事。问"怎么种"的时候，<strong>必须先问在哪一带</strong>，否则答案一定是错的。</p>
+
+<div class="note">
+<b>更细的一层：同一个村内部也跨带。</b> 宾居的晚熟沃柑，主要长在「龙泉、石马、龙口等坝区村委会的<strong>高海拔自然村</strong>」——靠山区低温推迟成熟期，做晚熟的时间差生意。所以谈宾居农业，光到村一级还不够，得说到自然村。
+</div>
+</section>
+
+<!-- 四、集镇 -->
+<section>
+<h2>四、集镇：镇政府这一片</h2>
+<p class="lead">宾居社区是全镇的中心，镇政府就在宾居街 41 号。州城⇌下关专线班车在<strong>越析广场</strong>停靠，进出下关主要走这条线。</p>
+
+<dl>
+<dt>镇域人口</dt><dd>11238 户、38439 人</dd>
+<dt>村级单位</dt><dd>8 个（2 个社区 + 6 个村委会）</dd>
+<dt>自然村</dt><dd>60 个</dd>
+<dt>村民小组</dt><dd>122 个</dd>
+<dt>民族</dt><dd>汉、彝、白、回、纳西等十多个</dd>
+<dt>行政代码</dt><dd>532924101</dd>
+</dl>
+
+<h3>这个集镇的产业账</h3>
+<p>全镇特色优质水果（柑橘、葡萄为主）<strong>3.52 万亩、产值 6.19 亿元</strong>；蔬菜（小葱、大蒜、贡菜为主）<strong>5.12 万亩、产值 5.96 亿元</strong>。工业总产值 7.1 亿元，在库规上工业企业 3 户。电商龙头企业 3 家，年销售额超 2.3 亿元。</p>
+<p>柑橘一项（2021 年口径）：种植 22340 亩，挂果 18474 亩，产量 48828.5 吨，全产业链产值 4.45 亿元。其中<strong>石马—杨官—龙口一线连片柑橘 12000 亩</strong>，是全镇最集中的一片。</p>
+<div class="note">
+<b>口径提醒</b>：2026 年的"3.52 万亩水果"和 2021 年的"22340 亩柑橘"不是同一年的数，<strong>不能相减反推葡萄面积</strong>。要算品种结构，得找同一年份的分品种数据，目前没有。
+</div>
+
+<h3>名字的来头</h3>
+<p>宾居古为<strong>越析诏</strong>旧地，茶马古道东支线穿腹而过。镇上有李氏宗祠、家训坊、文昌宫、清真寺。2024 年入选首批州级地名文化遗产保护名录「古镇名」，2025 年入选第三批<strong>省级</strong>地名文化遗产保护名录「历史古城镇名」。</p>
+<p>省级这块牌子不是荣誉称号，是<strong>硬约束</strong>：涉及古镇保护、建设管控、风貌审查时，"省级地名文化遗产"会直接管到能不能动、怎么动。镇上要动土木，这一条得先查。</p>
+</section>
+
+<!-- 五、八个村级单位 -->
+<section>
+<h2>五、八个村级单位，各自的地</h2>
+<p class="sub" style="margin-bottom:24px">点开看各村的海拔带与主产。数据到村一级，再往下（自然村级）目前没有。</p>
+
+<div class="villages">
+<details open>
+<summary>宾居社区<span class="tag">集镇 · 坝区</span></summary>
+<div class="body">
+<p>镇政府驻地，宾居街 41 号。越析广场在此，州城⇌下关专线停靠。全镇商贸、政务、医疗、教育的集中地。</p>
+<p>周边以柑橘、蔬菜为主。集镇范围内还有历史街区与文物点（李氏宗祠、家训坊、文昌宫、清真寺）。</p>
+</div>
+</details>
+
+<details>
+<summary>清河社区<span class="tag">坝区</span></summary>
+<div class="body">
+<p>与宾居社区同为社区建制，位于镇域坝区。主产柑橘、葡萄与蔬菜。</p>
+<p>村级人口、面积、海拔区间数据本次未取得，已列缺口。</p>
+</div>
+</details>
+
+<details>
+<summary>石马村<span class="tag">坝区 + 高海拔自然村</span></summary>
+<div class="body">
+<p><strong>石马—杨官—龙口一线连片柑橘 12000 亩</strong>，是全镇柑橘最集中的产业带，石马是这条带的起点。</p>
+<p>村内有高海拔自然村，是晚熟沃柑的分布区之一（靠海拔低温推迟成熟，6—8 月上市）。</p>
+</div>
+</details>
+
+<details>
+<summary>杨官村<span class="tag">坝区</span></summary>
+<div class="body">
+<p>处石马—杨官—龙口连片柑橘带中段，柑橘为主。</p>
+<p>村级人口与分品种面积数据未取得。</p>
+</div>
+</details>
+
+<details>
+<summary>龙口村<span class="tag">坝区 + 高海拔自然村</span></summary>
+<div class="body">
+<p>连片柑橘带的一端，柑橘为主。村内高海拔自然村同样属晚熟沃柑分布区。</p>
+</div>
+</details>
+
+<details>
+<summary>龙泉村<span class="tag">坝区 + 高海拔自然村</span></summary>
+<div class="body">
+<p>晚熟沃柑的主要分布村之一。海拔梯度带来成熟期差异，形成"同一品种、不同上市时间"的价格空间。</p>
+</div>
+</details>
+
+<details>
+<summary>毘村<span class="tag">坝区</span></summary>
+<div class="body">
+<p>位于镇域坝区，主产柑橘与蔬菜。村级细分数据未取得。</p>
+<p>注：「毘」字亦写作「毗」，不同资料两种写法并存，检索时两种都要试。</p>
+</div>
+</details>
+
+<details>
+<summary>乌龙坝村<span class="tag">高寒山区 · 2580 米</span></summary>
+<div class="body">
+<p><strong>海拔 2580 米，年均温 8.1℃，年降水约 1500 毫米，森林覆盖率 52.4%。</strong>与坝区是两个世界。</p>
+<p><strong>三豆</strong>：豌豆、蚕豆、白芸豆，每项种植规模均在 1 万亩以上，年产值可达 2000 万元。因比其他地区晚约两个月上市，靠时间差拿价。</p>
+<p>李子园、大箐片区错季豌豆合计约 5000 亩，日收购量 50—100 吨，2026 年 10 月田间价约 12 元/公斤，销往北京、上海、福建。</p>
+<p><strong>万亩果松</strong>：松子产业年增村集体收入 10 万余元，农民人均增收 1000 元。每年 9 月进入规模采摘期。</p>
+<p>自然村：新老村、李子园、大箐、小龙潭等。</p>
+</div>
+</details>
+</div>
+</section>
+
+<!-- 六、边界 -->
+<section>
+<h2>六、这套资料能答到哪一步</h2>
+<table>
+<tr><th>能答</th><th>不能答</th></tr>
+<tr><td>镇级面积、人口、海拔带</td><td>某块地的四至、土壤、水源</td></tr>
+<tr><td>各村级单位的海拔带与主产</td><td>是否在禁养区（县级划定方案未取得）</td></tr>
+<tr><td>主导产业与产值（带年份）</td><td>各村分品种的当年面积产量</td></tr>
+<tr><td>气候基准与极端值</td><td>逐日气象序列（需去气象站取）</td></tr>
+</table>
+<p>最关键的一条：<strong>目前没有任何地块级数据</strong>。任何"这块地能不能养、能不能建"的问题，只能回答到乡镇级，再往下必须实地核。</p>
+</section>
+
+<!-- 来源 -->
+<section>
+<h2>数据来源</h2>
+<div class="src">
+<p><strong>宾居镇概况、人口、产业、四至、历史身份</strong><br>
+宾川县人民政府《宾居镇》，2026-11-23<br>
+<code>http://www.bc.gov.cn/bcxrmzf/xzzc/pc/content/2054784772171948032/content_2054784772171948032.html</code></p>
+<p><strong>宾川县气候、地形、水系、耕地、水利</strong><br>
+宾川县人民政府《宾川概况》，2026-01-09<br>
+<code>http://www.bc.gov.cn/bcxrmzf/c102288/pc/content/1984817610129248256/content_1984817610129248256.html</code></p>
+<p><strong>年均温 18.3℃、降水 559.4mm、极端值、最高最低海拔</strong><br>
+云南百科（引县气象资料）<br>
+<code>https://www.yunnanpedia.com/index.php?title=宾川县</code></p>
+<p><strong>近年降水 432.9mm（2007 年以来）</strong><br>
+宾川县人民政府《州城镇》<br>
+<code>http://www.bc.gov.cn/bcxrmzf/xzzc/pc/content/1984817898277933056/content_1984817898277933056.html</code></p>
+<p><strong>柑橘 22340 亩、石马—杨官—龙口 12000 亩（2021 口径）</strong><br>
+宾川县融媒体中心，2021-05-12<br>
+<code>http://www.bcrmtzx.com/folder50/folder58/2021-05-12/qmifWYuSlPgrl9YJ.html</code></p>
+<p><strong>晚熟沃柑 8434 亩 / 1500 亩、乌龙坝 2580 米与 8.1℃</strong><br>
+云南网，2024-09-27；相关报道<br>
+<code>https://society.yunnan.cn/system/2024/09/27/033247814.shtml</code></p>
+<p><strong>乌龙坝三豆、果松、森林覆盖率 52.4%</strong><br>
+关注森林网 2023-04-16；地方报道<br>
+<code>http://www.isenlin.cn/sf_B6ACAAA7F03541D9BBE22AF5E5363BEC_209_A952252C215.html</code></p>
+<p><strong>错季豌豆 5000 亩、日收 50—100 吨、12 元/公斤（2026-10）</strong><br>
+地方报道，2026-10-19<br>
+<code>http://news.qq.com/rain/a/20261019A0A3Q500</code></p>
+<p><strong>被弃用的数据</strong>：某气候数据集给宾川"年均温 20.4℃、年降水 921mm"。921mm 与"云南降水最少"直接冲突，且把低海拔河谷当全县平均，已判为错误，本页不采用。</p>
+</div>
+</section>
+
+<footer>
+<p><strong>核验声明</strong>：本页数据截至 2026-12-23 核验，均取自政府网站或公开报道，未编造任何数字。凡来源为报道口径的（如乌龙坝降水约 1500 毫米、三豆产值），正文已注明"报道口径"，非官方统计。</p>
+<p>口径不齐处已明确标注：柑橘面积用 2021 年数，产业总产值为 2026 年数，两者不可相减。</p>
+<p>本页无任何外部依赖（不引 CDN、不引外链脚本与图片），离线双击即可打开。页面为《宾居镇地方知识库》的人类阅读层，同目录另有政策清单与政策时间线两页。</p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -60,13 +60,27 @@ section{margin:34px 0}
 .st-expired{background:#ececec;color:var(--gray)} .st-expired .dot{background:var(--gray)}
 footer{padding:24px 0 40px;color:var(--sub);font-size:12.5px;border-top:1px solid var(--line);margin-top:30px}
 @media (max-width:640px){.grid2{grid-template-columns:1fr}.card{padding:16px}}
-</style>
+.geo-hero{background:#23201c;color:#f4f1ea;padding:34px 0 32px}
+.geo-hero .k{font-size:11px;letter-spacing:.22em;color:#a8a096;margin-bottom:14px}
+.geo-hero h2{font-family:Georgia,"Songti SC",serif;font-size:clamp(22px,3.4vw,30px);color:#fff;line-height:1.35;margin:0 0 12px;font-weight:600;border:none;padding:0}
+.geo-hero p{color:#c9c2b6;font-size:14px;line-height:1.85;max-width:780px;margin:0 0 18px}
+.geo-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:1px;background:#3a352e;margin:18px 0 22px}
+.geo-nums>div{background:#23201c;padding:14px 10px;text-align:center}
+.geo-nums .v{font-family:Georgia,serif;font-size:22px;color:#fff;display:block;line-height:1.1}
+.geo-nums .v small{font-size:.55em;color:#a8a096}
+.geo-nums .l{font-size:11.5px;color:#a8a096;margin-top:5px;letter-spacing:.04em;line-height:1.4}
+.geo-go{display:inline-block;border:1px solid #6d655a;color:#f4f1ea;text-decoration:none;padding:10px 20px;font-size:14px}
+.geo-go:hover{background:#f4f1ea;color:#23201c;border-color:#f4f1ea}
+@media(max-width:520px){.geo-hero{padding:26px 0 24px}.geo-nums{grid-template-columns:repeat(2,1fr)}}
+header.hero{padding-left:22px;padding-right:22px}
+@media(max-width:520px){header.hero{padding-left:16px;padding-right:16px}.geo-hero .wrap{padding:0 16px}}</style>
 </head>
 <body>
 <nav>
   <div class="wrap">
-    <span class="brand">Place · 宾川政策库</span>
-    <a href="index.html">概况总览（本页）</a>
+    <span class="brand">Place · 宾居地方库</span>
+    <a href="宾居镇.html">宾居镇天气地理</a>
+    <a href="index.html">政策概况（本页）</a>
     <a href="政策清单.html">政策清单</a>
     <a href="政策时间线.html">政策演变时间线</a>
   </div>
@@ -76,6 +90,21 @@ footer{padding:24px 0 40px;color:var(--sub);font-size:12.5px;border-top:1px soli
     <span>数据来源：<b>D:\Place</b>（只读库内容生成，不反向维护）</span>
     <span>核验日：<b>2026-12-23</b></span>
     <span>政策有失效日，引用前回原文核对现行性与额度</span>
+  </div>
+</div>
+
+<div class="geo-hero">
+  <div class="wrap">
+    <div class="k">先看这块地 · 天气与地理</div>
+    <h2>在云南最干的地方，种最甜的水果</h2>
+    <p>宾居镇 158.23 平方公里，镇域平均海拔 1540 米。但镇内从坝区约 1400 米拉到乌龙坝 2580 米：年均温一个 18℃、一个 8.1℃，年降水一个约 560 毫米、一个约 1500 毫米。同一个镇，两个气候带，两套农事。</p>
+    <div class="geo-nums">
+      <div><span class="v">18.3<small>℃</small></span><div class="l">年均气温</div></div>
+      <div><span class="v">559<small>mm</small></span><div class="l">年降水 · 全省最低</div></div>
+      <div><span class="v">2719<small>h</small></span><div class="l">年日照</div></div>
+      <div><span class="v">294<small>天</small></span><div class="l">无霜期</div></div>
+    </div>
+    <a class="geo-go" href="宾居镇.html">查看宾居镇天气与地理 · 8 个村级单位详解 →</a>
   </div>
 </div>
 
