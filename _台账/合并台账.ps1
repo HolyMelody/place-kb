@@ -10,7 +10,8 @@ $rows = New-Object System.Collections.Generic.List[object]
 $seen = @{}
 $bad  = New-Object System.Collections.Generic.List[string]
 
-foreach ($f in Get-ChildItem -LiteralPath (Join-Path $root '分片') -Filter *.tsv | Sort-Object Name) {
+# 演变-引用.tsv 是演变卡的引用登记（含大量未入库条目），不进总台账
+foreach ($f in Get-ChildItem -LiteralPath (Join-Path $root '分片') -Filter *.tsv | Where-Object { $_.Name -notlike '*演变-引用*' } | Sort-Object Name) {
     $lines = Get-Content -LiteralPath $f.FullName -Encoding UTF8
     $n = 0
     foreach ($line in $lines) {
@@ -28,6 +29,11 @@ foreach ($f in Get-ChildItem -LiteralPath (Join-Path $root '分片') -Filter *.t
             来源URL = $p[10].Trim(); 核验日期 = $p[11].Trim(); 备注 = $p[12].Trim()
         }
         $key = "$($obj.层级)|$($obj.标题)|$($obj.文号)"
+        # 层级规范化：现行性由「是否现行」列承担，层级只留四级 + 国家
+        $obj.层级 = ($obj.层级 -replace '（待核）|（历史）|\(待核\)|\(历史\)', '').Trim()
+        # 日期规范化：抓不到原文日期统一写「未载明」
+        if ($obj.发布日期 -match '未取得') { $obj.发布日期 = '未载明' }
+        if ($obj.有效期至 -match '未取得') { $obj.有效期至 = '未载明' }
         if ($seen.ContainsKey($key)) { continue }
         $seen[$key] = 1
         $rows.Add($obj)
