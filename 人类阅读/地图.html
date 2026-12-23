@@ -61,6 +61,8 @@ nav a.active{background:#efe9dc;color:#23201c;font-weight:600}
 .panes{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .panes img{display:block;min-width:720px;width:100%;height:auto;border:1px solid var(--line)}
 .pane{display:none}
+.shot{margin:14px 0 6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.shot img{display:block;min-width:720px;width:100%;height:auto;border:1px solid var(--line)}
 .big{display:block;font-size:12px;color:var(--ink3);margin-top:8px;text-decoration:none}
 .big:hover{color:var(--accent)}
 /* 每个场景三条状态 */
@@ -162,7 +164,7 @@ nav a.active{background:#efe9dc;color:#23201c;font-weight:600}
 <p>把图层切到卫星，放大看：<strong>越析广场</strong>那块浅色空地就在镇政府北侧，广场雕塑在空地中央——班车就停在广场边上，图上那个点标的是上下客位置。<strong>镇政府</strong>是一组院落，门前那条东西向的路就是宾周公路。<strong>卫生院</strong>在集镇最南端、路东侧，一栋三层楼带院子。</p>
 
 <h3>街巷：四条有名字、二十一条编号</h3>
-<p>集镇街巷在 OSM 里<b>零命名</b>，公开渠道也查不到官方街巷名录。这一轮做了两件事：</p>
+<p>集镇街巷在 OSM 里<b>零命名</b>，官方名录在公开渠道查不到。这一轮做了三件事：前两件落在自绘图上，第三件靠天地图拿到真名（见下一节）。</p>
 <table class="ev">
 <colgroup><col class="c1"><col class="c2"><col></colgroup>
 <tr><th>类别</th><th>名字</th><th>证据</th></tr>
@@ -171,8 +173,20 @@ nav a.active{background:#efe9dc;color:#23201c;font-weight:600}
 <tr><td>登记地址</td><td>宾居商贸街</td><td class="n">启信宝·聚生堂大药房「宾居商贸街102号」，与上一条写法并存，无法判断是否同一路</td></tr>
 <tr><td>报道用语</td><td>宾居老街</td><td class="n">宾川县融媒体《宾居老街：越析诏旧地》，指传统村落核心老街</td></tr>
 </table>
-<p>上面四条都<b>没有可靠的几何证据</b>，所以图上一个字都不贴——贴了就等于替官方命名。图上给的是<b>编号</b>：A1—A4 是主干道（secondary／tertiary），B1—B17 是次干（unclassified），C 类巷道在本框内为 0 条。编号规则写在构建脚本 <code>_tools/gen-streets.py</code> 里：先北后南、先西后东，OSM 自带名字的路不编号。电脑版里“街巷编号”可以单独开关。</p>
-<div class="warn"><b>编号是本库自编，不是街巷名。</b>看到 A3 不要以为那条路叫「A3」——它只是这张图里的第 3 条主干道。官方街巷名录公开渠道未取得，要真名得去镇党政办或县民政局地名科要。</div>
+<p>上面四条都<b>没有可靠的几何证据</b>，所以<b>自绘图</b>上一个字都不贴——贴了就等于替官方命名。真名另有一张天地图街道层原样图，见下一节。图上给的是<b>编号</b>：A1—A4 是主干道（secondary／tertiary），B1—B17 是次干（unclassified），C 类巷道在本框内为 0 条。编号规则写在构建脚本 <code>_tools/gen-streets.py</code> 里：先北后南、先西后东，OSM 自带名字的路不编号。电脑版里“街巷编号”可以单独开关。</p>
+<div class="warn"><b>编号是本库自编，不是街巷名。</b>看到 A3 不要以为那条路叫「A3」——它只是这张图里的第 3 条主干道。官方街巷<b>完整</b>名录在公开渠道仍未取得：天地图只给了三条主街名，巷名要补齐还得去镇党政办或县民政局地名科。</div>
+
+<h3>天地图给了三个真名：宾居街、宾兴路、广益路</h3>
+<p>上面那张自绘图一个字不贴，是因为 OSM 里没有一条街带名字。但天地图的<b>矢量注记层</b>里有——官方底图口径，不是网友标注。2026-12-23 接入个人天地图密钥后，同一片集镇在天地图街道层上直接给出三个街名：<b>宾居街</b>（与镇政府 41 号、卫生院 58 号两处门牌落在同一走向上）、<b>宾兴路</b>（集镇中部东西向，原文竖排压在路面上）、<b>广益路</b>（集镇南部，与宾居线相接）。</p>
+<p>同层还能读到的出镇线路：<b>铁瓦公路、宾居公路、宾居线、小东线</b>；片区内小地名：<b>下村、大凹塘水库、白塔山、宾居农场三队、和尚庄、李英村、水沽堤、向阳村</b>；机构：<b>宾居邮政所、宾居中心完小、宾居镇街道幼儿园、睿智幼儿园、济生堂大药房</b>。</p>
+<div class="shot"><img src="img/maps/binju-town-tdtstreet.webp" alt="天地图矢量街道层原样，含中文路名与机构名" width="2560" height="1600"><a class="big" href="img/maps/binju-town-tdtstreet.webp">查看原图（2560×1600）</a></div>
+<p class="cap"><b>这一张是天地图街道层原样输出，只叠了本库的 12 个点位红点，一个字没有改动。</b>底图 © 国家基础地理信息中心，个人开发者密钥，2026-12-23 取。</p>
+<div class="warn"><b>真名有了，还不能当门牌用。</b>天地图给的是线路名，不是门牌号序列；同一条路南北两段是否同名、巷子叫什么，仍然没有公开数据。要精确到门，还是得问人。</div>
+
+<h3>卫星图上现在压着中文注记</h3>
+<p>电脑版和这张页的卫星图都换成了同一套组合：<b>必应高清影像打底 + 天地图矢量注记透明叠加</b>。图上那些小而清楚的中文（下村、宾居邮政所、宾居线）就是叠上去的，不是后期 P 的。</p>
+<div class="shot"><img src="img/maps/binju-town-anno.webp" alt="宾居集镇：必应影像叠加天地图中文注记" width="2560" height="1600"><a class="big" href="img/maps/binju-town-anno.webp">查看原图（2560×1600）</a></div>
+<p class="cap">比例尺约 1 : 9000，中心分辨率约 0.6 m/px（必应 z17）。注记在 z17 是取 z16 瓦片放大两倍显示的（天地图 z17 注记层为空、z18 才有数据），所以字比原生略钝，但没有缺。</p>
 </section>
 
 <section>
@@ -278,10 +292,10 @@ nav a.active{background:#efe9dc;color:#23201c;font-weight:600}
 <h2>七、这一套图没做到的事</h2>
 <div class="warn">
 <b>① 没有实时交通与路况。</b>这是离线静态底图，下载日 2026-12-23，之后新修的路、改道的线不会自己更新。<br>
-<b>② 官方街巷名未取得。</b>集镇街巷 OSM 零命名，公开渠道也查不到名录。图上给的是本库自编的 A/B/C 编号，另有四条有名字的街（宾居街、越析商贸街、宾居商贸街、宾居老街）只记名录、不上图。<br>
+<b>② 街巷名只拿到三成。</b>天地图矢量注记给出宾居街、宾兴路、广益路三个真名（2026-12-23 接入后确认，见第二节配图），其余巷子仍是空白——OSM 零命名，官方名录公开渠道查不到。自绘图仍只用本库 A/B/C 编号，不替官方命名。<br>
 <b>③ 八个村（社区）没有电话。</b>镇政府电话这一轮拿到了：0872-7326696（宾居街41号，五处来源互证）。宾居社区、清河社区、乌龙坝、毘村、龙口、龙泉、杨官、石马八个村（社区）的电话在企查查／天眼查／114 名录／政府网上都只有空字段，一律写「未取得」，注明「需到镇党政办索取」，没有拿镇总机充数。<br>
 <b>④ 没有一条点位是实地实测。</b>每个点标了精度等级：镇区与县城／州级是 POI 级 ±50 m，村委会与自然村是村庄级 ±50 m。沙中村只有村庄质心，村内门牌无从谈起。<br>
-<b>⑤ 毘村不是村委会驻地。</b>图上写死了「毗村完小（村委会驻点未取得）」——拿到的是完小位置，不是村委会本尊。<br>
+<b>⑤ 毘村驻点补上了，精度仍是 POI 级。</b>天地图 v2/search 给出毘村村民委员会 25.699091,100.482312，与原先用的毗村完小（25.6998,100.4813）相距约 100 m，两个点都保留，别混用。<br>
 <b>⑥ 村界、地块权属界线没有。</b>公开数据里只有镇级边界（OSM），村级界线要向县自然资源局或民政局要，或者自己到图上勾。本库不画自绘村界：没有实地数据勾出来的村界，看着像界线，其实是猜的。
 </div>
 <p>这些缺口不是没查，是查了没有可靠来源。宁可写「未取得」，也不在图上画一个看着像那么回事的点——一张错位 300 米的地图，比没有地图更害人。</p>
@@ -291,16 +305,16 @@ nav a.active{background:#efe9dc;color:#23201c;font-weight:600}
 <h2>八、两个版本：手机看这张页，电脑开可缩放的那套</h2>
 <table>
 <tr><th>版本</th><th>在哪</th><th>能干什么</th></tr>
-<tr><td>手机版（本页）</td><td class="n">库内 <code>地图.html</code>，离线可开</td><td class="n">五屏十四张静态大图（卫星两套：必应为主、Esri 旧片对照），街道／卫星／地形纯 CSS 切换，零外链、零脚本，390 宽可读（横向滑动看细节）</td></tr>
-<tr><td>电脑版（局域网）</td><td class="n"><code>http://192.168.2.251:8099/kb/place/_map/</code></td><td class="n">Leaflet 可拖拽、滚轮缩放、点位可点开看名称与电话；瓦片与 JS 全在本地，断网也能开</td></tr>
+<tr><td>手机版（本页）</td><td class="n">库内 <code>地图.html</code>，离线可开</td><td class="n">五屏十六张静态大图（卫星两套：必应为主、Esri 旧片对照，另加天地图中文注记与官方街道层两张），街道／卫星／地形纯 CSS 切换，零外链、零脚本，390 宽可读（横向滑动看细节）</td></tr>
+<tr><td>电脑版（局域网）</td><td class="n"><code>http://192.168.2.251:8099/kb/place/_map/</code></td><td class="n">Leaflet 可拖拽、滚轮缩放、点位可点开看名称与电话；<b>另接天地图影像与矢量街道两层（在线，需外网）</b>及「注记」透明叠加开关；本地瓦片与 JS 全在库里，断网仍可开</td></tr>
 </table>
-<p class="cap">两版共用同一份点位数据（<code>points.json</code>，28 条），坐标只写一处，不做两份。电脑版只在内网，别往外网暴露。</p>
+<p class="cap">两版共用同一份点位数据（<code>points.json</code>，53 条），坐标只写一处，不做两份。电脑版只在内网，别往外网暴露；天地图密钥在 <code>_map/config.js</code>，不进版本库。</p>
 
 <table style="margin-top:18px">
 <tr><th>对照项</th><th>手机版（静态）</th><th>电脑版（可缩放）</th></tr>
 <tr><td>落点</td><td class="n"><code>D:\Place\人类阅读\地图.html</code></td><td class="n"><code>http://192.168.2.251:8099/kb/place/_map/</code></td></tr>
-<tr><td>页面体积</td><td class="n">25 KB（HTML，零脚本零外链）</td><td class="n">11.9 KB HTML + Leaflet 本地库 165 KB（7 个文件）</td></tr>
-<tr><td>图像</td><td class="n">10 张 WebP，共 3.4 MB<br>尺寸 1792×1120 — 2560×2235，单张 ≤ 690 KB</td><td class="n">瓦片 1466 张，共 14.3 MB<br>卫星 733 张（10 KB—28 KB／张）／街道 733 张（1 KB—8 KB／张）</td></tr>
+<tr><td>页面体积</td><td class="n">21 KB（HTML，零脚本零外链）</td><td class="n">11.9 KB HTML + Leaflet 本地库 165 KB（7 个文件）</td></tr>
+<tr><td>图像</td><td class="n">14 张 WebP，共 6.5 MB（卫星两套：必应 4 张 + Esri 旧片 4 张）<br>尺寸 1792×1120 — 2560×2235，单张 ≤ 1.2 MB</td><td class="n">瓦片 1466 张，共 14.3 MB<br>卫星 733 张（10 KB—28 KB／张）／街道 733 张（1 KB—8 KB／张）</td></tr>
 <tr><td>层级</td><td class="n">一次性出图，每屏一个固定比例（0.86 m/px—23.3 m/px）</td><td class="n">全域 z12—14、集镇 z15—17、县城 z15—17、走廊 z9—12、沙中村 z14—16；再放大两级为模糊放大，不留灰洞</td></tr>
 <tr><td>缺片</td><td class="n">0（十四张全部出图）</td><td class="n">0（<code>tiles/_missing.log</code> 为空，无降级补位）</td></tr>
 <tr><td>点位</td><td class="n">名称烧进图里 + 表内逐条列坐标与电话</td><td class="n">地图上 28 个标记，点开看名称／地址／电话／来源／坐标基准</td></tr>
