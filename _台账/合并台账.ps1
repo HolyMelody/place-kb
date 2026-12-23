@@ -25,7 +25,7 @@ foreach ($f in Get-ChildItem -LiteralPath (Join-Path $root '分片') -Filter *.t
         $obj = [pscustomobject]@{
             层级 = $p[1].Trim(); 标题 = $p[2].Trim(); 文号 = $p[3].Trim()
             发布机关 = $p[4].Trim(); 发布日期 = $p[5].Trim(); 有效期至 = $p[6].Trim()
-            是否现行 = $p[7].Trim(); 关联事项 = $p[8].Trim(); 本地文件 = $p[9].Trim()
+            是否现行 = $p[7].Trim(); 关联事项 = $p[8].Trim(); 本地文件 = ($p[9].Trim() -replace '/', '\')
             来源URL = $p[10].Trim(); 核验日期 = $p[11].Trim(); 备注 = $p[12].Trim()
         }
         $key = "$($obj.层级)|$($obj.标题)|$($obj.文号)"
@@ -34,12 +34,38 @@ foreach ($f in Get-ChildItem -LiteralPath (Join-Path $root '分片') -Filter *.t
         # 日期规范化：抓不到原文日期统一写「未载明」
         if ($obj.发布日期 -match '未取得') { $obj.发布日期 = '未载明' }
         if ($obj.有效期至 -match '未取得') { $obj.有效期至 = '未载明' }
+        # 路径统一用反斜杠，否则同一文件会被当成两个
+        $obj.本地文件 = $obj.本地文件 -replace '/', '\'
         if ($seen.ContainsKey($key)) { continue }
         $seen[$key] = 1
+        $seen["PATH|$($obj.本地文件)"] = 1
         $rows.Add($obj)
         $n++
     }
     Write-Host ("{0,-22} 收入 {1} 条" -f $f.Name, $n)
+}
+
+# 追加：演变-引用.tsv 里已实际入库（本地文件指向 01-政策\）的条目
+$ref = Join-Path $root '分片\演变-引用.tsv'
+if (Test-Path -LiteralPath $ref) {
+    $n = 0
+    foreach ($line in Get-Content -LiteralPath $ref -Encoding UTF8) {
+        if ([string]::IsNullOrWhiteSpace($line)) { continue }
+        if ($line -match '^\s*序号\s*\t') { continue }
+        $p = $line -split "`t"
+        if ($p.Count -lt $cols) { $bad.Add("演变-引用:列数 $($p.Count) -> $line"); continue }
+        if ($p[9] -notlike '01-政策\*' -and $p[9] -notlike '_台账\待核\*') { continue }
+        if ($seen.ContainsKey("PATH|$($p[9])")) { continue }
+        $seen["PATH|$($p[9])"] = 1
+        $rows.Add([pscustomobject]@{
+            层级 = ($p[1].Trim() -replace '（待核）|（历史）', ''); 标题 = $p[2].Trim(); 文号 = $p[3].Trim()
+            发布机关 = $p[4].Trim(); 发布日期 = $p[5].Trim(); 有效期至 = $p[6].Trim()
+            是否现行 = $p[7].Trim(); 关联事项 = $p[8].Trim(); 本地文件 = ($p[9].Trim() -replace '/', '\')
+            来源URL = $p[10].Trim(); 核验日期 = $p[11].Trim(); 备注 = $p[12].Trim()
+        })
+        $n++
+    }
+    Write-Host ("{0,-22} 收入 {1} 条" -f '演变-引用(已入库)', $n)
 }
 
 $out = New-Object System.Collections.Generic.List[string]

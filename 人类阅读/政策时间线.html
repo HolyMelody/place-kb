@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>政策演变时间线 · D:\Place 本地知识库</title>
+<title>政策演变时间线 · 补贴 / 准入 / 环保 / 用地</title>
 <style>
 :root{
   --paper:#f6f4ee; --card:#fffdf9; --ink:#22262c; --sub:#5c626b; --line:#e3ddcf;
   --accent:#3a6b5c; --accent-soft:#e7efe9; --warn:#b4552d; --warn-soft:#f7e9e2;
-  --gray:#8a8f98; --chip:#efe9da;
+  --gray:#8a8f98; --chip:#efe9da; --gold:#8a6d2b; --blue:#3a6ea5;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -22,37 +22,51 @@ nav a:hover{color:var(--accent)}
 .meta-bar{background:var(--accent-soft);border-bottom:1px solid var(--line);font-size:13px;color:var(--sub)}
 .meta-bar .wrap{padding:10px 22px;display:flex;flex-wrap:wrap;gap:6px 18px}
 .meta-bar b{color:var(--ink)}
-header.page{padding:30px 0 10px}
-header.page h1{font-size:26px;letter-spacing:.02em}
-header.page p{color:var(--sub);margin-top:6px;max-width:820px}
-section{margin:32px 0}
-.sec-head{margin-bottom:14px}
+header.hero{padding:34px 0 10px}
+header.hero h1{font-size:28px;letter-spacing:.02em}
+header.hero p{color:var(--sub);margin-top:8px;max-width:820px}
+.declare{margin-top:14px;background:var(--warn-soft);border:1px solid #eccfc2;border-radius:12px;padding:12px 16px;font-size:13.5px;color:#6b3a26}
+.line-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0}
+.line-tabs a{font-size:13px;text-decoration:none;color:var(--sub);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px}
+.line-tabs a:hover{border-color:var(--accent);color:var(--accent)}
+section{margin:34px 0}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:16px;flex-wrap:wrap}
 .sec-head h2{font-size:21px}
 .sec-head .hint{color:var(--sub);font-size:13px}
-table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
-th{color:var(--sub);font-weight:600;font-size:12.5px;background:#faf7f0;white-space:nowrap}
-tr:last-child td{border-bottom:none}
-td.year{font-weight:700;white-space:nowrap;color:var(--accent)}
-.docno{display:inline-block;font-size:12px;background:var(--chip);color:var(--sub);border-radius:6px;padding:1px 7px;margin:2px 4px 2px 0;word-break:break-all}
-.line-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
-.card h3{font-size:16px;margin-bottom:8px}
-.card .concl{color:var(--ink);margin-bottom:10px}
-.node{border-top:1px dashed var(--line);padding:10px 0;font-size:13.5px}
-.node:first-of-type{border-top:none;padding-top:0}
-.node .nt{font-weight:600}
-.node .src{color:var(--sub);font-size:12.5px;margin-top:3px}
-.node .edge{color:var(--gray);font-size:12.5px;margin-top:3px}
-.judge{background:var(--accent-soft);border:1px solid #cfded6;border-radius:14px;padding:18px 20px}
-.judge ol{padding-left:20px}
-.judge li{margin:8px 0}
+table.matrix{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13.5px}
+table.matrix th,table.matrix td{border:1px solid var(--line);padding:10px 12px;vertical-align:top}
+table.matrix th{background:var(--accent-soft);color:var(--accent);font-weight:700;white-space:nowrap}
+table.matrix td.year{white-space:nowrap;font-weight:700;background:#fbf9f3}
+.table-scroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+table.matrix{min-width:620px}
+table.compare{min-width:560px}
+.tl{position:relative;margin-left:8px;padding-left:26px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.node{position:relative;margin-bottom:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.node::before{content:"";position:absolute;left:-23px;top:24px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--paper)}
+.node h3{font-size:16px;margin-bottom:8px}
+.node .body{color:var(--sub);font-size:14px}
+.node .body p{margin:6px 0}
+.node .src{margin-top:10px;font-size:12.5px;color:var(--gray)}
+.node .src code{display:block;background:#f4f1e8;border-radius:6px;padding:6px 10px;margin-top:4px;word-break:break-all;font-size:12px}
+.docno{display:inline-block;font-size:12px;background:var(--chip);color:var(--sub);border-radius:6px;padding:1px 8px;margin-right:6px;word-break:break-all}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;white-space:nowrap;padding:2px 10px;border-radius:999px}
+.badge .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.st-ok{background:#e7efe9;color:var(--accent)} .st-ok .dot{background:var(--accent)}
+.st-wait{background:#e6eef6;color:var(--blue)} .st-wait .dot{background:var(--blue)}
+.st-no{background:#f7e9e2;color:var(--warn)} .st-no .dot{background:var(--warn)}
+.st-expired{background:#ececec;color:var(--gray)} .st-expired .dot{background:var(--gray)}
+.st-part{background:#f3ecd8;color:var(--gold)} .st-part .dot{background:var(--gold)}
+.hl{background:var(--warn-soft);border:1px solid #eccfc2;border-radius:14px;padding:18px 20px;margin:16px 0}
+.hl h3{color:var(--warn);font-size:16px;margin-bottom:8px}
+.hl ul{padding-left:20px}
+.hl li{margin:7px 0;font-size:14px}
+.compare{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13.5px}
+.compare th,.compare td{border:1px solid var(--line);padding:10px 12px;vertical-align:top}
+.compare th{background:var(--accent-soft);color:var(--accent)}
 .note{color:var(--gray);font-size:12.5px}
-.gap-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
-.gap{background:var(--card);border:1px dashed #d8c9b4;border-radius:12px;padding:14px 16px;font-size:13.5px}
-.gap b{color:var(--warn)}
 footer{padding:24px 0 40px;color:var(--sub);font-size:12.5px;border-top:1px solid var(--line);margin-top:30px}
-@media (max-width:640px){.line-grid{grid-template-columns:1fr}}
+@media (max-width:640px){table.matrix{font-size:12.5px}.node{padding:14px 16px}}
 </style>
 </head>
 <body>
@@ -66,210 +80,409 @@ footer{padding:24px 0 40px;color:var(--sub);font-size:12.5px;border-top:1px soli
 </nav>
 <div class="meta-bar">
   <div class="wrap">
-    <span>数据来源：<b>D:\Place\90-卡片\政策演变_*.md</b>（核验日 2026-12-23）</span>
-    <span>每个年份节点在对应卡片中挂文号、URL、日期与适用边界</span>
-    <span>政策有失效日，引用前回原文</span>
+    <span>数据来源：<b>D:\Place</b>（只读库内容生成，不反向维护）</span>
+    <span>核验日：<b>2026-12-23</b></span>
+    <span>政策有失效日，引用前回原文核对现行性与额度</span>
   </div>
 </div>
 
-<header class="page wrap">
-  <h1>政策怎么变的：补贴 / 准入 / 环保 / 用地（2013 → 2026）</h1>
-  <p>本页结论取自库内五份演变卡片。金额、头数、比例原文照抄未换算；"待核"条目缺文号或缺原文，不得作为审批或承诺依据。</p>
+<header class="hero wrap">
+  <h1>政策演变时间线：补贴 / 准入 / 环保 / 用地 四线对照</h1>
+  <p>本页结论取自库内五张演变卡片（总览、补贴线、准入线、环保线、用地线），年份节点挂文号与适用边界；已废止文件仅作历史沿革对照，不作为现行依据。</p>
+  <div class="declare">法律依据截至 2026-12-23 核验：2026-08-15《中华人民共和国生态环境法典》（主席令第七十号）施行后，原环境保护法、环境影响评价法、海洋环境保护法、大气污染防治法、水污染防治法、土壤污染防治法、固体废物污染环境防治法、噪声污染防治法、放射性污染防治法、清洁生产促进法共 10 部法律废止；畜禽粪污强制条款对位为法典第一千二百三十一条。</div>
+  <div class="line-tabs">
+    <a href="#matrix">年份 × 线对照表</a>
+    <a href="#subsidy">补贴线</a>
+    <a href="#entry">准入线</a>
+    <a href="#env">环保线</a>
+    <a href="#land">用地线</a>
+  </div>
 </header>
 
-<!-- ===== 年份 × 线 转折点表 ===== -->
-<section class="wrap">
-  <div class="sec-head"><h2>年份 × 线 转折点表</h2></div>
-  <table>
+<!-- ===== 年份 × 线 对照表 ===== -->
+<section class="wrap" id="matrix">
+  <div class="sec-head"><h2>年份 × 线 转折点表</h2><span class="hint">据《政策演变_总览》卡片；「已废止 / 待核」状态以清单页台账徽章为准</span></div>
+  <div class="table-scroll">
+  <table class="matrix">
     <thead>
       <tr><th>年份</th><th>补贴线</th><th>准入线</th><th>环保线</th><th>用地线</th></tr>
     </thead>
     <tbody>
       <tr>
-        <td class="year">2013/2014</td>
+        <td class="year">2013 / 2014</td>
         <td>—</td>
-        <td><span class="docno">国务院令第643号</span>搭框架</td>
+        <td>国务院令第 643 号搭框架</td>
         <td>643 号条例义务框架</td>
         <td>—</td>
       </tr>
       <tr>
         <td class="year">2017</td>
-        <td><span class="docno">国办发〔2017〕48号</span><span class="docno">农牧发〔2017〕10号</span></td>
-        <td><span class="docno">环保部令第44号</span>环评名录</td>
+        <td>国办发〔2017〕48 号；农牧发〔2017〕10 号</td>
+        <td>环保部令第 44 号环评名录 <span class="badge st-no"><span class="dot"></span>已废止</span></td>
         <td>48 号资源化利用目标</td>
-        <td><span class="docno">国土资发〔2014〕127号</span>（已废止）</td>
+        <td>国土资发〔2014〕127 号 <span class="badge st-no"><span class="dot"></span>已废止</span></td>
       </tr>
       <tr>
         <td class="year">2019</td>
-        <td><span class="docno">财办农〔2019〕69号</span>临时托底</td>
-        <td><span class="docno">农牧发〔2019〕42号</span>暂停距离</td>
-        <td><span class="docno">生态环境部令第11号</span>排污名录</td>
-        <td><span class="docno">自然资规〔2019〕4号</span>乡镇备案</td>
+        <td>财办农〔2019〕69 号临时托底 <span class="badge st-expired"><span class="dot"></span>部分到期</span></td>
+        <td>农牧发〔2019〕42 号暂停统一选址距离</td>
+        <td>生态环境部令第 11 号排污名录</td>
+        <td>自然资规〔2019〕4 号乡镇备案</td>
       </tr>
       <tr>
-        <td class="year">2020/2021</td>
-        <td><span class="docno">农计财发〔2021〕8号</span><span class="docno">农办农〔2021〕10号</span></td>
-        <td><span class="docno">生态环境部令第16号</span><span class="docno">国务院令第748号</span></td>
-        <td><span class="docno">主席令第43号</span>固废法（转折点）</td>
-        <td><span class="docno">云自然资规〔2020〕6号</span>（云南，已废止）</td>
+        <td class="year">2020 / 2021</td>
+        <td>农计财发〔2021〕8 号；农办农〔2021〕10 号</td>
+        <td>生态环境部令第 16 号 <span class="badge st-wait"><span class="dot"></span>待核</span>；国务院令第 748 号</td>
+        <td>主席令第 43 号固废法 <span class="badge st-no"><span class="dot"></span>已废止</span>（当时转折点；2026-08-15 并入法典 §1231）</td>
+        <td>云自然资规〔2020〕6 号（云南）<span class="badge st-no"><span class="dot"></span>已废止</span></td>
       </tr>
       <tr>
         <td class="year">2022</td>
         <td>—</td>
-        <td><span class="docno">农业农村部令2022年第8号</span>防疫办法</td>
-        <td><span class="docno">云环通〔2022〕72号</span>面源方案</td>
+        <td>农业农村部令 2022 年第 8 号防疫办法</td>
+        <td>云环通〔2022〕72 号面源方案</td>
         <td>—</td>
       </tr>
       <tr>
-        <td class="year">2023/2024</td>
-        <td><span class="docno">云财规〔2024〕19号</span><span class="docno">云农机〔2024〕7号</span></td>
-        <td><span class="docno">云南省政府令第226号</span>地下水办法（2024-02-01 施行）</td>
-        <td>云南省生态环保条例（公告〔十四届〕第三十号）</td>
+        <td class="year">2023 / 2024</td>
+        <td>云财规〔2024〕19 号；云农机〔2024〕7 号</td>
+        <td>云南省政府令第 226 号地下水办法（2024-02-01 施行）</td>
+        <td>云南省生态环保条例（公告〔十四届〕第三十号）<span class="badge st-ok"><span class="dot"></span>现行</span></td>
         <td>—</td>
       </tr>
       <tr>
         <td class="year">2025</td>
-        <td><span class="docno">云财规〔2025〕8号、9号</span><span class="docno">云农产〔2025〕9号</span></td>
-        <td><span class="docno">农业农村部令2025年第2号</span><span class="docno">公告第927号</span></td>
+        <td>云财规〔2025〕8 号、9 号；云农产〔2025〕9 号</td>
+        <td>农业农村部令 2025 年第 2 号；公告第 927 号</td>
         <td>—</td>
-        <td><span class="docno">云自然资〔2025〕172号</span></td>
+        <td>云自然资〔2025〕172 号</td>
       </tr>
       <tr>
         <td class="year">2026</td>
-        <td><span class="docno">云财规〔2026〕4号</span>；宾川地力补贴公告</td>
+        <td>云财规〔2026〕4 号；宾川地力补贴公告</td>
         <td>—</td>
-        <td>云南省固废条例（2023 施行、2026 修正）；<span class="docno">DB53/T 1467-2026</span></td>
-        <td><span class="docno">自然资发〔2026〕146号</span></td>
+        <td>生态环境法典（主席令第七十号，2026-08-15 施行，废止 10 部法律）；云南省固废条例 <span class="badge st-wait"><span class="dot"></span>效力待核</span>；DB53/T 1467-2026</td>
+        <td>自然资发〔2026〕146 号</td>
       </tr>
     </tbody>
   </table>
+  </div>
+  <div class="hl" style="margin-top:16px">
+    <h3>2026 档 · 法源变更（环保线，必读）</h3>
+    <ul>
+      <li><b>法典施行：</b>《中华人民共和国生态环境法典》（主席令第七十号）自 2026-08-15 施行；第一千二百四十二条明文废止环境保护法、环境影响评价法、海洋环境保护法、大气污染防治法、水污染防治法、土壤污染防治法、固体废物污染环境防治法、噪声污染防治法、放射性污染防治法、清洁生产促进法共 10 部法律。</li>
+      <li><b>对位条款：</b>畜禽粪污义务与罚则对位为法典第一千二百三十一条（原固废法第 65、107 条）；法典是编纂，不是新设义务——义务延续、条号变更，处罚结构不变。</li>
+      <li><b>过渡适用：</b>2026-08-15 前的违法行为一般适用当时法律；违法状态连续或继续、在法典施行后终了的适用法典（法释〔2026〕15 号《关于适用生态环境法典时间效力的若干规定》；解释原文未取得，见缺口清单）。</li>
+      <li><b>省级待核：</b>《云南省固体废物污染环境防治条例》上位法已废止，目前仅见 2026-09-18 修正决定，未见省人大清理废止决定，按待核对待；DB53/T 1467-2026《畜禽养殖污染防治技术指南》2026-07-10 发布、2026-10-10 实施，标准原文未取得。</li>
+    </ul>
+  </div>
 </section>
 
-<!-- ===== 四条线分述 ===== -->
-<section class="wrap">
-  <div class="sec-head"><h2>四条线分述</h2></div>
-  <div class="line-grid">
+<!-- ===== 补贴线 ===== -->
+<section class="wrap" id="subsidy">
+  <div class="sec-head"><h2>补贴线</h2><span class="hint">结论：比五年前拿钱渠道更窄、门槛更硬；卡点在主体备案、防疫条件与县级方案承接，不在额度</span></div>
+  <div class="tl">
 
-    <div class="card">
-      <h3>补贴线 · 渠道变窄、门槛变硬</h3>
-      <div class="concl">2019 年应急托底、直接补到能繁母猪；2026 年转为项目化申报、保险保费补贴为主、与备案和防疫条件挂钩，直接现金渠道收缩。卡点不在额度，在主体是否备案、是否具备防疫条件、项目是否纳入县级实施方案。</div>
-      <div class="node">
-        <div class="nt">2019 · 生猪应急补贴（国家，已到期条款）</div>
-        <div class="src"><span class="docno">财办农〔2019〕69号</span>良种补贴每头能繁母猪年≤40 元；能繁母猪保额提至 1500 元、育肥猪 800 元；种猪场规模猪场临时贷款贴息延至 2020-12-31。</div>
-        <div class="edge">失效：保险提额与贴息条款 2020-12-31 到期；良种补贴仅覆盖生猪养殖大县、非全县普惠。</div>
+    <div class="node">
+      <h3>2019 · 生猪应急补贴：良种补贴与保险保额提额 <span class="badge st-expired"><span class="dot"></span>部分条款已到期</span></h3>
+      <div class="body">
+        <p>中央财政临时托底：生猪良种补贴对象为使用良种猪精液开展人工授精的母猪养殖场（户），每头能繁母猪年补贴不超过 40 元；暂时提高保险保额——能繁母猪从 1000—1200 元增至 1500 元、育肥猪从 500—600 元增至 800 元；种猪场、规模猪场临时贷款贴息延期至 2020-12-31。</p>
+        <p>例外：保险提额条款实施期限至 2020-12-31，到期后由后续保险保费补贴办法统筹；良种补贴仅覆盖生猪养殖大县、非全县普惠。</p>
       </div>
-      <div class="node">
-        <div class="nt">2021—2026 · 项目化安排与农机补贴更名</div>
-        <div class="src"><span class="docno">农计财发〔2021〕8号</span>农业生产发展资金项目化下达；<span class="docno">农办机〔2024〕3号</span>更名"农机购置与应用补贴"；<span class="docno">云农机〔2024〕7号</span>21 大类 46 小类 121 品目，测算比例≤30%（提高额 35%、急需 40%）。</div>
-        <div class="edge">边界：保有量过多、技术落后品目降标或退出；具体品目与单机额以省厅一览表为准。</div>
+      <div class="src"><span class="docno">财办农〔2019〕69 号</span>《关于支持做好稳定生猪生产保障市场供应有关工作的通知》，2019-09-03。<code>https://zwfw.moa.gov.cn/gk/zcjd/201909/t20190904_6327286.htm</code></div>
+    </div>
+
+    <div class="node">
+      <h3>2021—2026 · 农业生产发展资金项目化；农机补贴更名与省级方案 <span class="badge st-ok"><span class="dot"></span>现行（2024—2026 周期）</span></h3>
+      <div class="body">
+        <p>补贴以项目申报方式下达；农机购置补贴到 2024—2026 年意见更名为“农机购置与应用补贴”。云南省方案（云农机〔2024〕7 号）：21 大类 46 小类 121 品目；常规测算比例≤上年市场销售均价 30%，提高补贴机具（含新能源）≤35%，三类急需机具≤40%。单机限额：一般≤5 万；挤奶机械、烘干机≤12 万；粪污资源化利用机具等≤15 万；100 马力以上拖拉机≤10 万；200 马力以上拖拉机、大喂入量收获机≤25 万；大型成套设施单套≤60 万。流程：自主购机、定额补贴、先购后补、县级受理、直补到卡（户）。</p>
+        <p>例外：保有量过多、技术落后品目降标或退出；具体品目与单机补贴额以省厅补贴额一览表（年度修订）为准。</p>
       </div>
-      <div class="node">
-        <div class="nt">2021/2025 · 农业保险保费分担框架</div>
-        <div class="src"><span class="docno">财金〔2021〕130号</span>中西部中央补 50%；<span class="docno">云财规〔2025〕8号</span>中央养殖险种能繁母猪/育肥猪/奶牛；<span class="docno">云财规〔2025〕9号</span>省级险种基准补贴 50%，葡萄、柑橘未列入省级险种目录。</div>
-        <div class="edge">边界：保费分担比例不是保额；具体保额、免赔以当年保险合同为准。</div>
-      </div>
-      <div class="node">
-        <div class="nt">2022—2026 · 耕地地力补贴延续，宾川 2026 标准已取得</div>
-        <div class="src"><span class="docno">云财规〔2026〕4号</span>2026-06-01 施行；宾川 2026 年 86.49 元/亩、23,788,836.44 元、275,030.53 亩、69,288 户次（宾农联发〔2026〕1号公示引用）。</div>
-        <div class="edge">边界：县级标准县际差异大，不能拿邻县数字套宾川；宾农联发〔2026〕1号方案原文未取得。</div>
-      </div>
-      <div class="node">
-        <div class="nt">2021 起 · 粪污资源化补奖面向服务主体</div>
-        <div class="src"><span class="docno">农办农〔2021〕10号</span>云南整省试点；试点县每年≥1000 万元；补贴比例≤总成本 30%；商品有机肥补贴≤补贴总额 10%；不补养殖主体自建设施。</div>
-        <div class="edge">边界：未入选试点县不能套用；养殖主体自建粪污设施不在本补奖范围。</div>
+      <div class="src">
+        <span class="docno">农计财发〔2021〕8 号</span>2021 年农业生产发展等项目实施通知，2021-04-30。<code>https://www.gov.cn/zhengce/zhengceku/2021-05/14/content_5606462.htm</code>
+        <span class="docno">云农机〔2024〕7 号</span>《云南省 2024—2026 年农机购置与应用补贴实施方案》，2024-11-04。<code>https://nync.yn.gov.cn/zwgk/fdzdgknr/tbgggs/202611/P020261105553850714387.pdf</code>
       </div>
     </div>
 
-    <div class="card">
-      <h3>准入线 · 防疫放宽、环评备案收紧</h3>
-      <div class="concl">整体比五年前难：卡点集中在选址是否触碰禁养区与水源保护区、是否达到 927 号公告规模标准并完成备案、取水是否落入地下水禁采/限采区。宾川县禁养区划定方案未取得，不能替代选址判断。</div>
-      <div class="node">
-        <div class="nt">2013/2014 · 上位法框架（国家）</div>
-        <div class="src"><span class="docno">国务院令第643号</span>划定禁养区域；新建改扩建养殖场应符合规划、满足防疫条件并做环评；大型编报告书、其他填登记表。</div>
-        <div class="edge">边界：条例未规定具体头数；规模口径以配套名录和公告为准。</div>
+    <div class="node">
+      <h3>2021 / 2025 · 农业保险保费补贴框架，中央与省级分担 <span class="badge st-ok"><span class="dot"></span>现行</span></h3>
+      <div class="body">
+        <p>养殖业能繁母猪、育肥猪、奶牛保险保费，省级财政平均补贴≥25% 的基础上，中央对中西部补贴 50%、东部 40%；云南属中西部。这是保费分担比例，不是保额。云财规〔2025〕8 号：承保机构综合费用率≤20%、预计简单赔付率≥80%；报案 60 日内核定、达成协议 10 日内支付。云财规〔2025〕9 号：肉牛养殖险 10000 元/头·3%·300 元；肉牛收入险 13000 元/头·3%·390 元；烟叶基础险 1500 元/亩·4.67%·70 元（省 56 / 户 14），提标险 2000 元/亩·5%·100 元（省 100 / 户 0）；省级险种基准补贴 50%，州县自办物化成本险奖补 35%，完全成本/价格/收入险奖补 40%，农户自担≥25%。</p>
+        <p>边界：葡萄、柑橘未列入省级险种目录；具体承保机构、保额、免赔与赔付条件以当年保险合同为准。</p>
       </div>
-      <div class="node">
-        <div class="nt">2021 · 环评名录新增存栏口径</div>
-        <div class="src"><span class="docno">生态环境部令第16号</span>年出栏生猪 5000 头及以上、存栏 2500 头及以上无出栏量、涉及敏感区的规模化养殖编报告书；规模化以下登记表。</div>
-        <div class="edge">边界：规模化以下不纳入该名录环评管理；屠宰、肉类加工另有单列类别。</div>
-      </div>
-      <div class="node">
-        <div class="nt">2019/2022 · 防疫选址距离改为风险评估</div>
-        <div class="src"><span class="docno">农牧发〔2019〕42号</span>暂停统一选址距离规定；<span class="docno">农业农村部令2022年第8号</span>由县级部门结合天然/人工屏障、饲养环境、动物分布与疫病状况综合评估确认必要距离。</div>
-        <div class="edge">边界：暂停的是统一距离数值，不是放松防疫条件；评估不通过仍不能选址；云南省级评估办法未取得。</div>
-      </div>
-      <div class="node">
-        <div class="nt">2025 · 备案办法与全国统一规模标准</div>
-        <div class="src"><span class="docno">农业农村部令2025年第2号</span>达到规模标准的养殖场应备案；<span class="docno">农业农村部公告第927号</span>猪年出栏 500 头以上、肉牛 50 头以上、奶牛存栏 100 头以上、绵羊山羊年出栏 200 只以上、兔 5000 只以上、肉鸡 10000 只以上、蛋鸡存栏 2000 只以上。</div>
-        <div class="edge">边界：备案不是行政许可，不替代防疫条件合格证；未达标准的其他要求仍按规定执行。</div>
-      </div>
-      <div class="node">
-        <div class="nt">2006/2009/2021/2023 · 取水与地下水约束</div>
-        <div class="src"><span class="docno">国务院令第460号</span>取水许可条例；<span class="docno">国务院令第748号</span>地下水禁采/限采区制度；<span class="docno">云南省政府令第154号</span>家庭生活月≤30 m³、零星散养圈养畜禽月≤60 m³；<span class="docno">云南省政府令第226号</span>九项不予许可情形、5 万 m³ 以上在线计量。</div>
-        <div class="edge">缺口：宾川县地下水禁采/限采区划定成果未取得；规模化养殖用水不属少量取水豁免。</div>
+      <div class="src">
+        <span class="docno">财金〔2021〕130 号</span>《中央财政农业保险保费补贴管理办法》，2021-12-31。<code>https://www.gov.cn/gongbao/content/2022/content_5683856.htm</code>
+        <span class="docno">云财规〔2025〕8 号</span>《云南省农业保险保费补贴资金管理实施细则》，2025-04-22。<code>https://www.yn.gov.cn/zcwjk/html/2025/wjkformal_0430/333440.html</code>
+        <span class="docno">云财规〔2025〕9 号</span>《云南省加快发展地方特色农产品保险工作方案》，2025-06-01 施行。<code>https://www.yn.gov.cn/zcwjk/html/2025/wjkformal_0430/333459.html</code>
       </div>
     </div>
 
-    <div class="card">
-      <h3>环保线 · 2020 年固废法是强制转折点</h3>
-      <div class="concl">2013 条例搭义务框架 → 2019 排污许可名录纳入监管 → <b>2020 固废法修订入法定义务并配套罚则</b> → 2021 种养循环试点为配套补奖 → 2024 省生态环保条例落省级责任 → 2026 省级固废条例与地方标准细化技术要求。</div>
-      <div class="node">
-        <div class="nt">2013/2014 · 义务框架（国家）</div>
-        <div class="src"><span class="docno">国务院令第643号</span>废弃物未经处理不得直接排放；染疫、病死畜禽尸体按规定无害化处理；品种规模与排放情况报县级环保部门备案。</div>
+    <div class="node">
+      <h3>2022—2026 · 耕地地力保护补贴延续，宾川 2026 标准已取得 <span class="badge st-ok"><span class="dot"></span>现行</span></h3>
+      <div class="body">
+        <p>现行省级框架云财规〔2026〕4 号自 2026-06-01 施行（云财规〔2022〕14 号同步废止）；对象为拥有耕地承包权的种地农民，按确权登记面积，县域内统一标准、由县级按资金规模与审定面积测算，原则上每年 6 月 30 日前兑付，经“一卡通”平台发放。</p>
+        <p>宾川县 2026 年兑付结果（宾农联发〔2026〕1 号实施方案引用）：补贴资金 23,788,836.44 元、补贴面积 275,030.53 亩、标准 86.49 元/亩、农户 69,288 户次。宾川 2024 年度亩均标准未取得；宾农联发〔2026〕1 号方案独立原文未检索到，申领条件与核减情形待补。</p>
       </div>
-      <div class="node">
-        <div class="nt">2017 · 资源化目标与主体责任</div>
-        <div class="src"><span class="docno">国办发〔2017〕48号</span>2020 年粪污综合利用率 75% 以上、规模场配套率 95% 以上；<span class="docno">农牧发〔2017〕10号</span>重点县经县申请、省推荐、评审遴选。</div>
-        <div class="edge">边界：75%/95%/100% 是政策目标，不是对单个养殖场的强制排放标准。</div>
-      </div>
-      <div class="node">
-        <div class="nt">2019 · 排污许可纳入监管（国家）</div>
-        <div class="src"><span class="docno">生态环境部令第11号</span>设有污水排放口的规模化养殖场重点管理；无排放口的规模化及有排放口的规模以下登记管理。</div>
-      </div>
-      <div class="node">
-        <div class="nt">2020 · 固废法修订（强制转折点）</div>
-        <div class="src"><span class="docno">主席令第43号</span>第 65 条第 2 款粪污收集贮存利用处置义务；第 107 条罚则：责令改正，可处十万元以下罚款，情节严重责令停业或关闭。2020-09-01 施行。</div>
-        <div class="edge">边界：罚则适用对象为畜禽规模养殖；"十万元以下"是裁量幅度，不是一律十万。</div>
-      </div>
-      <div class="node">
-        <div class="nt">2024 · 省级强制落点</div>
-        <div class="src"><span class="docno">云南省人大常委会公告〔十四届〕第三十号</span>《云南省生态环境保护条例》第 38 条排污许可、第 17 条未评不得开工、第 43 条禁养区划定与粪污处置；2024-11-01 施行，2026-09-18 修正。</div>
-      </div>
-      <div class="node">
-        <div class="nt">2023/2026 · 省级固废条例与地方标准</div>
-        <div class="src">《云南省固体废物污染环境防治条例》第 49 条规模养殖粪污义务、第 38 条禁止未经无害化处理厨余垃圾饲喂畜禽；<span class="docno">DB53/T 1467-2026</span>《畜禽养殖污染防治技术指南》2026-10-10 实施（标准原文未取得）。</div>
+      <div class="src">
+        <span class="docno">云财规〔2026〕4 号</span>《关于做好耕地地力保护补贴工作的通知》，2026-06-01 施行。<code>https://nync.yn.gov.cn/zwgk/fdzdgknr/tbgggs/202611/P020261105553858027501.pdf</code>
+        <span class="docno">宾农联发〔2026〕1 号</span>《2026 年耕地地力保护补贴资金公示公告》，2026-07-20。<code>http://www.bc.gov.cn/bcxrmzf/c106609/pc/content/2079110938403852288/content_2079110938403852288.html</code>
       </div>
     </div>
 
-    <div class="card">
-      <h3>用地线 · 两次收紧：清单外不再备案</h3>
-      <div class="concl">2019 年 4 号文确立乡镇备案、养殖设施原则上不占永农；2026 年 146 号文改为正面清单管理、备案上收县级、未入清单按建设用地、附属设施比例规模设上限、两年未动工或空闲两年注销。</div>
-      <div class="node">
-        <div class="nt">2019 · 乡镇备案口径（国家，已到期）</div>
-        <div class="src"><span class="docno">自然资规〔2019〕4号</span>设施农业属农业内部结构调整，可用一般耕地；养殖设施原则上不得占永农；乡镇备案、县级汇交；屠宰和肉类加工不在设施农用地范围。</div>
+    <div class="node">
+      <h3>2021 起 · 粪污资源化利用补奖渠道，面向服务主体而非养殖主体 <span class="badge st-ok"><span class="dot"></span>现行试点渠道</span></h3>
+      <div class="body">
+        <p>绿色种养循环农业试点，云南整省试点；中央财政对专业化服务主体补奖，试点县原则上每年≥1000 万元；补贴比例≤本地区粪污收集处理施用总成本 30%；商品有机肥补贴≤补贴总额 10%；补奖范围仅限耕地和园地；补贴对象主要为服务企业（不含养殖企业）、合作社与社会化服务组织，不得用于补助养殖主体粪污处理设施建设和运营。</p>
       </div>
-      <div class="node">
-        <div class="nt">2020 · 云南过渡文件（已废止）</div>
-        <div class="src"><span class="docno">云自然资规〔2020〕6号</span>有效期 5 年届满，被 172 号取代；旧口径辅助设施≤10%、最多 15/20 亩，非耕地及规模生猪最高 25 亩。</div>
+      <div class="src"><span class="docno">农办农〔2021〕10 号</span>《关于开展绿色种养循环农业试点工作的通知》，2021-04-25 成文。<code>https://zzys.moa.gov.cn/tzgg/202105/t20210526_6368443.htm</code></div>
+    </div>
+
+    <div class="node">
+      <h3>2020—2026 · 宾川已承接项目资金、省级总盘子与设施农业奖补贴息 <span class="badge st-wait"><span class="dot"></span>县级条目待核</span></h3>
+      <div class="body">
+        <p>历史资金（省级答复口径，非 2026 年可申报额度）：2020 年 479 万元粪污治理；2021—2022 年 622.95 万元（测土配方、化肥减量、农药减量、绿色高质高效示范、病虫害监测、包装废弃物回收）；2023 年 59.40 万元耕地轮作 1.98 万亩。历史资金不能推导 2026 年同等规模。</p>
+        <p>宾川 2026 年项目条目：葡萄绿色高产高效 281 万元（核心示范 1500 亩 200 万元、优质化 81 万元）；肉牛提质增效统筹 199.25 万元（下达中央资金 462 万元，每头 500 元，236 户 3985 头，绩效目标 3000 头，每户≤90 头，须买养殖保险、用冻精或优良种公牛配种）；衔接资金项目计划（造血式到户奖补 30 万元、分拣仓储 4500 万元、脆蜜金柑分选仓储 800 万元、高端果蔬设施栽培 800 万元、张家村葡萄速冻库 390 万元、清河大蒜分拣 300 万元）。县级独立文号未取得，按待核对待。</p>
+        <p>省级总盘子云财规〔2024〕19 号实施期限至 2029 年；设施农业专项云农产〔2025〕9 号：与投资额挂钩奖补自 2027-01-01 起停止（依据云财综〔2026〕18 号、40 号），贴息不变——不高于同期同档 LPR 70% 且≤2%，单主体≤200 万元，应贴息＜1 万元不予贴息。州级“不低于 5 亿元产业发展引导资金”为统筹口径，不对应到户补贴标准，通知未载明文号。</p>
       </div>
-      <div class="node">
-        <div class="nt">2025 · 云南省级落地</div>
-        <div class="src"><span class="docno">云自然资〔2025〕172号</span>辅助设施≤生产用地 15%、最多 30 亩；不得占永农；乡镇 5 个工作日备案、县级 10 个工作日核实上图入库；屠宰加工、工厂化烘干、庄园餐饮住宿会议等按建设用地；≤15 平方米单层看护房可不备案。</div>
+      <div class="src">
+        <span class="docno">云财规〔2024〕19 号</span>《云南省高原特色农业现代化发展专项资金管理办法》，2025-03-01 施行。<code>https://www.yn.gov.cn/zcwjk/html/2024/wjkformal_1218/52082.html</code>
+        <span class="docno">云农产〔2025〕9 号</span>《云南省 2025—2027 年度新增设施农业投资项目奖补资金和贷款贴息补助申报指南》，2025-10-16。<code>https://nync.yn.gov.cn/zwgk/fdzdgknr/tbgggs/202612/t20261204_4396744.html</code>
       </div>
-      <div class="node">
-        <div class="nt">2026 · 正面清单、备案上收县级（国家）</div>
-        <div class="src"><span class="docno">自然资发〔2026〕146号</span>三种用地方式：原地类 / 设施农用地备案 / 建设用地；县级一张图平台备案；附属设施参考比例种植 5%·10 亩、养殖 7%（牛羊 10%）·30 亩、水产 7%·15 亩；两年未动工、空闲超两年注销备案。</div>
-        <div class="edge">缺口：正负面清单条目以附件指南为准，未逐条建卡；与省 172 号 15%/30 亩口径衔接待核；宾川县级备案细则未取得。</div>
+    </div>
+
+    <div class="node">
+      <h3>外县案例：生猪良种补贴与能繁母猪补贴县级口径 <span class="badge st-wait"><span class="dot"></span>非宾川，禁止套用</span></h3>
+      <div class="body">
+        <p>西盟县生猪良种补贴 80 元/头；梁河县按每剂量精液 20 元、年繁 2 胎、每胎 2 剂量测算（折合约 80 元/头）；澜沧县能繁母猪一次性 150 元/头（调出大县奖励资金安排）。均为云南其他县案例，仅说明省以下执行口径差异，<b>不能作为宾川县补贴标准引用</b>；调出大县奖励前提是该县列入生猪调出大县，宾川是否列入未取得。</p>
       </div>
     </div>
 
   </div>
 </section>
 
-<!-- ===== 沿革对照 ===== -->
-<section class="wrap">
-  <div class="sec-head"><h2>沿革对照：哪些过去能批、现在不能</h2></div>
-  <table>
+<!-- ===== 准入线 ===== -->
+<section class="wrap" id="entry">
+  <div class="sec-head"><h2>准入线</h2><span class="hint">结论：防疫一侧放宽为风险评估，环评与备案一侧收紧；取水受地下水禁采/限采区约束</span></div>
+  <div class="tl">
+
+    <div class="node">
+      <h3>2013—2014 · 养殖准入上位法框架 <span class="badge st-ok"><span class="dot"></span>现行行政法规</span></h3>
+      <div class="body">
+        <p>643 号条例划定禁养区域：饮用水水源保护区、风景名胜区、自然保护区核心区和缓冲区、城镇居民区及文化教育科研等人口集中区域、法律法规规定的其他禁止养殖区域。新建/改建/扩建养殖场、养殖小区应符合畜牧业发展规划与污染防治规划、满足防疫条件并进行环评；可能造成重大影响的编制报告书，其他填报登记表。条例未规定具体头数规模标准。</p>
+        <p>引用注：条例第四十条写“依照水污染防治法、固体废物污染环境防治法有关规定处罚”，这两部法已于 2026-08-15 随法典废止，实际按法典对应条款执行。</p>
+      </div>
+      <div class="src"><span class="docno">国务院令第 643 号</span>《畜禽规模养殖污染防治条例》，2013-11-11 公布，2014-01-01 施行。<code>https://www.gov.cn/zhengce/zhengceku/2013-11/26/content_4550.htm</code></div>
+    </div>
+
+    <div class="node">
+      <h3>2017 · 环评名录 2017 版畜禽养殖分类 <span class="badge st-no"><span class="dot"></span>已废止，仅作历史</span></h3>
+      <div class="body">
+        <p>年出栏生猪 5000 头（其他畜禽折合猪养殖规模）及以上，或涉及环境敏感区的，编制报告书；其他填报登记表。2019 年办事适用此版本；2021-01-01 起被 2021 年版名录废止，仅用于回溯 2017—2020 年口径。</p>
+      </div>
+      <div class="src"><span class="docno">环境保护部令第 44 号</span>《建设项目环境影响评价分类管理名录》（2017 年本），2017-09-01 施行。<code>https://www.gov.cn/gongbao/content/2017/content_5237698.htm</code></div>
+    </div>
+
+    <div class="node">
+      <h3>2021 · 环评名录 2021 版，新增存栏口径 <span class="badge st-wait"><span class="dot"></span>现行性待核</span></h3>
+      <div class="body">
+        <p>报告书口径：年出栏生猪 5000 头及以上规模化养殖；存栏生猪 2500 头及以上无出栏量规模化养殖；涉及环境敏感区的规模化养殖。登记表口径为“其他（规模化以下的除外）”。与 2017 版相比新增存栏 2500 头无出栏量情形，登记表不再笼统覆盖规模化项目。</p>
+        <p>待核说明：名录制定依据《环境影响评价法》已于 2026-08-15 随法典废止，名录现行效力待核；报批前须向生态环境部门确认当年分类口径。</p>
+      </div>
+      <div class="src"><span class="docno">生态环境部令第 16 号</span>《建设项目环境影响评价分类管理名录（2021 年版）》，2021-01-01 施行。<code>https://www.mee.gov.cn/gzk/gz/202112/t20211214_964118.shtml</code></div>
+    </div>
+
+    <div class="node">
+      <h3>2019 · 动物防疫选址距离暂停执行，改为风险评估 <span class="badge st-ok"><span class="dot"></span>现行规则</span></h3>
+      <div class="body">
+        <p>2019-12-18 起暂停兴办动物饲养场、养殖小区、隔离场所、屠宰加工场所及无害化处理场所的选址距离规定；发证机关组织选址风险评估，依据周边天然屏障、人工屏障、行政区划、饲养环境、动物分布及疫病发生流行状况等因素评估确认选址，评估办法由省级兽医主管部门制定。暂停的是统一距离数值，不是放松防疫条件；评估不通过仍不能选址。云南省级评估办法未取得。</p>
+      </div>
+      <div class="src"><span class="docno">农牧发〔2019〕42 号</span>《关于调整动物防疫条件审查有关规定的通知》，2019-12-18。<code>https://xmsyj.moa.gov.cn/gzdt/201912/t20191219_6333569.htm</code></div>
+    </div>
+
+    <div class="node">
+      <h3>2022 · 动物防疫条件审查办法修订，距离由评估确认 <span class="badge st-ok"><span class="dot"></span>现行</span></h3>
+      <div class="body">
+        <p>各场所之间及与诊疗场所、居民生活区、饮用水水源地、学校、医院等公共场所之间保持必要距离；开办场所向县级农业农村主管部门提交选址需求，由县级部门结合屏障、环境、动物分布与疫病控制等因素综合评估确定必要距离、确认选址。办法同时要求围墙隔离、消毒通道/消毒池、人员消毒通道、防疫人员、污物处理设施与防疫台账。2022-12-01 施行，2010 年农业部办法同时废止；已取证存量场有一年过渡期。</p>
+      </div>
+      <div class="src"><span class="docno">农业农村部令 2022 年第 8 号</span>《动物防疫条件审查办法》，2022-12-01 施行。<code>https://www.gov.cn/zhengce/2022-09/07/content_5721342.htm</code></div>
+    </div>
+
+    <div class="node">
+      <h3>2025 · 养殖场备案办法与全国统一规模标准 <span class="badge st-ok"><span class="dot"></span>现行</span></h3>
+      <div class="body">
+        <p>2025-09-01 起，在独立固定生产场所饲养列入《国家畜禽遗传资源目录》畜禽、达到规模标准的养殖场应当备案；备案条件含相适应的生产场所与设施、畜牧兽医技术人员、法定防疫条件、粪污无害化处理与资源化利用设施设备。规模标准（927 号公告）：猪年出栏 500 头以上；肉牛年出栏 50 头以上、奶牛存栏 100 头以上、牦牛存栏 200 头以上；绵羊山羊年出栏 200 只以上；兔年出栏 5000 只以上；肉鸡年出栏 10000 只以上、蛋鸡存栏 2000 只以上。备案不是行政许可，不替代防疫条件合格证。</p>
+      </div>
+      <div class="src">
+        <span class="docno">农业农村部令 2025 年第 2 号</span>《畜禽养殖场备案管理办法》，2025-09-01 施行。<code>https://www.gov.cn/gongbao/2025/issue_12246/202508/content_7038013.html</code>
+        <span class="docno">农业农村部公告第 927 号</span>《畜禽养殖场规模标准》，2025-09-01 施行。<code>https://www.cadc.net.cn/sites/MainSite/zcfg/202507/t20250716_122771.html</code>
+      </div>
+    </div>
+
+    <div class="node">
+      <h3>2006 / 2009 / 2021 / 2023 · 取水许可与地下水约束 <span class="badge st-ok"><span class="dot"></span>现行</span></h3>
+      <div class="body">
+        <p>直接从江河、湖泊或地下取水，除法定豁免外应申领取水许可证。云南少量取水限额：家庭生活每户月≤30 立方米；零星散养、圈养畜禽饮用月≤60 立方米；<b>规模化养殖用水不属豁免范围</b>。地下水条例确立取水总量控制与禁采区/限采区制度：禁采区禁止取用（法定应急、监测勘探等少量取水除外），限采区禁止新增取用并逐步削减。省地下水办法列明九项不予批准取水许可情形；年许可水量≥5 万立方米应安装在线计量设施并实时传输数据。宾川地下水禁采/限采区划定成果未取得。</p>
+      </div>
+      <div class="src">
+        <span class="docno">国务院令第 460 号</span>《取水许可和水资源费征收管理条例》，2017-03-01 修订。<code>http://www.mwr.gov.cn/zw/zcfg/xzfghfgxwj/202510/t20251001_2065857.html</code>
+        <span class="docno">国务院令第 748 号</span>《地下水管理条例》，2021-12-01 施行。<code>https://www.gov.cn/zhengce/content/2021-11/09/content_5649924.htm</code>
+        <span class="docno">云南省政府令第 154 号</span>《云南省取水许可和水资源费征收管理办法》（令 222 号、237 号两次修改）。<code>https://wcb.yn.gov.cn/zfxxgk/flfg/202506/t20250617_3776242.html</code>
+        <span class="docno">云南省政府令第 226 号</span>《云南省地下水管理办法》，2024-02-01 施行。<code>https://www.yn.gov.cn/zwgk/zcwj/szfl/202312/t20231201_290949.html</code>
+      </div>
+    </div>
+
+    <div class="node">
+      <h3>缺口 · 省级转述标准与宾川禁养区方案 <span class="badge st-wait"><span class="dot"></span>未取得</span></h3>
+      <div class="body">
+        <p>云农牧字〔2008〕35 号省级规模标准为 2018 年发布会转述，原文未取得，不得作为现行审批依据；与 927 号公告口径冲突处以现行有效文件为准。宾川县畜禽养殖禁养区、限养区划定方案（带附图与四至）未取得；州级准入清单为单元管控口径，不等同于县级禁养区方案。县级方案取得前，不能断言某地块可养或禁养。</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== 环保线 ===== -->
+<section class="wrap" id="env">
+  <div class="sec-head"><h2>环保线</h2><span class="hint">结论：2020 年固废法修订是当时强制转折点；现行法源已换成法典 §1231，义务延续、条号变更</span></div>
+  <div class="tl">
+
+    <div class="node">
+      <h3>2013—2014 · 养殖污染防治条例确立义务框架 <span class="badge st-ok"><span class="dot"></span>现行行政法规</span></h3>
+      <div class="body">
+        <p>畜禽养殖废弃物未经处理不得直接排放；处理后排放应符合国家和地方污染物排放标准与总量控制指标；染疫、病死或死因不明尸体等病害废弃物按规定深埋、化制、焚烧等无害化处理；养殖场、养殖小区定期将品种、规模及废弃物产生、排放和综合利用情况报县级环保主管部门备案。条例自身罚则：§39 未建或建而不用污防设施即投产，10 万元以下；§40 超土地消纳能力或渗漏，依水与固废规定处罚；§41 排放不达标或未无害化直排，5 万元以下。</p>
+        <p>引用注：§40 所引《水污染防治法》《固体废物污染环境防治法》已于 2026-08-15 随法典废止，实际按法典对应条款执行（粪污 §1231、一般固废倾倒 §1169、工业固废扬散流失渗漏 §1170）；条例本身不在 10 部法律废止名单内，仍现行。</p>
+      </div>
+      <div class="src"><span class="docno">国务院令第 643 号</span>《畜禽规模养殖污染防治条例》，2014-01-01 施行。<code>https://www.gov.cn/zhengce/zhengceku/2013-11/26/content_4550.htm</code></div>
+    </div>
+
+    <div class="node">
+      <h3>2017 · 资源化利用目标与主体责任写入国办意见 <span class="badge st-ok"><span class="dot"></span>目标口径，非强制排放标</span></h3>
+      <div class="body">
+        <p>国办意见提出：到 2020 年全国畜禽粪污综合利用率≥75%，规模养殖场粪污处理设施装备配套率≥95%，大型规模养殖场提前一年达 100%；规模养殖场执行环保法律法规、建设污染防治配套设施并保持正常运行，或委托第三方处理，确保粪污资源化利用；严格落实环评制度。同年中央财政安排资金，经县申请、省推荐、专家评审遴选重点县。75%/95%/100% 是 2020 年政策目标，不是单个养殖场强制排放标准；重点县公开竞争选拔，未入选县不适用该中央项目资金。</p>
+      </div>
+      <div class="src">
+        <span class="docno">国办发〔2017〕48 号</span>《关于加快推进畜禽养殖废弃物资源化利用的意见》，2017-05-31。<code>https://www.gov.cn/gongbao/content/2017/content_5204889.htm</code>
+        <span class="docno">农牧发〔2017〕10 号</span>《关于做好畜禽粪污资源化利用项目实施工作的通知》，2017-06-14。<code>https://www.nahs.org.cn/gk/tz/201902/t20190218_337481.htm</code>
+      </div>
+    </div>
+
+    <div class="node">
+      <h3>2019 · 排污许可名录把规模化养殖场纳入监管 <span class="badge st-ok"><span class="dot"></span>现行名录（待修订核对）</span></h3>
+      <div class="body">
+        <p>《固定污染源排污许可分类管理名录（2019 年版）》“畜牧业”项：设有污水排放口的规模化畜禽养殖场、养殖小区实行重点管理；无污水排放口的规模化场、设有污水排放口的规模以下场实行登记管理。登记管理不需申请排污许可证，但须在全国排污许可证管理信息平台填报排污登记表。无污水排放口的规模化场不纳入重点管理，但其他环保义务（环评、粪污处置、防疫等）不因此免除。</p>
+      </div>
+      <div class="src"><span class="docno">生态环境部令第 11 号</span>《固定污染源排污许可分类管理名录（2019 年版）》，2019-12-20 公布并施行。<code>https://www.gov.cn/zhengce/2019-12/20/content_5711428.htm</code></div>
+    </div>
+
+    <div class="node">
+      <h3>2020 → 2026 · 固废法修订确立强制义务，2026 年并入生态环境法典 <span class="badge st-no"><span class="dot"></span>原法已废止</span> <span class="badge st-ok"><span class="dot"></span>对位法典 §1231</span></h3>
+      <div class="body">
+        <p><b>历史沿革（仅作对照，不得再引旧法条号）：</b>2020 年修订的《固体废物污染环境防治法》（主席令第 43 号）第六十五条第二款规定从事畜禽规模养殖应及时收集、贮存、利用或处置畜禽粪污等固体废物；第一百零七条罚则：未及时收集、贮存、利用或处置的，责令改正、可处十万元以下罚款，情节严重报批后责令停业或关闭。义务条款与罚则同时入法，是 2013 年条例框架之后治理要求上升为法律责任的<b>当时</b>转折点。</p>
+        <p><b>法源变更（2026 年，必读）：</b>上述固废法第 65、107 条已随《中华人民共和国生态环境法典》（主席令第七十号）自 2026-08-15 施行而废止（法典第一千二百四十二条同时废止 10 部法律）。畜禽粪污对位条款为<b>法典第一千二百三十一条</b>：从事畜禽规模养殖未及时收集、贮存、清运、处理或者利用畜禽粪污、尸体等废弃物；利用未经无害化处理的厨余垃圾饲喂畜禽；向农田灌溉渠道排放未综合利用的畜禽粪污致下游最近灌溉取水点水质不达标——责令改正，可处十万元以下罚款；情节严重的报批后责令停业、关闭。法典是<b>编纂</b>，不是新设义务：<b>义务延续、条号变更</b>，处罚结构不变。写“固废法第 65 条”“固废法第 107 条”即为引用已废止法律，一律改写法典第一千二百三十一条。</p>
+        <p>过渡适用：2026-08-15 之前发生的行为如何适用新旧法，按法释〔2026〕15 号《关于适用生态环境法典时间效力的若干规定》判断（违法行为有连续或继续状态、在法典施行后终了的适用法典；解释原文未取得，见缺口清单）。罚则对象为“畜禽规模养殖”，规模以下养殖户按相应法律法规和地方规定执行；“十万元以下”是裁量幅度，不是一律十万元。</p>
+      </div>
+      <div class="src">
+        <span class="docno">主席令第四十三号</span>《固体废物污染环境防治法》（2020 年修订），2020-09-01 施行；<b>已废止</b>，本地文件留存于 <code>01-政策\_历史\</code>。<code>http://www.npc.gov.cn/npc/c2/c30834/202004/t20200430_305758.html</code>
+        <span class="docno">主席令第七十号</span>《中华人民共和国生态环境法典》，2026-08-15 施行；废止依据法典 §1242，对位条款法典 §1231；法典原文页未取得（flk.npc.gov.cn）。
+      </div>
+    </div>
+
+    <div class="node">
+      <h3>2021 · 绿色种养循环试点，配套补奖而非强制 <span class="badge st-ok"><span class="dot"></span>补奖渠道</span></h3>
+      <div class="body">
+        <p>试点以粪肥就地就近还田利用为重点，中央财政对专业化服务主体补奖；对试点县支持原则上每年≥1000 万元；补贴比例≤粪污收集处理施用总成本 30%；商品有机肥补贴≤补贴总额 10%；补奖范围仅限耕地和园地，不含草场草地；补贴对象主要为服务企业（不含养殖企业）、合作社与社会化服务组织，不得用于补助养殖主体粪污设施建设和运营。该渠道是财政补奖，不改变法典 §1231 设定的强制义务。</p>
+      </div>
+      <div class="src"><span class="docno">农办农〔2021〕10 号</span>《关于开展绿色种养循环农业试点工作的通知》，2021-05-26 发布。<code>https://zzys.moa.gov.cn/tzgg/202105/t20210526_6368443.htm</code></div>
+    </div>
+
+    <div class="node">
+      <h3>2022 · 云南省农业面源污染治理方案，任务部署而非许可条件 <span class="badge st-wait"><span class="dot"></span>现行、未见废止依据</span></h3>
+      <div class="body">
+        <p>云环通〔2022〕72 号以化肥农药减量化、畜禽养殖污染治理为重点，要求规模养殖场健全粪污收集贮存配套设施、提档升级处理设施装备、建立粪污利用全过程台账和资源化利用计划；还田利用须匹配消纳面积。目标为 2025 年重点区域初步控制、2035 年监测网络和监管制度全面建立；重点区域为赤水河流域和九大高原湖泊流域，宾川属金沙江流域（长江流域）。方案不含行政许可条件，不设定环评类别、排污类别和头数门槛，不能替代 2021 年环评名录、2019 年排污许可名录的分类判定。</p>
+      </div>
+      <div class="src"><span class="docno">云环通〔2022〕72 号</span>《云南省农业面源污染治理与监督指导实施方案（试行）》，2022-06-21。<code>https://sthjt.yn.gov.cn/xxgk/trhj/202206/t20220623_4215494.html</code></div>
+    </div>
+
+    <div class="node">
+      <h3>2024 · 云南省生态环境保护条例，省级强制落点 <span class="badge st-ok"><span class="dot"></span>现行省级法规</span></h3>
+      <div class="body">
+        <p>第三十八条落实以排污许可制为核心的固定污染源监管制度：依法实行排污许可管理的单位应申请取得排污许可证，未取得不得排放污染物。第十七条：未依法进行环评的建设项目不得开工建设。第四十三条：县级以上政府依法科学划定畜禽养殖禁养区并加强管理；畜禽养殖场、定点屠宰厂（场）规划、选址、建设和管理应符合法律法规；养殖和屠宰单位个人应对粪污、尸体和污水等废弃物科学处置。2024-09-26 通过、2024-11-01 施行；据 2026-09-18 省人大常委会决定修正；1992 年《云南省环境保护条例》同时废止。该条例为省级法规，不在国家 10 部法律废止名单内，仍现行。</p>
+        <p>关联：原省级《贯彻〈排污许可管理条例〉实施细则》（云环规〔2021〕1 号）已由云环规〔2026〕4 号通知废止，自 2026-11-05 起停止执行；《排污许可管理条例》（国务院令第 736 号）不在法典废止名单内，仍现行。</p>
+      </div>
+      <div class="src"><span class="docno">公告〔十四届〕第三十号</span>《云南省生态环境保护条例》，2024-11-01 施行。<code>https://www.ynrd.gov.cn/html/2024/changweihuigonggao_0926/4029823.html</code></div>
+    </div>
+
+    <div class="node">
+      <h3>2023 / 2026 · 省级固废条例与养殖污染防治地方标准 <span class="badge st-wait"><span class="dot"></span>省条例效力待核</span></h3>
+      <div class="body">
+        <p>《云南省固体废物污染环境防治条例》2022-11-30 通过、2023-03-01 施行，据 2026-09-18 省人大常委会决定修正；第四十九条要求畜禽规模养殖依法收集、贮存、利用或处置粪污等固体废物，第三十八条禁止利用未经无害化处理的厨余垃圾饲喂畜禽。DB53/T 1467-2026《畜禽养殖污染防治技术指南》2026-07-10 发布、2026-10-10 实施。《云南省重点高原湖泊流域农业面源污染防治条例》据报道 2026-12-02 通过、2027-01-01 施行，人大原文未取得，仅作线索。</p>
+        <p>效力待核：省条例上位法固废法已于 2026-08-15 被法典废止，目前仅见 2026-09-18 修正决定，未见省人大清理废止决定；引用前须核省人大最新公告。省条例第四十九条与法典 §1231 同源，引用以法典为准。地方标准为技术指南，约束强度与强制性条款以标准文本前言和规范性附录为准，标准原文未取得。</p>
+      </div>
+      <div class="src">
+        <span class="docno">云南省固废条例</span>（省生态环境厅网站文本）。<code>https://sthjt.yn.gov.cn/xxgk/fgbz/flfggz/dfzfggz/202611/t20261103_4380038.html</code>
+        <span class="docno">DB53/T 1467-2026</span>（全国标准信息公共服务平台）。<code>https://dbba.sacinfo.org.cn/portal/online/cd27adaad301b649ddc7f95e079dcfcfceff320a7b132a3746ba830c118798d3</code>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== 用地线 ===== -->
+<section class="wrap" id="land">
+  <div class="sec-head"><h2>用地线</h2><span class="hint">结论：两次收紧——2019 年乡镇备案口径 → 2026 年正面清单、备案上收县级、清单外按建设用地</span></div>
+  <div class="tl">
+
+    <div class="node">
+      <h3>2014 · 设施农用地早期口径 <span class="badge st-no"><span class="dot"></span>已到期自动废止，历史</span></h3>
+      <div class="body">
+        <p>国土资发〔2014〕127 号是 2019 年 4 号文之前的设施用地依据；据 4 号文末尾明示，127 号文已到期、自动废止。原文未取得，具体口径不在本页展开，仅作为被替代对象登记；历史项目用地性质以当时批复和备案为准。</p>
+      </div>
+    </div>
+
+    <div class="node">
+      <h3>2019 · 设施农业用地管理 4 号文，乡镇备案口径 <span class="badge st-expired"><span class="dot"></span>5 年有效期届满</span></h3>
+      <div class="body">
+        <p>设施农业用地含作物种植和畜禽水产养殖直接关联设施：种植侧含看护房、农资农机具存放、烘干晾晒、分拣包装、保鲜存储；养殖侧含养殖生产及直接关联粪污处置、检验检疫设施，<b>不含屠宰和肉类加工场所用地</b>。设施农业属农业内部结构调整，可用一般耕地、不需落实占补平衡；种植不破坏耕作层可用永农、不需补划；养殖设施原则上不得使用永农，少量确实难以避让的允许使用但必须补划。备案由农村集体经济组织或经营者向乡镇政府备案，乡镇定期汇总汇交县级自然资源主管部门。4 号文有效期 5 年（2019-12-17 起算）。</p>
+      </div>
+      <div class="src"><span class="docno">自然资规〔2019〕4 号</span>《关于设施农业用地管理有关问题的通知》，2019-12-17。<code>https://gi.mnr.gov.cn/201912/t20191219_2490574.html</code></div>
+    </div>
+
+    <div class="node">
+      <h3>2020 · 云南省级过渡文件，口径比现行宽 <span class="badge st-no"><span class="dot"></span>已废止，历史对照</span></h3>
+      <div class="body">
+        <p>云自然资规〔2020〕6 号 2020-09-10 印发、有效期 5 年，至 2025-09-10 届满，被云自然资〔2025〕172 号取代。当时口径：养殖设施确实难以避让永农的，使用面积≤养殖设施总用地 5%、最多 5 亩；种植类辅助设施≤种植生产用地 10%、最多 15 亩；养殖类辅助设施≤10%、最多 20 亩；非耕地建设辅助设施及规模化生猪养殖可适当扩大，最高≤25 亩；看护房单独设置≤15 平方米、单层。本文件已废止，不得作为现行审批依据；与现行口径不一致处：现行种植养殖设施一律不得占用永农，占用耕地导致耕地减少的须落实占补平衡后方可备案，辅助设施统一上限为生产用地 15%、最多 30 亩。</p>
+      </div>
+      <div class="src"><span class="docno">云自然资规〔2020〕6 号</span>《关于进一步改进设施农业用地管理有关问题的通知》。<code>https://www.yn.gov.cn/zcwjk/html/2023/wjkformal_0109/19726.html</code></div>
+    </div>
+
+    <div class="node">
+      <h3>2025 · 云南省级落地：乡镇备案 + 县级审核，附属设施规模上限 <span class="badge st-wait"><span class="dot"></span>文号待复核</span></h3>
+      <div class="body">
+        <p>乡镇政府为备案主体，5 个工作日内完成材料审查、符合条件予以备案；县级自然资源会同农业农村、林草部门收到汇交信息后 10 个工作日内通过监管平台完成核实与上图入库。辅助设施用地≤生产用地总规模 15%、最多 30 亩；种植养殖设施不得占用永农、不得非农建设；占用耕地导致耕地减少的须落实占补平衡后方可备案。屠宰和肉类加工、废污集中工厂化处理设施、工厂化烘干中心、庄园餐饮住宿会议、办公楼科研展销等按建设用地管理；单层≤15 平方米简易看护房可不备案。备注：省厅网站通知正文未印发文字号，文号系省农业农村厅答复及文山州答复函公开载明，建议以省自然资源厅正式印发件复核。</p>
+      </div>
+      <div class="src"><span class="docno">云自然资〔2025〕172 号</span>《关于加强和优化设施农业用地管理的通知》，落款 2025-12-31。<code>http://dnr.yn.gov.cn/zwgk/zcwj/qtwj/202601/t20260108_4355811.html</code></div>
+    </div>
+
+    <div class="node">
+      <h3>2026 · 正面清单管理，备案上收县级，未入清单按建设用地 <span class="badge st-ok"><span class="dot"></span>现行国家口径</span></h3>
+      <div class="body">
+        <p>按“设施农业使用土地正面清单”差异化管理：未破坏耕作层的按原土地用途管理；破坏耕作层、直接为农业生产服务的生产和附属设施办设施农用地备案；<b>未纳入正面清单的设施办建设用地审批</b>。备案由县级自然资源会同农业农村部门在国土空间规划“一张图”平台办理，小农户设施可委托乡镇备案。附属设施参考比例：作物种植≤5% 且≤10 亩；畜禽养殖≤7%（牛羊 10%）且≤30 亩；水产养殖≤7% 且≤15 亩。退出：备案后两年未动工、空闲超两年或自然灾害损毁无法恢复的注销备案；不再使用的督促拆除构筑物、恢复原用途；负面清单情形注销备案并依法处置。正面/负面清单具体条目以附件指南为准，本页未逐条抄录，审批前须对照附件原文。</p>
+      </div>
+      <div class="src"><span class="docno">自然资发〔2026〕146 号</span>《关于完善设施农用地管理的通知》，2026-10-24 成文。<code>https://www.gov.cn/zhengce/zhengceku/202611/content_7084736.htm</code></div>
+    </div>
+
+    <div class="node">
+      <h3>缺口 · 大理州 / 宾川县级备案细则未取得 <span class="badge st-wait"><span class="dot"></span>未取得</span></h3>
+      <div class="body">
+        <p>州级、县级设施农用地备案实施细则（备案要件、材料清单、办理窗口、时限、县级附属规模标准）未取得；州级准入清单是生态环境管控口径，设施用地备案由自然资源、农业农村部门主管，两者不能互相替代。县级细则取得前，不能确认宾川县某类附属设施能否按设施农用地备案。</p>
+      </div>
+    </div>
+
+  </div>
+
+  <h3 style="margin:22px 0 12px;font-size:16px">沿革对照：哪些过去能批、现在不能</h3>
+  <div class="table-scroll">
+  <table class="compare">
     <thead>
       <tr><th>事项</th><th>2019 年 4 号文口径</th><th>2026 年 146 号文口径</th><th>变化</th></tr>
     </thead>
@@ -279,36 +492,14 @@ footer{padding:24px 0 40px;color:var(--sub);font-size:12.5px;border-top:1px soli
       <tr><td>养殖附属设施（粪污处置、检验检疫）</td><td>属养殖设施用地，原则上不占永农</td><td>对照正面清单；附属设施比例 7%（牛羊 10%）、最多 30 亩</td><td>比例规模设上限</td></tr>
       <tr><td>占用永久基本农田</td><td>种植不破坏耕作层可不补划；养殖少量难避让允许使用但必须补划</td><td>允许占用永农以外耕地；永农占用按清单与法规执行</td><td>永农口径收紧，以清单为准</td></tr>
       <tr><td>备案层级</td><td>乡镇政府备案</td><td>县级自然资源会同农业农村部门在一张图平台备案（小农户设施可委托乡镇）</td><td>层级上收县级</td></tr>
-      <tr><td>闲置处置</td><td>不再使用必须恢复原用途</td><td>两年未动工、空闲超两年注销备案；超两年不经营拆除恢复</td><td>新增注销退出机制</td></tr>
+      <tr><td>闲置处置</td><td>不再使用必须恢复原用途</td><td>备案后两年未动工、空闲超两年注销备案；超两年不经营拆除恢复</td><td>新增注销退出机制</td></tr>
     </tbody>
   </table>
-</section>
-
-<!-- ===== 对宾川的三条判断 ===== -->
-<section class="wrap">
-  <div class="sec-head"><h2>对宾川的三条判断</h2></div>
-  <div class="judge">
-    <ol>
-      <li><b>葡萄、柑橘（种植端）：</b>耕地地力补贴延续，宾川 2026 年 86.49 元/亩（23,788,836.44 元、275,030.53 亩、69,288 户次），县域统一标准、县级按资金与面积测算；葡萄有绿色高产高效项目 281 万元（核心示范 1500 亩 200 万元、优质化 81 万元）；柑橘类目前仅见脆蜜金柑分选仓储 800 万元衔接资金项目，未见独立县级专项奖补方案。冷库、分拣、保鲜等附属设施先对照 172 号文与 146 号正面清单，未入清单按建设用地审批；节水设施是种植扩张的前置条件。</li>
-      <li><b>生猪（养殖端）：</b>比五年前难。环评按 2021 名录、防疫按 2022 办法、备案与规模按 2025 年 2 号令和 927 号公告、排污按 2019 名录；补贴以保险保费分担和项目申报为主，直接补能繁母猪的现金渠道收缩；粪污处置自 2020-09-01 起受固废法强制约束，补奖面向服务主体，不补养殖主体自建设施。宾川 2026 年生猪/能繁母猪专项补贴方案原文未取得。</li>
-      <li><b>灌溉水硬约束：</b>地下水条例与云南省地下水管理办法确立禁采区、限采区制度，禁采区禁止取用、限采区禁止新增取用；少量取水限额为家庭生活每户月≤30 m³、零星散养圈养畜禽饮用月≤60 m³。宾川地处干热河谷，新上项目先核水源、取水许可与地下水区划——水比地紧张，项目论证先问水从哪来，再谈用地与补贴。</li>
-    </ol>
-  </div>
-</section>
-
-<!-- ===== 待补缺口 ===== -->
-<section class="wrap">
-  <div class="sec-head"><h2>待补缺口（取得前不得据此承诺额度或判定地块可养）</h2></div>
-  <div class="gap-list">
-    <div class="gap"><b>·</b> 宾川县生猪 / 能繁母猪专项补贴方案；柑橘独立专项奖补方案。</div>
-    <div class="gap"><b>·</b> 宾川县禁养区 / 限养区划定方案；大理州级、宾川县级设施农用地备案细则。</div>
-    <div class="gap"><b>·</b> 宾川县地下水禁采区、限采区划定成果；146 号附件正负面清单条目逐条。</div>
-    <div class="gap"><b>·</b> 云农种药〔2024〕8 号省级原文；172 号文文号以省自然资源厅正式印发件复核。</div>
   </div>
 </section>
 
 <footer class="wrap">
-  本页由本地库卡片静态生成，不联网取数；金额、头数、比例均照抄原文未换算。完整台账见 <a href="政策清单.html">政策清单</a>，入口见 <a href="index.html">概况总览</a>。
+  本页由本地库五张演变卡片静态生成；文号、日期、比例、亩数均照抄卡片与台账，未作换算。完整 97 条台账见 <a href="政策清单.html">政策清单</a>，准入与补贴总览见 <a href="index.html">概况总览</a>。已废止文件仅作沿革对照，引用前回原文核对现行性。
 </footer>
 </body>
 </html>
