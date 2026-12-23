@@ -67,15 +67,27 @@ table.compare{min-width:560px}
 .note{color:var(--gray);font-size:12.5px}
 footer{padding:24px 0 40px;color:var(--sub);font-size:12.5px;border-top:1px solid var(--line);margin-top:30px}
 @media (max-width:640px){table.matrix{font-size:12.5px}.node{padding:14px 16px}}
+nav{position:sticky;top:0;z-index:30;background:#faf8f2;border-bottom:1px solid #e3ddcf}
+.nav-inner{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:2px;align-items:center;padding:9px 0}
+.nav-brand{font-weight:700;margin-right:12px;font-size:13.5px;color:#23201c;letter-spacing:.03em}
+nav a{color:#6b6560;text-decoration:none;font-size:13px;padding:4px 9px;border-radius:6px;white-space:nowrap}
+nav a:hover{background:#efe9dc;color:#23201c}
+nav a.active{background:#efe9dc;color:#23201c;font-weight:600}
+@media(max-width:700px){nav a{font-size:12.5px;padding:3px 6px}.nav-brand{display:none}}
 </style>
 </head>
 <body>
 <nav>
-  <div class="wrap">
-    <span class="brand">Place · 宾川政策库</span>
-    <a href="index.html">概况总览</a>
+  <div class="nav-inner">
+    <span class="nav-brand">宾川地方库</span>
+    <a href="index.html">总览</a>
+    <a href="自然条件.html">自然条件</a>
+    <a href="产业底子.html">产业底子</a>
+    <a href="市场行情.html">市场行情</a>
+    <a href="宾居镇.html">宾居镇</a>
     <a href="政策清单.html">政策清单</a>
-    <a href="政策时间线.html">政策演变时间线（本页）</a>
+    <a href="政策时间线.html" class="active">政策时间线</a>
+    <a href="办事与出行.html">办事与出行</a>
   </div>
 </nav>
 <div class="meta-bar">

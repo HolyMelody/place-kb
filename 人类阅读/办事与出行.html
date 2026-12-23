@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>从沙中村出发 · 宾川办事与就医地图</title>
+<style>
+:root{
+  --bg:#faf9f6; --ink:#23201c; --ink2:#5c5650; --ink3:#8b847c;
+  --line:#e3ded5; --accent:#8c5a3c; --green:#4a6b5d; --card:#fffefb;
+  --blue:#3f5f7a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:16px;line-height:1.85;letter-spacing:.01em;padding:0 20px}
+.wrap{max-width:760px;margin:0 auto;padding:52px 0 90px}
+h1,h2,h3{font-family:Georgia,"Songti SC","Times New Roman",serif;font-weight:600;letter-spacing:.02em}
+h1{font-size:clamp(28px,6.4vw,42px);line-height:1.28;margin-bottom:12px}
+h2{font-size:clamp(20px,4.4vw,25px);margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:26px 0 10px;color:var(--accent)}
+p{margin:0 0 15px;color:var(--ink2)}
+p.lead{font-size:17px;color:var(--ink);line-height:1.9}
+strong{color:var(--ink);font-weight:600}
+.kicker{font-size:12px;letter-spacing:.24em;color:var(--ink3);margin-bottom:16px}
+.sub{color:var(--ink3);font-size:14px;line-height:1.8;margin-bottom:40px}
+section{margin-bottom:58px}
+.mapbox{overflow-x:auto;border:1px solid var(--line);background:var(--card);padding:10px;margin:22px 0 10px;-webkit-overflow-scrolling:touch}
+.mapbox svg{display:block;min-width:640px;width:100%;height:auto}
+.cap{font-size:12.5px;color:var(--ink3);line-height:1.75;margin:0 0 20px;padding-left:2px}
+.note{border-left:2px solid var(--accent);padding:2px 0 2px 15px;margin:20px 0;color:var(--ink2);font-size:15px}
+.note b{color:var(--accent)}
+.warn{border-left:2px solid #b4552d;background:#fdf4ef;padding:12px 15px;margin:20px 0;color:#6b3a26;font-size:14.5px;line-height:1.8}
+.warn b{color:#b4552d}
+figure{margin:24px 0}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+figcaption{font-size:12.5px;color:var(--ink3);margin-top:8px;line-height:1.75}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px}
+th,td{text-align:left;padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--ink3);font-size:12.5px;letter-spacing:.05em}
+td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+td.n{color:var(--ink2);font-weight:400}
+.tagline{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 20px}
+.tag{font-size:12px;background:#f1ece3;color:var(--ink2);padding:3px 9px;letter-spacing:.03em}
+.tag.g{background:#e7efe9;color:var(--green)}
+.tag.b{background:#e8eef3;color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);padding:18px 20px;margin:16px 0}
+.card h4{font-family:Georgia,"Songti SC",serif;font-size:16px;margin-bottom:8px;color:var(--ink)}
+.card p{margin-bottom:6px;font-size:14.5px;line-height:1.8}
+.card .meta{font-size:13px;color:var(--ink3);margin-top:8px;letter-spacing:.02em}
+.src{font-size:12.5px;color:var(--ink3);line-height:1.9;word-break:break-all}
+.src code{background:#f2efe8;padding:1px 5px;font-size:12px;font-family:ui-monospace,Menlo,monospace;color:var(--ink2)}
+footer{border-top:1px solid var(--line);padding-top:22px;font-size:12.5px;color:var(--ink3);line-height:1.95}
+@media(max-width:560px){
+  body{padding:0 16px}.wrap{padding:38px 0 70px}
+  section{margin-bottom:46px}
+  th,td{padding:9px 7px;font-size:13.5px}
+  td:first-child{white-space:normal}
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+nav{position:sticky;top:0;z-index:30;background:#faf8f2;border-bottom:1px solid #e3ddcf}
+.nav-inner{max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;gap:2px;align-items:center;padding:9px 0}
+.nav-brand{font-weight:700;margin-right:12px;font-size:13.5px;color:#23201c;letter-spacing:.03em}
+nav a{color:#6b6560;text-decoration:none;font-size:13px;padding:4px 9px;border-radius:6px;white-space:nowrap}
+nav a:hover{background:#efe9dc;color:#23201c}
+nav a.active{background:#efe9dc;color:#23201c;font-weight:600}
+@media(max-width:700px){nav a{font-size:12.5px;padding:3px 6px}.nav-brand{display:none}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <span class="nav-brand">宾川地方库</span>
+    <a href="index.html">总览</a>
+    <a href="自然条件.html">自然条件</a>
+    <a href="产业底子.html">产业底子</a>
+    <a href="市场行情.html">市场行情</a>
+    <a href="宾居镇.html">宾居镇</a>
+    <a href="政策清单.html">政策清单</a>
+    <a href="政策时间线.html">政策时间线</a>
+    <a href="办事与出行.html" class="active">办事与出行</a>
+  </div>
+</nav>
+<div class="wrap">
+
+<div class="kicker">宾川 · 宾居 · 沙中村</div>
+<h1>从沙中村出发<br>看病、办事、出远门</h1>
+<p class="sub">一份给"刚到宾川的人"用的落地指南。机构地址、电话、办公时间、坐哪趟车、在哪上车，全部来自政府网站与官方公示，<strong>核验日 2026-12-23</strong>。</p>
+
+<section>
+<h2>一、先搞清楚自己在哪</h2>
+<p class="lead">沙中村属<strong>宾居镇龙口村委会</strong>，是半山区自然村，不在坝区核心，也不在 9 路公交线上——这一条决定了你出门的第一步。</p>
+<p>村子紧邻<strong>瓦溪公路</strong>。2024 年"以工代赈"项目修通两条机耕路（全长约 2.6 公里、宽约 3 米），贯通上毘村、沙中村等三个村民小组，<strong>直接接上瓦溪公路</strong>，比原来绕行节省约 20 分钟。货和人都走这条路出去。</p>
+<p>村里主产柑橘、葱蒜，处半山区。所以日常动线是固定的三段：<strong>沙中村 → 宾居集镇 → 县城（金牛镇）</strong>，或者到集镇后直接上开往下关的车。</p>
+
+<figure>
+<img src="img/binju-street.jpg" alt="宾居集镇商贸街">
+<figcaption>宾居集镇商贸街。镇上投资近 1 亿元建成小集镇，商贸街商居一体 119 栋，农贸市场院内摊位 140 个，路灯 106 盏。日常买菜、取快递、赶集都在这条街上。</figcaption>
+</figure>
+
+<div class="note">
+<b>一句话记住方位</b>：沙中村在<strong>西南半山区</strong>，集镇在<strong>东北方向的坝区</strong>，县城在<strong>更北</strong>约 19 公里，下关在<strong>西边</strong>、比县城还值得跑。宾居西边直接接的是大理市凤仪镇——大理不是远方，是隔壁。
+</div>
+</section>
+
+<section>
+<h2>二、出门三条路，先看这张图</h2>
+<p>宾居人出远门不用先到县城。集镇上的<strong>越析广场</strong>就是上车点，往西直达下关。</p>
+
+<div class="mapbox">
+<svg viewBox="0 0 780 450" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="从沙中村出发的三条出行路线方位示意图">
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 z" fill="#8c5a3c"/></marker>
+    <marker id="arg" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 z" fill="#4a6b5d"/></marker>
+    <marker id="arb" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 z" fill="#3f5f7a"/></marker>
+  </defs>
+  <rect width="780" height="450" fill="#fffefb"/>
+  <line x1="400" y1="72" x2="400" y2="404" stroke="#e2dccd" stroke-width="1" stroke-dasharray="5 7"/>
+  <text x="200" y="62" font-size="12" text-anchor="middle" fill="#b8b0a4" font-family="sans-serif" letter-spacing="3">半 山 区</text>
+  <text x="592" y="62" font-size="12" text-anchor="middle" fill="#b8b0a4" font-family="sans-serif" letter-spacing="3">坝 区</text>
+  <text x="20" y="36" font-size="11.5" fill="#b8b0a4" font-family="sans-serif">示意方位图 · 非等比例 · 不用于导航</text>
+  <g transform="translate(744,30)">
+    <path d="M0,0 L7,21 L0,16 L-7,21 Z" fill="#b4552d"/>
+    <text x="0" y="-5" font-size="11" text-anchor="middle" fill="#8b847c" font-family="sans-serif">北</text>
+  </g>
+
+  <circle cx="100" cy="290" r="11" fill="#8c5a3c"/><circle cx="100" cy="290" r="4" fill="#fff"/>
+  <text x="100" y="264" font-size="15" font-weight="700" text-anchor="middle" fill="#23201c" font-family="serif">沙中村</text>
+  <text x="100" y="316" font-size="11.5" text-anchor="middle" fill="#8b847c" font-family="sans-serif">龙口村委会</text>
+
+  <circle cx="340" cy="290" r="13" fill="#23201c"/><circle cx="340" cy="290" r="4.5" fill="#fff"/>
+  <text x="340" y="262" font-size="17" font-weight="700" text-anchor="middle" fill="#23201c" font-family="serif">宾居集镇</text>
+  <text x="326" y="330" font-size="11.5" text-anchor="end" fill="#8b847c" font-family="sans-serif" paint-order="stroke" stroke="#fffefb" stroke-width="4">越析广场 · 上车点</text>
+
+  <circle cx="610" cy="140" r="12" fill="#4a6b5d"/><circle cx="610" cy="140" r="4" fill="#fff"/>
+  <text x="610" y="114" font-size="16" font-weight="700" text-anchor="middle" fill="#23201c" font-family="serif">县城 · 金牛镇</text>
+  <text x="624" y="182" font-size="11.5" fill="#8b847c" font-family="sans-serif">医院 政务</text>
+  <text x="624" y="198" font-size="11.5" fill="#8b847c" font-family="sans-serif">客运站</text>
+
+  <circle cx="610" cy="330" r="12" fill="#3f5f7a"/><circle cx="610" cy="330" r="4" fill="#fff"/>
+  <text x="610" y="304" font-size="16" font-weight="700" text-anchor="middle" fill="#23201c" font-family="serif">下关</text>
+  <text x="610" y="370" font-size="11.5" text-anchor="middle" fill="#8b847c" font-family="sans-serif">大理市 · 州级医院</text>
+
+  <line x1="116" y1="290" x2="322" y2="290" stroke="#8c5a3c" stroke-width="2.4" marker-end="url(#ar)"/>
+  <text x="220" y="272" font-size="12.5" font-weight="600" text-anchor="middle" fill="#8c5a3c" font-family="sans-serif" paint-order="stroke" stroke="#fffefb" stroke-width="4">瓦溪公路 · 约 6 公里</text>
+  <text x="220" y="310" font-size="11" text-anchor="middle" fill="#8b847c" font-family="sans-serif" paint-order="stroke" stroke="#fffefb" stroke-width="4">车程约 15 分钟</text>
+
+  <path d="M354,276 Q490,192 596,150" stroke="#4a6b5d" stroke-width="2.4" fill="none" marker-end="url(#arg)"/>
+  <line x1="482" y1="201" x2="482" y2="190" stroke="#cdc6b8" stroke-width="1"/>
+  <text x="482" y="184" font-size="12.5" font-weight="600" text-anchor="middle" fill="#4a6b5d" font-family="sans-serif" paint-order="stroke" stroke="#fffefb" stroke-width="4">9 路公交</text>
+  <text x="482" y="168" font-size="11" text-anchor="middle" fill="#8b847c" font-family="sans-serif" paint-order="stroke" stroke="#fffefb" stroke-width="4">06:50—18:30 · 18 公里</text>
+
+  <path d="M354,304 Q490,376 596,342" stroke="#3f5f7a" stroke-width="2.4" fill="none" marker-end="url(#arb)"/>
+  <line x1="482" y1="350" x2="482" y2="376" stroke="#cdc6b8" stroke-width="1"/>
+  <text x="482" y="392" font-size="12.5" font-weight="600" text-anchor="middle" fill="#3f5f7a" font-family="sans-serif" paint-order="stroke" stroke="#fffefb" stroke-width="4">小马可达 · 越析广场上车</text>
+  <text x="482" y="410" font-size="11" text-anchor="middle" fill="#8b847c" font-family="sans-serif" paint-order="stroke" stroke="#fffefb" stroke-width="4">07:30—18:30 · 每小时一班 · 21 元</text>
+</svg>
+</div>
+<p class="cap">三条动线：①沙中村经瓦溪公路到集镇；②集镇坐 9 路进县城办事就医；③集镇越析广场直接上车去下关。</p>
+
+<h3>① 到集镇：沙中村 → 宾居集镇</h3>
+<p>走<strong>瓦溪公路</strong>，约 6 公里、车程约 15 分钟（机耕路修通后比原来绕行省约 20 分钟）。村内无公交，靠摩托、三轮、私家车或搭车。<strong>这一步没有公共交通，是全程唯一的硬缺口。</strong></p>
+
+<h3>② 进县城：宾川 9 路</h3>
+<p>宾居集镇 ⇌ 立民公交公司（县城），<strong>06:50—18:30</strong>，全程约 18.42 公里，26—27 个站。途经宾居镇、双沟营、李英村、石马村、龙泉村、州城小花园、太和农场、管岗村、上新社区等。</p>
+<div class="warn">
+<b>注意</b>：9 路走的是坝区线路（龙泉—石马—宾居一线），<strong>沙中村不在 9 路沿线上</strong>。必须先到集镇才能上车。反向同理：从县城回来，末班 18:30，赶不上就得在县城住或另想办法。
+</div>
+
+<h3>③ 去下关：小马可达，就在越析广场上车</h3>
+<p>2026 年 4 月 8 日开通的「州城 ⇌ 下关」专线，起点州城南薰桥，途经周官营红绿灯、蹇街路口、<strong>宾居越析广场</strong>、大理汽车客运东站、大理汽车客运北站。33 座新能源纯电客车。</p>
+<p><strong>首末班 07:30—18:30，约每小时一班，票价 21 元</strong>（开通期 4/8—5/8 曾优惠 12 元）。微信搜「彩云通」可查班次、线上购票。</p>
+<div class="note">
+<b>为什么这条最重要</b>：宾居人到下关，不用先去县城转车。家门口的越析广场上车，一路到州级医院、大理客运站。<strong>看病、办事、坐火车，这条线是第一选择。</strong>
+</div>
+
+<figure>
+<img src="img/yuexi-square.jpg" alt="宾居镇越析广场">
+<figcaption>宾居镇越析广场，正对镇政府。广场上这座雕塑是集镇的地标，也是班车的上下客点——问路说"越析广场"本地人都知道。</figcaption>
+</figure>
+
+<h3>④ 出远门：宾川汽车客运站</h3>
+<p>站址<strong>金牛镇南苑路 49 号</strong>，电话 <strong>0872-7142147</strong>，营业 <strong>06:00—17:30</strong>，预售期 7 天，支持线上代售与自助机取票。</p>
+<table>
+<tr><th>去向</th><th>班次</th><th>票价</th><th>发车时间</th></tr>
+<tr><td>昆明</td><td>5 班</td><td>79 元</td><td>07:50 / 09:00 / 10:50 / 13:00 / 15:00</td></tr>
+<tr><td>下关</td><td>35 班</td><td>21 元</td><td>首 07:10，间隔约 20 分钟，末 19:00</td></tr>
+<tr><td>祥云</td><td>35 班</td><td>20 元</td><td>首 07:10，间隔约 25 分钟，末 19:00</td></tr>
+<tr><td>丽江</td><td>2 班</td><td>116 元</td><td>10:30 / 15:00</td></tr>
+<tr><td>南涧</td><td>6 班</td><td>34 元</td><td>07:30 / 08:30 / 09:30 / 11:00 / 13:00 / 14:00</td></tr>
+<tr><td>黄坪</td><td>7 班</td><td>17 元</td><td>08:00 / 09:30 / 11:00 / 13:00 / 15:00 / 17:00</td></tr>
+<tr><td>永胜</td><td>1 班</td><td>30 元</td><td>11:50</td></tr>
+<tr><td>鸡足山</td><td>15 班</td><td>15 元</td><td>08:00—17:30，约 1 小时一班</td></tr>
+</table>
+<div class="warn">
+<b>票价有冲突，以窗口为准</b>：官方线路信息表列宾川—下关 21 元，但 2025 年 3 月新闻称已降为 15 元、全程约 80 分钟。<strong>两套数字并存，本页照录不合并</strong>，买票时按窗口实收。昆明班次另有 07:30、08:40、10:10、12:00 等版本（另一来源），同样以站内时刻为准。
+</div>
+</section><section>
+<h2>三、县城里，各机构到底在哪</h2>
+<p class="lead">县城是<strong>金牛镇</strong>。外地人第一次来最容易犯的错，是以为"政府部门都在县政府大院"——实际上办事窗口高度集中在<strong>金城印象（印象天街）</strong>这一个商业综合体里，不在政府大院。</p>
+<p>下图按各机构公开经纬度线性投影绘制，点位关系可用；距离标尺 1 公里，上北下南。</p>
+
+<div class="mapbox">
+<svg viewBox="0 0 700 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="宾川县城主要办事机构相对方位图，以汽车客运站为原点">
+  <rect width="700" height="600" fill="#fffefb"/>
+  <path d="M55,52V568 M120,52V568 M185,52V568 M250,52V568 M315,52V568 M380,52V568 M445,52V568 M510,52V568 M575,52V568 M640,52V568 M40,135H660 M40,200H660 M40,265H660 M40,330H660 M40,395H660 M40,460H660 M40,525H660" stroke="#f3efe6" stroke-width="1" fill="none"/>
+  <text x="20" y="30" font-size="11.5" fill="#b8b0a4" font-family="sans-serif">每格 500 米 · 上北下南</text>
+  <text x="20" y="47" font-size="11.5" fill="#b8b0a4" font-family="sans-serif">未画街道 · 空白处为本图未收录机构</text>
+  <g transform="translate(660,40)">
+    <path d="M0,0 L7,21 L0,16 L-7,21 Z" fill="#b4552d"/>
+    <text x="0" y="-5" font-size="11" text-anchor="middle" fill="#8b847c" font-family="sans-serif">北</text>
+  </g>
+
+  <circle cx="380" cy="330" r="17" fill="none" stroke="#8c5a3c" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <circle cx="380" cy="330" r="8" fill="#8c5a3c"/>
+  <text x="380" y="364" font-size="13.5" font-weight="700" text-anchor="middle" fill="#8c5a3c" font-family="serif" paint-order="stroke" stroke="#fffefb" stroke-width="4">汽车客运站</text>
+  <text x="380" y="382" font-size="11" text-anchor="middle" fill="#a9a29a" font-family="sans-serif" paint-order="stroke" stroke="#fffefb" stroke-width="4">原点 · 到县城先到这里</text>
+
+  <circle cx="186" cy="238" r="12" fill="#b4552d"/>
+  <text x="186" y="243" font-size="12" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">1</text>
+  <text x="186" y="212" font-size="13" text-anchor="middle" fill="#3a352e" font-family="sans-serif" paint-order="stroke" stroke="#fffefb" stroke-width="4">县人民医院</text>
+
+  <circle cx="328" cy="241" r="12" fill="#4a6b5d"/>
+  <text x="328" y="246" font-size="12" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">2</text>
+  <text x="328" y="222" font-size="13" text-anchor="middle" fill="#3a352e" font-family="sans-serif" paint-order="stroke" stroke="#fffefb" stroke-width="4">民政局</text>
+
+  <circle cx="334" cy="275" r="12" fill="#b4552d"/>
+  <text x="334" y="280" font-size="12" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">3</text>
+  <text x="334" y="302" font-size="13" text-anchor="middle" fill="#3a352e" font-family="sans-serif" paint-order="stroke" stroke="#fffefb" stroke-width="4">医保局</text>
+
+  <circle cx="401" cy="214" r="12" fill="#4a6b5d"/>
+  <text x="401" y="219" font-size="12" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">4</text>
+  <text x="387" y="198" font-size="13" text-anchor="end" fill="#3a352e" font-family="sans-serif" paint-order="stroke" stroke="#fffefb" stroke-width="4">税务局办税厅</text>
+
+  <circle cx="473" cy="240" r="12" fill="#4a6b5d"/>
+  <text x="473" y="245" font-size="12" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">5</text>
+  <text x="473" y="266" font-size="13" text-anchor="middle" fill="#3a352e" font-family="sans-serif" paint-order="stroke" stroke="#fffefb" stroke-width="4">金城印象 · 天街</text>
+
+  <circle cx="449" cy="176" r="12" fill="#4a6b5d"/>
+  <text x="449" y="181" font-size="12" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">6</text>
+  <text x="449" y="152" font-size="13" text-anchor="middle" fill="#3a352e" font-family="sans-serif" paint-order="stroke" stroke="#fffefb" stroke-width="4">县公安局</text>
+
+  <circle cx="226" cy="319" r="12" fill="#4a6b5d"/>
+  <text x="226" y="324" font-size="12" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">7</text>
+  <text x="226" y="345" font-size="13" text-anchor="middle" fill="#3a352e" font-family="sans-serif" paint-order="stroke" stroke="#fffefb" stroke-width="4">交警大队</text>
+
+  <circle cx="103" cy="497" r="12" fill="#4a6b5d"/>
+  <text x="103" y="502" font-size="12" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">8</text>
+  <text x="103" y="523" font-size="13" text-anchor="middle" fill="#3a352e" font-family="sans-serif" paint-order="stroke" stroke="#fffefb" stroke-width="4">车管所 · 杨公箐</text>
+
+  <line x1="380" y1="330" x2="103" y2="497" stroke="#ddd6c6" stroke-width="1.2" stroke-dasharray="3 5"/>
+  <text x="241" y="406" font-size="11" text-anchor="middle" fill="#b0a89d" font-family="sans-serif" paint-order="stroke" stroke="#fffefb" stroke-width="4">约 2.5 公里</text>
+  <line x1="60" y1="556" x2="125" y2="556" stroke="#8b847c" stroke-width="1.6"/>
+  <line x1="60" y1="551" x2="60" y2="561" stroke="#8b847c" stroke-width="1.6"/>
+  <line x1="125" y1="551" x2="125" y2="561" stroke="#8b847c" stroke-width="1.6"/>
+  <text x="92" y="574" font-size="11" text-anchor="middle" fill="#8b847c" font-family="sans-serif">500 米</text>
+  <text x="660" y="592" font-size="10.5" text-anchor="end" fill="#b8b0a4" font-family="sans-serif">点位按公开地址与经纬度估算，误差约 ±300 米</text>
+</svg>
+</div>
+<p class="cap">点位按公开经纬度线性投影，相对位置可靠，但<strong>不画路网</strong>——县城街道走向没有可靠公开数据，凭印象画就是造假。下方表格给你"往哪个方向走、多远"，比一条画错的路更可靠。</p>
+
+<table>
+<tr><th>号</th><th>机构</th><th>从客运站往哪走</th><th>直线</th><th>地址</th><th>电话</th></tr>
+<tr><td>1</td><td>县人民医院</td><td class="n">西北偏西</td><td class="n">1.7 km</td><td class="n">佛都路 123 号</td><td class="n">7140169</td></tr>
+<tr><td>2</td><td>民政局 · 婚姻登记</td><td class="n">西北偏北</td><td class="n">0.8 km</td><td class="n">桑园路 220 号</td><td class="n">7144795</td></tr>
+<tr><td>3</td><td>医保局</td><td class="n">西北偏北</td><td class="n">0.6 km</td><td class="n">宏强路 38 号</td><td class="n">7310399</td></tr>
+<tr><td>4</td><td>税务局办税厅</td><td class="n">北偏东</td><td class="n">0.9 km</td><td class="n">金叶路 151 号</td><td class="n">7311880</td></tr>
+<tr><td>5</td><td>金城印象 · 天街</td><td class="n">东北</td><td class="n">1.0 km</td><td class="n">印象天街 19/20 栋</td><td class="n">7145026</td></tr>
+<tr><td>6</td><td>县公安局</td><td class="n">北偏东</td><td class="n">1.3 km</td><td class="n">金川路 218 号</td><td class="n">7310938</td></tr>
+<tr><td>7</td><td>交警大队</td><td class="n">正西</td><td class="n">1.2 km</td><td class="n">安康路 36 号</td><td class="n">7140743</td></tr>
+<tr><td>8</td><td>车管所 · 杨公箐</td><td class="n">西南偏南</td><td class="n">2.5 km</td><td class="n">关宾路东工业园区</td><td class="n">7140006</td></tr>
+<tr><td>★</td><td>汽车客运站</td><td class="n">原点</td><td class="n">—</td><td class="n">南苑路 49 号</td><td class="n">7142147</td></tr>
+</table>
+
+<p class="cap">"直线"是两点之间的平面距离，不是车程。县城打车起步价内基本能到 1—7 号；8 号车管所最远，在城南工业园区，打车约 10 分钟。县中医医院、妇幼保健院因未取得可靠坐标，未上图，地址电话见第五节。</p>
+
+<div class="note">
+<b>办事第一原则</b>：能进「金城印象天街三楼」办的，就别跑各局机关。政务服务中心入驻 <b>44 个县级部门、62 个窗口、1400 余项事项</b>，除负面清单外基本"只进一扇门"。医保局、公安局、民政局、税务局则是<strong>独立办公</strong>，不在天街内——别跑空。
+</div>
+
+<figure>
+<img src="img/gov-hall.jpg" alt="宾川县政务服务大厅">
+<figcaption>宾川县政务服务大厅窗口。墙上标语"心里装着办民事 为民服务暖人心"。全县政务服务事项网上可办率 99.07%、"最多跑一次"事项比例 99.84%。</figcaption>
+</figure>
+</section>
+
+<section>
+<h2>四、看病：三级怎么选</h2>
+<p class="lead">小病不出镇，常见病到县医院，疑难重症去下关。三级之间有明确分工，跑错层级既费钱也费时间。</p>
+
+<h3>第一级：宾居镇中心卫生院</h3>
+<div class="card">
+<h4>宾川县宾居镇中心卫生院</h4>
+<p><strong>地址</strong>：宾居镇宾居街 58 号（集镇内，距越析广场很近）</p>
+<p><strong>电话</strong>：0872-7326617</p>
+<p><strong>等级</strong>：一级（乡镇卫生院）</p>
+<p class="meta">感冒发热、换药、慢病开药、儿童常规接种，先来这里。有资质开展助产以外的常规诊疗。</p>
+</div>
+
+<h3>第二级：宾川县人民医院（二级甲等）</h3>
+<div class="card">
+<h4>宾川县人民医院</h4>
+<p><strong>地址</strong>：金牛镇佛都路 123 号</p>
+<p><strong>24 小时值班 / 总机</strong>：0872-7140169</p>
+<p><strong>医务科</strong>：0872-7149002　<strong>投诉（医患办）</strong>：0872-7149418</p>
+<p><strong>等级</strong>：二级甲等综合医院（2025 年 3 月大理州卫健委评审结论确认）</p>
+<p class="meta">2021 年 5 月 22 日整体搬迁至新区，建筑用地 77 亩、建筑面积 10.5 万平方米、可开放床位 1036 张，门诊—医技—住院一体化。公交：宾川 2 路有"宾川县人民医院"站。</p>
+</div>
+<div class="warn">
+<b>门诊时间未取得</b>：医院官网公开页只给了投诉与值班电话，没有公布门诊作息。<strong>去之前先打 0872-7140169 问清挂号与门诊时间</strong>，不要按"早八点"假设。
+</div>
+
+<figure>
+<img src="img/hospital.jpg" alt="宾川县人民医院">
+<figcaption>宾川县人民医院新区（佛都路 123 号）。整体搬迁后门诊、医技、住院三大体块一体化，从门诊到检查、治疗、康复可一站式完成。</figcaption>
+</figure>
+
+<h3>同级备选：中医、妇幼、社区卫生服务中心</h3>
+<table>
+<tr><th>机构</th><th>地址</th><th>电话</th><th>说明</th></tr>
+<tr><td>县中医医院</td><td class="n">金牛镇全球通大道中段以北</td><td class="n">0872-7145253</td><td class="n">中医诊疗、针灸推拿</td></tr>
+<tr><td>县妇幼保健院</td><td class="n">工业园区纬二路中段 / 金牛镇仁和路 68 号</td><td class="n">0872-7311857</td><td class="n">二级，孕产与儿童保健、出生医学证明</td></tr>
+<tr><td>金牛镇中心卫生院</td><td class="n">佛都路 278 号</td><td class="n">0872-7147552</td><td class="n">一级，县城内就近</td></tr>
+<tr><td>州城镇卫生院</td><td class="n">州城街西门 131 号</td><td class="n">0872-7346032</td><td class="n">一级，宾居东邻</td></tr>
+<tr><td>县卫健局</td><td class="n">—</td><td class="n">0872-7142141</td><td class="n">行业投诉与政策咨询</td></tr>
+</table>
+
+<h3>第三级：下关的州级医院</h3>
+<p>宾川本地最高为二级甲等。疑难重症、需要三甲的诊疗，走<strong>越析广场上车的小马可达</strong>直达下关，终点含大理汽车客运东站、北站，转市内交通到州级医院。</p>
+<div class="warn">
+<b>未核实项</b>：本页<strong>没有</strong>核实下关各三甲医院的具体名称、地址、专科与预约方式。需要时应当另行查询，不要凭印象直接去医院。
+</div>
+</section><section>
+<h2>五、办证：六个地方，别跑错</h2>
+
+<h3>① 金城印象天街（一次性能办最多事）</h3>
+<div class="card">
+<h4>宾川县政务服务中心</h4>
+<p><strong>地址</strong>：金牛镇金城印象（印象天街）<strong>19 栋三层、20 栋三层及四层</strong></p>
+<p><strong>电话</strong>：0872-7145026（中心）　0872-7331692 / 7141055（政务服务管理局）</p>
+<p><strong>办公时间</strong>：周一至周五（法定节假日除外）<br>
+夏季 3—10 月：<strong>08:00—11:30，14:00—17:30</strong><br>
+冬季 11—2 月：<strong>08:30—12:00，14:00—18:00</strong></p>
+<p class="meta">入驻 44 个县级部门（含 5 家公共服务企业）、62 个窗口、86 名工作人员、1400 余项事项。除负面清单外实现"只进一扇门""最多跑一次"。</p>
+</div>
+
+<p>同一栋楼里可以办这些：</p>
+<table>
+<tr><th>窗口</th><th>位置</th><th>电话</th></tr>
+<tr><td>公安综合服务区</td><td class="n">金城印象天街三楼 1—5 号窗口</td><td class="n">见下方派出所户籍窗口</td></tr>
+<tr><td>不动产登记</td><td class="n">金城印象天街三楼综合服务窗口</td><td class="n">0872-7142636</td></tr>
+<tr><td>人社服务</td><td class="n">金叶路 80 号金城印象印象天街三楼</td><td class="n">0872-7148274 / 7148800</td></tr>
+<tr><td>住房公积金（宾川管理部）</td><td class="n">金城印象商业城三楼</td><td class="n">0872-7146834</td></tr>
+</table>
+
+<h3>② 派出所：户籍与身份证</h3>
+<div class="card">
+<h4>宾川县公安局宾居派出所</h4>
+<p><strong>地址</strong>：宾周公路与杨官营公路交叉口西侧约 180 米（派出所接待服务厅在同侧约 190 米）</p>
+<p><strong>户籍窗口电话</strong>：0872-7326789</p>
+<p class="meta">这是离沙中村最近的派出所，身份证补换、户籍迁移、无犯罪记录证明都来这里。另有 2026 年 2 月通告列出的号码 0872-7326008，两个号并存，以 7326789 为主。</p>
+</div>
+<p>其他派出所户籍窗口电话（备用）：金牛 7142231 · 州城 7346024 · 鸡足山 7350529 · 大营 7388058 · 乔甸 7366840 · 力角 7399164 · 平川 7377199 · 钟英 7376190 · 拉乌 7356039。县公安局在金牛镇金川路 218 号。</p>
+
+<h3>③ 民政局：结婚、离婚、救助</h3>
+<div class="card">
+<h4>宾川县民政局 / 婚姻登记服务中心</h4>
+<p><strong>地址</strong>：金牛镇桑园路 220 号（婚姻登记在<strong>民政局一楼大厅</strong>）</p>
+<p><strong>民政局电话</strong>：0872-7144795（传真同号）</p>
+<p><strong>婚姻登记预约</strong>：0872-7141099</p>
+<p><strong>办公时间</strong>：夏季 08:00—11:30，14:00—17:30</p>
+<p class="meta">婚姻登记已<strong>全国通办</strong>，符合条件的外地人也可在宾川办理。另设纳溪公园登记点，2027 年 1 月起每月开放 1 天、每场限 20 对，需提前电话预约。</p>
+</div>
+<p><strong>结婚登记要带</strong>：双方有效身份证原件；3 张 2 寸红底近期半身免冠合影照片；现役军人另带军人证件与军人婚姻登记证明；离婚后再婚带离婚证或法院生效判决书、调解书；丧偶再婚带原配偶死亡证明。</p>
+
+<h3>④ 医保局与社保</h3>
+<div class="card">
+<h4>宾川县医疗保障局</h4>
+<p><strong>地址</strong>：金牛镇宏强路 38 号（医保中心在宏强路与正中路交叉口东北侧约 90 米）</p>
+<p><strong>办公 / 举报电话</strong>：0872-7310399　<strong>另一联系号</strong>：0872-7310799</p>
+<p><strong>参保登记咨询</strong>：0872-7143128　<strong>待遇报销咨询</strong>：0872-7310710</p>
+<p class="meta">参保登记可线上办：支付宝 / 微信搜"云南医保"小程序，或"一部手机办事通"。线下可到医保经办机构、乡镇（街道）与村（社区）下沉办服务站点、农信社与农行网点。</p>
+</div>
+<div class="card">
+<h4>宾川县社会保险中心 / 人社局</h4>
+<p><strong>社保中心</strong>：0872-7141056</p>
+<p><strong>人社局办公室</strong>：金牛镇河滨路 7 号，0872-7143577（监督投诉）</p>
+<p><strong>人社服务窗口</strong>：金城印象天街三楼，0872-7148274 / 7148800</p>
+<p class="meta">灵活就业人员参保：可用"云南人社 12333"App 自助登记，或带身份证到社保中心、乡镇社会保障服务中心办理，再到税务缴费。</p>
+</div>
+<div class="warn">
+<b>医保局办公时间未取得</b>：公开信息只给了地址和电话，没有公示作息。按县直机关惯例推测为夏季 8:00—11:30 / 14:00—17:30、冬季 8:30—12:00 / 14:00—17:30，<strong>但这是推测，不是核实结果</strong>，去前打电话确认。
+</div>
+
+<h3>⑤ 税务：社保缴费与开票</h3>
+<div class="card">
+<h4>国家税务总局宾川县税务局</h4>
+<p><strong>局机关</strong>：金牛镇金牛路 99 号</p>
+<p><strong>办税服务厅</strong>：金牛镇金叶路 151 号</p>
+<p><strong>电话</strong>：0872-7311166（局）· 0872-7311880（办税大厅）· 0872-7311938（社保费与非税）· 0872-7311993（金叶路厅）</p>
+<p><strong>全州统一税费咨询</strong>：0872-3012366（工作日 8:30—11:30，14:30—17:30）</p>
+<p><strong>办公时间</strong>：夏季 08:00—11:30，14:00—17:30；冬季 08:30—12:00，14:00—17:30</p>
+<p class="meta">城乡居民医保、灵活就业养老缴费都可在这里办，也可线上："云南省电子税务局"微信公众号、"云南税务"App。</p>
+</div>
+
+<h3>⑥ 车管与交警：驾照、车辆</h3>
+<div class="card">
+<h4>宾川县公安局交警大队车管所</h4>
+<p><strong>地址</strong>：金牛镇杨公箐工业园区（关宾路东）</p>
+<p><strong>电话</strong>：0872-7140006</p>
+<p><strong>办公时间</strong>：周一至周五 夏季 08:00—11:30 / 14:00—17:30；冬季 08:30—12:00 / 14:00—17:30；<strong>周六 08:30—11:00</strong></p>
+<p class="meta">机动车登记、转移登记、免检标志、临时号牌、驾驶证换证与提交身体条件证明。全县机动车保有量 148040 辆、驾驶人 138376 人，均居全州第二，办事排队要有心理准备。</p>
+</div>
+<div class="card">
+<h4>宾川县公安局交通警察大队</h4>
+<p><strong>地址</strong>：金牛镇安康路 36 号　<strong>电话</strong>：0872-7140743</p>
+<p class="meta">事故处理、违法处理在这里；车管业务去杨公箐车管所，两处不是一个地方。</p>
+</div>
+</section>
+
+<section>
+<h2>六、办公时间：一张表躲开跑空</h2>
+<p>宾川县级机关<strong>分冬夏两套作息</strong>，切换点在 11 月 1 日和 3 月 1 日。现在是 12 月，属<strong>冬季作息</strong>——下午 14:00 才开始，上午 12:00 就结束，中午有两个小时没人。</p>
+<table>
+<tr><th>机构</th><th>夏季（3—10 月）</th><th>冬季（11—2 月）</th></tr>
+<tr><td>政务服务中心</td><td class="n">08:00—11:30 / 14:00—17:30</td><td class="n">08:30—12:00 / 14:00—18:00</td></tr>
+<tr><td>税务局</td><td class="n">08:00—11:30 / 14:00—17:30</td><td class="n">08:30—12:00 / 14:00—17:30</td></tr>
+<tr><td>车管所</td><td class="n">08:00—11:30 / 14:00—17:30</td><td class="n">08:30—12:00 / 14:00—17:30</td></tr>
+<tr><td>民政局</td><td class="n">08:00—11:30 / 14:00—17:30</td><td class="n">未公示（按夏季类推存疑）</td></tr>
+<tr><td>县医院</td><td class="n">24 小时值班；门诊时间未公示</td><td class="n">同左</td></tr>
+<tr><td>医保局</td><td class="n">未公示</td><td class="n">未公示</td></tr>
+</table>
+<div class="note">
+<b>实操建议</b>：从沙中村到县城，加上等车约 1.5—2 小时。要当天来回办完事，<strong>务必赶上上午 8 点前后那班 9 路</strong>，10 点前到窗口；下午办事则 14:00 再进厅，别 13:30 到门口干等。返程注意 9 路末班 18:30。
+</div>
+</section>
+
+<section>
+<h2>七、电话总表（可截图存手机）</h2>
+<table>
+<tr><th>要找谁</th><th>电话</th></tr>
+<tr><td>急救</td><td class="n">120</td></tr>
+<tr><td>报警 / 县公安局</td><td class="n">110；0872-7310938</td></tr>
+<tr><td>宾居派出所（户籍）</td><td class="n">0872-7326789</td></tr>
+<tr><td>宾居镇中心卫生院</td><td class="n">0872-7326617</td></tr>
+<tr><td>县人民医院（24h）</td><td class="n">0872-7140169</td></tr>
+<tr><td>县中医医院</td><td class="n">0872-7145253</td></tr>
+<tr><td>县妇幼保健院</td><td class="n">0872-7311857</td></tr>
+<tr><td>县卫健局</td><td class="n">0872-7142141</td></tr>
+<tr><td>政务服务中心</td><td class="n">0872-7145026</td></tr>
+<tr><td>政务服务管理局</td><td class="n">0872-7331692</td></tr>
+<tr><td>不动产登记窗口</td><td class="n">0872-7142636</td></tr>
+<tr><td>人社局窗口</td><td class="n">0872-7148274</td></tr>
+<tr><td>社保中心</td><td class="n">0872-7141056</td></tr>
+<tr><td>医保局</td><td class="n">0872-7310399</td></tr>
+<tr><td>医保参保 / 报销</td><td class="n">0872-7143128 / 0872-7310710</td></tr>
+<tr><td>民政局</td><td class="n">0872-7144795</td></tr>
+<tr><td>婚姻登记预约</td><td class="n">0872-7141099</td></tr>
+<tr><td>公积金宾川管理部</td><td class="n">0872-7146834</td></tr>
+<tr><td>税务局办税大厅</td><td class="n">0872-7311880</td></tr>
+<tr><td>税费统一咨询</td><td class="n">0872-3012366</td></tr>
+<tr><td>交警大队</td><td class="n">0872-7140743</td></tr>
+<tr><td>车管所</td><td class="n">0872-7140006</td></tr>
+<tr><td>宾川汽车客运站</td><td class="n">0872-7142147</td></tr>
+<tr><td>政务服务便民热线</td><td class="n">12345</td></tr>
+</table>
+</section>
+
+<section>
+<h2>八、这些数据从哪来</h2>
+<div class="src">
+<p><strong>沙中村属龙口村委会、以工代赈修路接瓦溪公路</strong><br>
+云南网 2024-04-03；宾川县融媒体中心 2024-02-07<br>
+<code>https://m.yunnan.cn/system/2024/04/03/032998549.shtml</code><br>
+<code>http://www.bcrmtzx.com/folder50/folder57/2024-02-07/UATiJMaPApFsph8W.html</code></p>
+<p><strong>宾川 9 路公交线路与时间</strong><br>
+公交线路信息平台（2024-04-01 更新）<br>
+<code>https://ditu.city8.com/dali/gongjiao/12ubf</code></p>
+<p><strong>州城⇌下关小马可达、途经越析广场</strong><br>
+腾讯新闻 2026-04-09<br>
+<code>http://news.qq.com/rain/a/20260409A06AKU00</code></p>
+<p><strong>宾川至下关票价与班次（官方线路信息表）</strong><br>
+宾川县交通运输局 2025-01-26<br>
+<code>http://www.bc.gov.cn/bcxrmzf/c100786/pc/content/1984820298464202752/content_1984820298464202752.html</code></p>
+<p><strong>宾川—下关降价 15 元、全程 80 分钟（与上表冲突，照录不合并）</strong><br>
+腾讯新闻 2025-03-13<br>
+<code>https://news.qq.com/rain/a/20250313A09LGK00</code></p>
+<p><strong>宾川汽车客运站地址、电话、营业时间</strong><br>
+出行365（2026-12-23 更新）；电话邦 2026-08-13 外呼验证<br>
+<code>https://www.chuxing365.com/bus/901120000004649</code></p>
+<p><strong>医疗机构清单与等级（含宾居镇中心卫生院）</strong><br>
+宾川县卫生健康局 2026-06-10；大理州政府助产机构公示<br>
+<code>http://www.bc.gov.cn/bcxrmzf/c100783/pc/content/1984819481434755072/content_1984819481434755072.html</code><br>
+<code>https://www.dali.gov.cn/dlzrmzf/c105954/2010989914009735168/ZcXnKzAA.pdf</code></p>
+<p><strong>县医院二级甲等评审结论</strong><br>
+大理州卫健委 2025-03-11<br>
+<code>https://www.dali.gov.cn/dlzrmzf/c108419/pc/content/1971431043809513472/content_1971431043809513472.html</code></p>
+<p><strong>县医院地址电话、投诉、新区规模</strong><br>
+宾川县人民政府 2025-06-18；宾川县融媒体中心 2021-05-21<br>
+<code>http://www.bc.gov.cn/bcxrmzf/c100783/pc/content/1984819777519063040/content_1984819777519063040.html</code></p>
+<p><strong>政务服务中心地址、电话、冬夏作息、入驻规模</strong><br>
+宾川县政务服务管理局信息公开指南；搬迁公告 2022-12-21；今日宾川 2025-11-27<br>
+<code>http://www.bc.gov.cn/bcxrmzf/c106586/pc/content/2000766852970680320/content_2000766852970680320.html</code></p>
+<p><strong>公安窗口、派出所户籍电话</strong><br>
+云南政务服务网办事指南；宾川县公安局通告 2026-02-03、2025-11-10<br>
+<code>http://www.bc.gov.cn/bcxrmzf/c106638/pc/content/2018590004261982208/content_2018590004261982208.html</code></p>
+<p><strong>民政局地址电话、婚姻登记材料与纳溪公园登记点</strong><br>
+宾川县民政局 2026-06-02、2026-12-17、2026-12-07<br>
+<code>http://www.bc.gov.cn/bcxrmzf/c106593/pc/content/1984704585397276672/content_1984704585397276672.html</code></p>
+<p><strong>医保局地址电话、参保与报销咨询</strong><br>
+大理州医保局 2026-04-23；宾川县医保局 2025-05-28<br>
+<code>https://www.dali.gov.cn/dlzrmzf/xxgkml/c105907/pc/content/2104867705515458560/content_2104867705515458560.html</code></p>
+<p><strong>税务局地址电话作息</strong><br>
+国家税务总局宾川县税务局 2026-05-26<br>
+<code>http://www.bc.gov.cn/bcxrmzf/c106593/pc/content/2059205043544969216/content_2059205043544969216.html</code></p>
+<p><strong>车管所、交警大队地址电话</strong><br>
+电话邦 2026-09-11 外呼验证；太平洋汽车<br>
+<code>https://www.chahaoba.com/0872-7140006</code></p>
+<p><strong>不动产登记窗口</strong><br>
+宾川县自然资源局 2026-11-26 登记公告<br>
+<code>http://www.bc.gov.cn/bcxrmzf/c106617/pc/content/2127586729684656128/content_2127586729684656128.html</code></p>
+</div>
+</section>
+
+<footer>
+<p><strong>核验声明</strong>：本页所有地址、电话、时间、班次、票价均转录自政府网站、官方公示或具名媒体报道，核验日 2026-12-23，未编造任何一条。凡两处数字冲突的（宾川—下关票价 21 元 vs 15 元、昆明班次两套时刻、宾居派出所两个号码），本页<strong>并列照录并注明冲突</strong>，不擅自择一。</p>
+<p><strong>明确缺口</strong>：县医院门诊作息、医保局办公时间、下关三甲医院信息、沙中村到集镇的具体班车（村内无公交）——四项均未取得，已在正文标注，请勿当成已知。</p>
+<p>两幅地图为按公开经纬度与公路里程绘制的<strong>示意图</strong>，非等比例、非导航数据，不能替代地图软件。行政边界、路网走向、门牌位置以现场与官方地图为准。</p>
+<p>本页为《宾居镇地方知识库》人类阅读层，与「宾居镇」「政策清单」「政策时间线」同目录，均无外部依赖，离线可开。</p>
+</footer>
+
+</div>
+</body>
+</html>
