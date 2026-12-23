@@ -335,10 +335,10 @@ nav a.active{background:#efe9dc;color:#23201c;font-weight:600}
 <table style="margin-top:18px">
 <tr><th>对照项</th><th>手机版（静态）</th><th>电脑版（可缩放）</th></tr>
 <tr><td>落点</td><td class="n"><code>D:\Place\人类阅读\地图.html</code></td><td class="n"><code>http://192.168.2.251:8099/kb/place/_map/</code></td></tr>
-<tr><td>页面体积</td><td class="n">21 KB（HTML，零脚本零外链）</td><td class="n">11.9 KB HTML + Leaflet 本地库 165 KB（7 个文件）</td></tr>
-<tr><td>图像</td><td class="n">14 张 WebP，共 6.5 MB（卫星两套：必应 4 张 + Esri 旧片 4 张）<br>尺寸 1792×1120 — 2560×2235，单张 ≤ 1.2 MB</td><td class="n">瓦片 1466 张，共 14.3 MB<br>卫星 733 张（10 KB—28 KB／张）／街道 733 张（1 KB—8 KB／张）</td></tr>
+<tr><td>页面体积</td><td class="n">38 KB（HTML，零脚本零外链）</td><td class="n">11.9 KB HTML + Leaflet 本地库 165 KB（7 个文件）</td></tr>
+<tr><td>图像</td><td class="n">18 张 WebP，共 7.6 MB（卫星两套：必应 4 张 + Esri 旧片 4 张，另有土地覆盖、注记、天地图街道层原样输出）<br>尺寸 1792×1120 — 2560×2235，单张 ≤ 1.2 MiB</td><td class="n">瓦片 12802 张，共 152.1 MB<br>必应卫星 8062 张／Esri 旧片 2370 张／街道 2370 张（双源并存，成像时间不同）</td></tr>
 <tr><td>层级</td><td class="n">一次性出图，每屏一个固定比例（0.86 m/px—23.3 m/px）</td><td class="n">全域 z12—16 铺满，八个村与沙中村各 5×5 补到 z18／z19；集镇、县城整块到 z19（0.15 m/px，公开影像天花板）；走廊 z9—12；沙中村 z14—16。街道层止于 z17，再深是拉伸上一级，不硬造细节</td></tr>
-<tr><td>缺片</td><td class="n">0（十四张全部出图）</td><td class="n">0（<code>tiles/_missing.log</code> 为空，无降级补位）</td></tr>
+<tr><td>缺片</td><td class="n">0（十八张全部出图）</td><td class="n">0（<code>tiles/_missing.log</code> 为空，无降级补位）</td></tr>
 <tr><td>点位</td><td class="n">名称烧进图里 + 表内逐条列坐标与电话</td><td class="n">地图上 28 个标记，点开看名称／地址／电话／来源／坐标基准</td></tr>
 </table>
 <p class="cap">手机连同一个 Wi-Fi，直接开那个 8099 地址就能用电脑版，不用装任何东西；两版都能在没有公网的情况下打开。</p>

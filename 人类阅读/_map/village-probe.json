@@ -1,0 +1,68 @@
+{
+ "z19": {
+  "binju-shequ": {
+   "lon": 100.519367,
+   "lat": 25.690797,
+   "probe19_bytes": 10297,
+   "z19": true,
+   "patch_tiles": 50
+  },
+  "qinghe": {
+   "lon": 100.54714,
+   "lat": 25.69319,
+   "probe19_bytes": 12036,
+   "z19": true,
+   "patch_tiles": 50
+  },
+  "picun": {
+   "lon": 100.472962,
+   "lat": 25.699722,
+   "probe19_bytes": 12397,
+   "z19": true,
+   "patch_tiles": 50
+  },
+  "longkou": {
+   "lon": 100.47837,
+   "lat": 25.70626,
+   "probe19_bytes": 10164,
+   "z19": true,
+   "patch_tiles": 50
+  },
+  "longquan": {
+   "lon": 100.54435,
+   "lat": 25.71069,
+   "probe19_bytes": 7822,
+   "z19": true,
+   "patch_tiles": 50
+  },
+  "yangguan": {
+   "lon": 100.51202,
+   "lat": 25.696268,
+   "probe19_bytes": 10368,
+   "z19": true,
+   "patch_tiles": 50
+  },
+  "shimai": {
+   "lon": 100.53245,
+   "lat": 25.70602,
+   "probe19_bytes": 9604,
+   "z19": true,
+   "patch_tiles": 50
+  },
+  "wulongba": {
+   "lon": 100.44008,
+   "lat": 25.64499,
+   "probe19_bytes": 11646,
+   "z19": true,
+   "patch_tiles": 50
+  },
+  "shazhong": {
+   "lon": 100.458872,
+   "lat": 25.707311,
+   "probe19_bytes": 9449,
+   "z19": true,
+   "patch_tiles": 50
+  }
+ },
+ "z18": {}
+}

@@ -433,7 +433,13 @@
     var lg = document.getElementById("lc-legend");
     if (lg) lg.style.display = on ? "block" : "none";
     if (on) { lcLayer.addTo(map); lcLayer.bringToFront(); } else { map.removeLayer(lcLayer); }
-  });  document.getElementById("toggle-info").addEventListener("click", function(){
+  });
+  // 深链：?lc=1 直接开土地覆盖（验收与分享用）
+  if (/[?&]lc=1/.test(location.search)){
+    var lb = document.getElementById("toggle-lc");
+    if (lb && !lb.classList.contains("on")) lb.click();
+  }
+  document.getElementById("toggle-info").addEventListener("click", function(){
     var on = this.classList.toggle("on");
     document.getElementById("info").classList.toggle("on", on);
   });
