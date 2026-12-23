@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Place 本地知识库 · 宾川政策概况</title>
+<style>
+:root{
+  --paper:#f6f4ee; --card:#fffdf9; --ink:#22262c; --sub:#5c626b; --line:#e3ddcf;
+  --accent:#3a6b5c; --accent-soft:#e7efe9; --warn:#b4552d; --warn-soft:#f7e9e2;
+  --gray:#8a8f98; --chip:#efe9da; --gold:#8a6d2b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Source Han Sans SC","Noto Sans CJK SC",system-ui,sans-serif;line-height:1.75;font-size:15px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:20;background:rgba(246,244,238,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(4px)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:52px}
+nav .brand{font-weight:700;letter-spacing:.04em}
+nav a{color:var(--sub);text-decoration:none;font-size:14px}
+nav a:hover{color:var(--accent)}
+.meta-bar{background:var(--accent-soft);border-bottom:1px solid var(--line);font-size:13px;color:var(--sub)}
+.meta-bar .wrap{padding:10px 22px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.meta-bar b{color:var(--ink)}
+header.hero{padding:34px 0 10px}
+header.hero h1{font-size:28px;letter-spacing:.02em}
+header.hero p{color:var(--sub);margin-top:8px;max-width:820px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:22px 0 8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.stat .num{font-size:26px;font-weight:700;color:var(--accent)}
+.stat .lab{font-size:13px;color:var(--sub);margin-top:2px}
+.stat .sub{font-size:12px;color:var(--gray);margin-top:6px;line-height:1.6}
+section{margin:34px 0}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+.sec-head h2{font-size:21px}
+.sec-head .hint{color:var(--sub);font-size:13px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.card .ct{font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px}
+.card .conclusion{color:var(--ink)}
+.card .cond{color:var(--sub);font-size:14px}
+.docno{display:inline-block;font-size:12px;background:var(--chip);color:var(--sub);border-radius:6px;padding:1px 8px;margin-right:6px;word-break:break-all}
+.docno.law{background:var(--accent-soft);color:var(--accent)}
+.amount{font-weight:700;color:var(--warn)}
+.tagrow{display:flex;flex-wrap:wrap;gap:6px}
+.warn-box{background:var(--warn-soft);border:1px solid #eccfc2;border-radius:14px;padding:18px 20px}
+.warn-box h3{font-size:16px;margin-bottom:8px;color:var(--warn)}
+.warn-box ul{padding-left:20px}
+.warn-box li{margin:7px 0;font-size:14px}
+.gap-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.gap{background:var(--card);border:1px dashed #d8c9b4;border-radius:12px;padding:14px 16px;font-size:14px}
+.gap b{color:var(--warn)}
+.note{color:var(--gray);font-size:12.5px}
+.timeline-link{display:inline-block;margin-top:6px;color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent)}
+table.mini{width:100%;border-collapse:collapse;font-size:13.5px}
+table.mini th,table.mini td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.mini th{color:var(--sub);font-weight:600;font-size:12.5px;background:#faf7f0}
+footer{padding:24px 0 40px;color:var(--sub);font-size:12.5px;border-top:1px solid var(--line);margin-top:30px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;margin-right:12px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.s-ok{color:var(--accent)} .s-ok .dot{background:var(--accent)}
+.s-wait{color:var(--gold)} .s-wait .dot{background:#c9a24a}
+.s-no{color:var(--gray)} .s-no .dot{background:var(--gray)}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}.card{padding:16px}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <span class="brand">Place · 宾川政策库</span>
+    <a href="index.html">概况总览（本页）</a>
+    <a href="政策清单.html">政策清单</a>
+    <a href="政策时间线.html">政策演变时间线</a>
+  </div>
+</nav>
+<div class="meta-bar">
+  <div class="wrap">
+    <span>数据来源：<b>D:\Place</b>（只读库内容生成，不反向维护）</span>
+    <span>核验日：<b>2026-12-23</b></span>
+    <span>政策有失效日，引用前回原文核对现行性与额度</span>
+  </div>
+</div>
+
+<header class="hero wrap">
+  <h1>在宾川做一个项目：允不允许、有没有钱、政策怎么变的</h1>
+  <p>本页由本地知识库 <code>D:\Place</code> 静态生成。所有数字、文号、日期均取自库内台账与原文，未取得的事项如实标注"未取得 / 待核"，不估数、不补口径。库定位：国家部委上位件 → 云南省级 → 大理州级 → 宾川县 → 宾居镇，五级分目录，省级文件管方向、县级文件管落地。</p>
+  <div class="stats">
+    <div class="stat"><div class="num">97</div><div class="lab">条政策台账</div><div class="sub">国家 23 · 云南 39 · 大理州 14 · 宾川县 10 · 宾居镇 4；另历史对照件 7 条</div></div>
+    <div class="stat"><div class="num">46</div><div class="lab">现行</div><div class="sub"><span class="pill s-wait"><span class="dot"></span>待核 34</span><span class="pill s-no"><span class="dot"></span>已废止 12 · 已到期 4 · 部分废止 1</span></div></div>
+    <div class="stat"><div class="num">5</div><div class="lab">管理层级覆盖</div><div class="sub">国家 / 云南 / 大理州 / 宾川县 / 宾居镇；已废止件留存 <code>_历史\</code> 标注废止依据</div></div>
+    <div class="stat"><div class="num">2026-12-23</div><div class="lab">核验日</div><div class="sub">补贴与申报通知每年核当年文件；禁养区、规划、准入条件每次使用都核现行版</div></div>
+  </div>
+</header>
+
+<!-- ===== 分区一：能不能干（准入） ===== -->
+<section class="wrap" id="entry">
+  <div class="sec-head"><h2>一、能不能干（准入）</h2><span class="hint">结论 + 文号 + 一句话条件；未取得县级依据的事项不替你下"允许"判断</span></div>
+  <div class="grid2">
+
+    <div class="card">
+      <div class="ct">① 禁养区 · 县级方案未取得，不能断言地块可养或禁养</div>
+      <div class="conclusion">库内未收录宾川县畜禽养殖禁养区、限养区划定方案（带附图与四至）。上位依据只到"县级以上政府依法科学划定禁养区"的制度要求，<b>在县级方案取得前，不能说宾川某地块可养或禁养</b>。</div>
+      <div class="cond"><span class="docno law">国务院令第643号</span>《畜禽规模养殖污染防治条例》（2013-11-11 公布，2014-01-01 施行）：禁养区域含饮用水水源保护区、风景名胜区、自然保护区核心区和缓冲区、城镇居民区及文化教育科研等人口集中区域，以及法律法规规定的其他禁止养殖区域。</div>
+      <div class="cond"><span class="docno law">云南省人大常委会公告〔十四届〕第三十号</span>《云南省生态环境保护条例》（2024-09-26 通过，2024-11-01 施行，2026-09-18 修正）第 43 条：县级以上政府依法科学划定禁养区并加强管理。</div>
+      <div class="cond">线索（非县级方案）：大理州生态环境分区管控生态环境准入清单（无文号，待核）列有宾川各管控单元空间约束，不等同于禁养区四至边界。</div>
+    </div>
+
+    <div class="card">
+      <div class="ct">② 环境影响评价 · 按 2021 年版名录分类</div>
+      <div class="conclusion">规模化畜禽养殖对照环评名录确定报告书或登记表类别；规模化以下不纳入该名录环评管理。项目类别不得擅自降低。</div>
+      <div class="cond"><span class="docno law">生态环境部令第16号</span>《建设项目环境影响评价分类管理名录（2021年版）》（2020-11-30 公布，2021-01-01 施行）：年出栏生猪 5000 头（其他畜禽折合猪养殖量）及以上的规模化养殖；存栏生猪 2500 头及以上无出栏量的规模化养殖；涉及环境敏感区的规模化养殖——编制环境影响报告书；其他规模化以下填报登记表。</div>
+      <div class="cond">分级审批：云南省生态环境厅审批环境影响评价文件的建设项目目录（2024年本）文号未取得、待核；名录未规定项目可由省级生态环境部门提出分类建议报部认定。</div>
+    </div>
+
+    <div class="card">
+      <div class="ct">③ 规模标准与养殖场备案 · 2025-09-01 起全国统一</div>
+      <div class="conclusion">达到公告规模标准的养殖场应当备案；备案不是行政许可，不替代动物防疫条件合格证。规模按设计生产能力测算；未达标准的不适用本备案办法，但防疫、环评、排污等其他要求仍按相应规定执行。</div>
+      <div class="cond"><span class="docno law">农业农村部公告第927号</span>《畜禽养殖场规模标准》（2025-07-04 公布，2025-09-01 施行）：猪年出栏 500 头以上；肉牛年出栏 50 头以上、奶牛存栏 100 头以上、牦牛存栏 200 头以上；绵羊山羊年出栏 200 只以上；兔年出栏 5000 只以上；肉鸡年出栏 10000 只以上、蛋鸡存栏 2000 只以上；鸭鹅鸽鹌鹑等各有标准（见公告原文）。</div>
+      <div class="cond"><span class="docno law">农业农村部令2025年第2号</span>《畜禽养殖场备案管理办法》（2025-07-11 公布，2025-09-01 施行）：备案须具备相适应的生产场所与设施、畜牧兽医技术人员、法定防疫条件，以及与粪污无害化处理和资源化利用相适应的设施设备。</div>
+    </div>
+
+    <div class="card">
+      <div class="ct">④ 取水与地下水 · 水比地紧，先问水从哪来</div>
+      <div class="conclusion">直接从江河、湖泊或地下取用水资源，除法定豁免外应申领取水许可证；地下水禁采区禁止取用（法定应急、监测勘探等少量取水除外），限采区禁止新增取用并逐步削减。宾川地处干热河谷，新上种植养殖项目先核水源、取水许可与地下水区划。</div>
+      <div class="cond"><span class="docno law">国务院令第460号</span>《取水许可和水资源费征收管理条例》（2006-02-21，2017-03-01 修订）；<span class="docno law">国务院令第748号</span>《地下水管理条例》（2021-10-21，2021-12-01 施行）。</div>
+      <div class="cond"><span class="docno law">云南省政府令第154号</span>《云南省取水许可和水资源费征收管理办法》（令222号第一次修改、令237号第二次修改）：少量取水豁免——家庭生活每户月≤30 立方米；零星散养、圈养畜禽饮用月≤60 立方米；<b>规模化养殖用水不属豁免范围</b>。<span class="docno law">云南省政府令第226号</span>《云南省地下水管理办法》（2023-11-28 公布，2024-02-01 施行）：九项不予批准取水许可情形；年许可水量 5 万立方米以上应安装在线计量设施并实时传输数据。</div>
+      <div class="cond">缺口：宾川县地下水禁采区、限采区划定成果图件未取得；具体地块是否落入须对照县级公布区划。</div>
+    </div>
+
+    <div class="card">
+      <div class="ct">⑤ 设施农用地 · 正面清单管理，未入清单按建设用地</div>
+      <div class="conclusion">设施农业用地按正面清单差异化管理：未破坏耕作层的按原地类；破坏耕作层、直接为农业生产服务的办设施农用地备案；<b>未纳入正面清单的设施办建设用地审批</b>。过去能走备案的清单外配套用房、加工仓储类设施，现在不能再按设施农用地批。</div>
+      <div class="cond"><span class="docno law">自然资发〔2026〕146号</span>《自然资源部 农业农村部 国家林草局关于完善设施农用地管理的通知》（2026-10-24）：备案由县级自然资源会同农业农村部门在国土空间规划"一张图"平台办理（小农户设施可委托乡镇）；附件指南附属设施参考比例——作物种植≤5%且≤10 亩；畜禽养殖≤7%（牛羊 10%）且≤30 亩；水产养殖≤7%且≤15 亩；备案后两年未动工、空闲超两年注销备案。</div>
+      <div class="cond"><span class="docno law">云自然资〔2025〕172号</span>《关于加强和优化设施农业用地管理的通知》（2025-12-31；文号据省农业农村厅答复函载明，待以省厅正式印发件复核）：种植养殖设施农业用地不得占用永久基本农田；辅助设施用地≤生产用地总规模 15%、最多 30 亩；乡镇 5 个工作日内备案、县级 10 个工作日内核实上图入库；屠宰和肉类加工、工厂化烘干中心、庄园餐饮住宿会议等按建设用地管理；单层≤15 平方米简易看护房可不备案。</div>
+      <div class="cond">缺口：大理州级、宾川县级设施农用地备案细则（要件、窗口、时限、县级附属规模标准）未取得；146 号附件正负面清单条目未逐条下载核对。</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== 分区二：有没有钱（补贴） ===== -->
+<section class="wrap" id="money">
+  <div class="sec-head"><h2>二、有没有钱（补贴与金融）</h2><span class="hint">每条给额度 + 谁给 + 依据文号；待核条目不得当作承诺额度</span></div>
+  <div class="grid2">
+
+    <div class="card">
+      <div class="ct">① 耕地地力保护补贴 · 宾川 2026 年 <span class="amount">86.49 元/亩</span></div>
+      <div class="conclusion">2026 年度兑付结果：补贴资金 <span class="amount">23,788,836.44 元</span>、补贴面积 <span class="amount">275,030.53 亩</span>、补贴农户 <span class="amount">69,288 户次</span>，经省惠民惠农"一卡通"平台发放。</div>
+      <div class="cond"><span class="docno law">宾农联发〔2026〕1号</span>（实施方案文号，公示引用）《关于2026年耕地地力保护补贴资金的公示公告》，宾川县农业农村局，2026-07-20。省级框架：<span class="docno law">云财规〔2026〕4号</span>《关于做好耕地地力保护补贴工作的通知》（2026-06-01 施行）。</div>
+      <div class="cond">条件：对象为拥有耕地承包权的种地农民，按确权登记面积；县域标准统一，由县级按当年资金规模与审定面积测算；口粮（稻谷）可在其他作物标准上按≤80% 上浮。转设施农用地、抛荒 1 年以上、征占用改变用途、已颁林权证及享受退耕还林还草等情形不享受。</div>
+      <div class="cond">缺口：宾农联发〔2026〕1号实施方案独立原文未在县站检索到，申领条件与核减情形需调方案原文补全。</div>
+    </div>
+
+    <div class="card">
+      <div class="ct">② 葡萄绿色高产高效项目 · <span class="amount">281 万元</span>（县级文号未取得，待核）</div>
+      <div class="conclusion">核心示范区 1500 亩、奖补 200 万元（宾川县宏源农副产品产销专业合作社承担）；水果优质化发展任务 81 万元（县农业绿色发展服务中心实施）。资金来源为中央粮油生产保障资金（第二批）高产高效行动项目奖补。</div>
+      <div class="cond">依据：宾川县农业农村局 2026-08-04 项目实施方案（页面未载县级独立文号，按铁律一降级待核）；上级依据 <span class="docno">云农特〔2026〕6号</span>、<span class="docno">大财农〔2026〕47号</span>（台账备注）。</div>
+      <div class="cond">边界：281 万元为项目资金安排，非普惠到户补贴；实施主体经项目程序确定。葡萄、柑橘未列入省级农业保险险种目录。</div>
+    </div>
+
+    <div class="card">
+      <div class="ct">③ 设施农业投资奖补与贷款贴息 · 云农产〔2025〕9号</div>
+      <div class="conclusion"><b>奖补（已停止部分）：</b>实际完成投资 0.5 亿元（含）—1 亿元按 <span class="amount">5%</span>、1 亿元（含）以上按 <span class="amount">10%</span> 一次性奖补，单项目≤1000 万元。与投资额挂钩奖补自 2027-01-01 起停止执行（依据云财综〔2026〕18号、云财综〔2026〕40号），2026、2027 年度奖补不再组织申报。</div>
+      <div class="cond"><b>贷款贴息（现行）：</b>贴息比例不高于同期同档次 LPR 的 70% 且不超过 <span class="amount">2%</span>；单个主体≤200 万元；应贴息金额低于 1 万元不予贴息；已享受其他财政贴息的贷款不再重复贴息。</div>
+      <div class="cond"><span class="docno law">云农产〔2025〕9号</span>《云南省2025—2027年度新增设施农业投资项目奖补资金和贷款贴息补助申报指南》（2025-10-16）。申报渠道："阳光云财一网通"平台，县级、州级逐级审核后报省农业农村厅、省财政厅复核公示。</div>
+      <div class="cond">条件：项目已竣工投产使用；申请主体与资金使用主体一致；近三年无产品质量、信用、安全、税收、环保、金融等不良记录；生态环保不达标、无合法用地手续、未开工或停缓建的不予受理。总盘子：<span class="docno law">云财规〔2024〕19号</span>《云南省高原特色农业现代化发展专项资金管理办法》（至 2029 年，办法未载额度）。</div>
+    </div>
+
+    <div class="card">
+      <div class="ct">④ 农机购置与应用补贴 · 云农机〔2024〕7号</div>
+      <div class="conclusion">补贴范围 21 大类 46 小类 121 品目；测算比例≤上年市场销售均价 30%；提高补贴机具（含新能源）≤35%；严重不足、急需的移动式烘干机、履带式拖拉机、履带式收获机≤40%。流程：自主购机、定额补贴、先购后补、县级受理、直补到卡（户）。</div>
+      <div class="cond">单机限额：一般机具≤5 万元；挤奶机械、烘干机≤12 万元；粪污资源化利用机具等≤15 万元；100 马力以上拖拉机≤10 万元；200 马力以上拖拉机、大喂入量收获机≤25 万元；大型成套设施装备单套≤60 万元；同一对象年度补贴超 60 万元须县领导小组审定。</div>
+      <div class="cond"><span class="docno law">云农机〔2024〕7号</span>《云南省2024—2026年农机购置与应用补贴实施方案》（2024-11-04）；国家依据 <span class="docno law">农办机〔2024〕3号</span>《2024—2026年农机购置与应用补贴实施意见》（官方原文 URL 未取得）。县级报废更新通知（文号未取得，待核；依据云农机〔2026〕4号；个人年度≤3 台、组织≤10 台）。</div>
+      <div class="cond">边界：保有量过多、技术落后品目降标或退出；具体可补品目与单机补贴额以省厅补贴额一览表（年度修订）为准。</div>
+    </div>
+
+    <div class="card">
+      <div class="ct">⑤ 农业保险 · 保费财政补贴，不直补养殖主体</div>
+      <div class="conclusion">中央财政对中西部养殖业险种保费补贴 50%（东部 40%），云南属中西部。中央养殖险种：能繁母猪、育肥猪、奶牛。补贴由财政与承保机构结算，不直接向农户发放补贴款；保额、免赔与赔付条件以当年保险合同为准。</div>
+      <div class="cond"><span class="docno law">财金〔2021〕130号</span>《中央财政农业保险保费补贴管理办法》（2021-12-31）；<span class="docno law">云财规〔2025〕8号</span>《云南省农业保险保费补贴资金管理实施细则》（2025-04-22）：承保机构综合费用率≤20%、预计简单赔付率≥80%；报案 60 日内核定、达成协议 10 日内支付。</div>
+      <div class="cond"><span class="docno law">云财规〔2025〕9号</span>《云南省加快发展地方特色农产品保险工作方案》（2025-06-01 施行）：肉牛养殖险 10000 元/头·3%·300 元；肉牛收入险 13000 元/头·3%·390 元；烟叶基础险 1500 元/亩·4.67%·70 元（省 56 / 户 14），提标险 2000 元/亩·5%·100 元（省 100 / 户 0）。省级险种基准补贴 50%；州县自办物化成本险奖补 35%、完全成本/价格/收入险 40%；农户自担≥25%。</div>
+      <div class="cond">下一周期：<span class="docno law">云财规〔2026〕9号</span>《云南省2027—2029年政策性农业保险工作实施方案》（2026-09-20，2027-01-01 施行）。葡萄、柑橘未列入省级险种目录。</div>
+    </div>
+
+    <div class="card">
+      <div class="ct">⑥ 创业担保贷款 / 贷免扶补 · 与融资担保渠道</div>
+      <div class="conclusion"><b>贷免扶补：</b>个人≤20 万元 / 3 年、合伙≤110 万元，免反担保、财政贴息；吸纳就业补贴 3—5 人 3000 元、6 人以上 5000 元；贴息累计≤3 次。<b>创业担保贷款：</b>个人≤20 万、合伙合计≤110 万、小微企业≤300 万；贴息按季审核（结息 7 日内申报、人社 7 日内初审、财政 30 日内拨付，公示≥2 天）。</div>
+      <div class="cond"><span class="docno law">云政办规〔2022〕7号</span>《云南省鼓励创业"贷免扶补"实施办法》（2022-08-17）；<span class="docno law">云人社发〔2022〕41号</span>《关于进一步加大创业担保贷款支持力度的通知》（2022-08-17）。</div>
+      <div class="cond">融资担保：<span class="docno law">云财规〔2025〕19号</span>《云南省政策性农业融资担保资金管理办法》（2026-02-01 施行）：政策性业务担保额度 10 万—300 万，重点项目担保费率≤0.5%；<span class="docno law">云政办规〔2025〕1号</span>《政府性融资担保高质量发展实施意见》：单户担保≤2000 万，500 万以下占比≥50%，500 万以下费率≤1%、500 万—2000 万≤1.5%。</div>
+      <div class="cond">州级线索（待核，不得直接引用）：大理州贯彻"创业云南"三年行动方案（2024-11-19，文号未载明）载个人 30 万 / 小微 400 万、一次性创业补贴 5000 元。</div>
+    </div>
+
+    <div class="card">
+      <div class="ct">⑦ 肉牛提质增效 · 宾川 2026（县级文号未取得，待核）</div>
+      <div class="conclusion">每头补助 <span class="amount">500 元</span>；236 户 3985 头；统筹 <span class="amount">199.25 万元</span>（2026 年下达宾川中央农业产业发展畜牧业生产方向资金 462 万元）；基础母牛补贴绩效目标 3000 头，每户补助≤90 头。</div>
+      <div class="cond">条件：补助对象须购买 2026 年养殖业保险、使用冻精或优良种公牛配种扩群。依据：宾川县农业农村局 2026-11-13 项目实施方案（县级独立文号未取得，待核）。</div>
+    </div>
+
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="ct">其他县级到户补助（台账登记，均待核）</div>
+    <div class="cond">· 油菜扩种补助：1521.14 亩、30 元/亩、45,634.20 元、842 户（2026-10-20 兑付名册公示）。</div>
+    <div class="cond">· 农村卫生户厕改造：1031 座、财政补助 108.255 万元（2026-12-04 兑付名册公示，民生类到户补助）。</div>
+    <div class="cond">· "造血式"发展产业奖补：到户奖补项目计划 30 万元（2026-08-19 公示）；对象限于防止返贫致贫对象、原建档立卡脱贫人口、监测户。</div>
+    <div class="note">以上条目文号未取得，按库铁律挂待核；额度与对象以当年县级实施方案为准。</div>
+  </div>
+</section>
+
+<!-- ===== 分区三：怎么变的 ===== -->
+<section class="wrap" id="timeline">
+  <div class="sec-head"><h2>三、政策怎么变的（四条线）</h2><span class="hint">详见 <a class="timeline-link" href="政策时间线.html">政策演变时间线</a></span></div>
+  <div class="grid2">
+    <div class="card"><div class="ct">补贴线</div><div class="cond">2019 年应急托底、直接补到能繁母猪；2026 年转为项目化申报、保险保费补贴为主、与备案和防疫条件挂钩，直接现金渠道收缩。卡点在主体备案、防疫条件与县级方案承接，不在额度。</div></div>
+    <div class="card"><div class="ct">准入线</div><div class="cond">防疫选址距离放宽为风险评估，环评与备案收紧；取水侧受地下水禁采/限采区约束。卡点在禁养区与水源区选址、927 号公告规模标准与备案、地下水区划。</div></div>
+    <div class="card"><div class="ct">环保线</div><div class="cond">强制转折点为 2020 年固废法修订（主席令第 43 号），粪污处置入法定义务并配套罚则；2019 年排污许可先纳入监管，2021 年种养循环为配套补奖，不是强制依据。</div></div>
+    <div class="card"><div class="ct">用地线</div><div class="cond">2019 年乡镇备案口径 → 2026 年正面清单、备案上收县级、清单外按建设用地；过去能走备案的清单外设施现在不能批。</div></div>
+  </div>
+</section>
+
+<!-- ===== 分区四：缺口与别信什么 ===== -->
+<section class="wrap" id="gaps">
+  <div class="sec-head"><h2>四、缺口与别信什么</h2></div>
+  <div class="warn-box">
+    <h3>总原则：查不到 ≠ 没有</h3>
+    <ul>
+      <li>台账或原文未取得的事项，只能写"未查到"，<b>不能说"没有"</b>，更不能据此承诺额度或判定地块可养。</li>
+      <li>补贴标准、申报通知每年核当年文件；禁养区、规划、准入条件每次使用都核现行版；政策有失效日，引用前回原文。</li>
+    </ul>
+  </div>
+
+  <div class="gap-list" style="margin-top:16px">
+    <div class="gap"><b>缺口 1 ·</b> 宾川县禁养区 / 限养区划定方案（文号、附图四至）——决定"能不能养"，现仅有上位条例与州级管控单元清单。</div>
+    <div class="gap"><b>缺口 2 ·</b> 大理州级、宾川县级设施农用地备案细则（备案要件、材料清单、办理窗口、时限、县级附属设施规模标准）。</div>
+    <div class="gap"><b>缺口 3 ·</b> 宾川县柑橘独立专项奖补方案——现仅见脆蜜金柑分选仓储 800 万元衔接资金项目条目，产业扶持不对称。</div>
+    <div class="gap"><b>缺口 4 ·</b> 宾川县生猪 / 能繁母猪专项补贴方案——省级与县级直接补贴依据缺，生猪线目前只有保险与产能调控。</div>
+    <div class="gap"><b>缺口 5 ·</b> 宾川县地下水禁采区、限采区划定成果图件——没有图件，"这块地能不能打井"只能判到乡镇级。</div>
+    <div class="gap"><b>缺口 6 ·</b> 自然资发〔2026〕146号附件《设施农业使用土地指南》正负面清单条目——只有链接，未逐条建卡，审批前须对照附件原文。</div>
+    <div class="gap"><b>缺口 7 ·</b> 宾农联发〔2026〕1号耕地地力保护补贴实施方案原文——现仅有兑付公告（86.49 元/亩、275,030.53 亩），申领条件与核减情形待补。</div>
+  </div>
+
+  <div class="warn-box" style="margin-top:16px">
+    <h3>别信什么</h3>
+    <ul>
+      <li><b>外地县标准不能套宾川：</b>西盟县生猪良种补贴 80 元/头、梁河县约 80 元/头、澜沧县能繁母猪一次性 150 元/头等均为云南其他县案例，不能作为宾川补贴标准引用。</li>
+      <li><b>州级引导资金不是到户补贴：</b>大理州 2024 年稳进提质措施提出州级财政安排不低于 5 亿元产业发展引导资金，是产业统筹口径，不对应到具体经营主体的固定补贴标准；该通知页面未载明发文字号。</li>
+      <li><b>到期条款不是现行额度：</b>财办农〔2019〕69号的良种补贴（每头能繁母猪年≤40 元）与保险提额（能繁母猪 1500 元、育肥猪 800 元）条款已于 2020-12-31 到期。</li>
+      <li><b>转述口径不能作审批依据：</b>云农牧字〔2008〕35号省级养殖规模标准为 2018 年发布会转述，原文未取得；与国家 927 号公告口径冲突处以现行有效文件为准。</li>
+      <li><b>洱海流域政策不含宾川：</b>大政办通〔2025〕43号、大政规〔2025〕1号、大政规〔2024〕4号、大政规〔2024〕2号等仅限大理市、洱源县，粪污补助每吨 70 元（州 35 + 县市 35）的口径不适用于宾川。</li>
+      <li><b>省级总盘子不等于当年可申报额度：</b>历史资金答复（2020 年 479 万元粪污治理、2021—2022 年 622.95 万元、2023 年 59.40 万元轮作）不能推导 2026 年宾川仍有同等规模项目。</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="wrap">
+  本页由本地库内容静态生成，不联网取数；金额、头数、比例均照抄台账与原文，未作换算。完整 97 条台账见 <a href="政策清单.html">政策清单</a>，四条线转折点见 <a href="政策时间线.html">政策演变时间线</a>。
+</footer>
+</body>
+</html>
