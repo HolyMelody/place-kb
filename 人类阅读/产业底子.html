@@ -56,6 +56,49 @@ footer{margin:28px 0 40px;color:var(--gray);font-size:12.5px}
   .fig{margin-left:-12px;margin-right:-12px;padding:10px 6px 8px}
 }
 </style>
+
+<style id="atlas-shell">
+/* ---------- 统一外壳：与自制地图同一套 token（纸色 / 墨色 / 圆角 / 阴影 / 字体） ---------- */
+:root{
+  --ui:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --paper2:#f7f4ed; --ink2:#6d6457; --ink3:#9b9284; --line2:#e4dccd;
+  --sh1:0 1px 2px rgba(46,34,14,.07);
+  --sh2:0 14px 34px -16px rgba(46,34,14,.30),0 2px 6px rgba(46,34,14,.05);
+  --r-lg:16px;--r-md:12px;--r-sm:9px;
+}
+body{font-family:var(--ui);color:#211e19;background:var(--paper2);-webkit-font-smoothing:antialiased}
+nav{position:sticky;top:0;z-index:30;background:rgba(252,250,245,.82);border-bottom:1px solid var(--line2);
+  box-shadow:var(--sh1);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px)}
+nav .nav-inner{max-width:1180px;margin:0 auto;display:flex;flex-wrap:nowrap;align-items:center;gap:2px;
+  height:56px;padding:0 22px;overflow-x:auto;scrollbar-width:none}
+nav .nav-inner::-webkit-scrollbar{display:none}
+.nav-brand{font-weight:680;font-size:15px;letter-spacing:.03em;color:#211e19;margin-right:10px;white-space:nowrap}
+nav a{flex:0 0 auto;color:var(--ink2);text-decoration:none;font-size:13px;padding:6px 11px;border-radius:999px;
+  white-space:nowrap;transition:background .18s,color .18s}
+nav a:hover{background:rgba(138,106,59,.10);color:#211e19}
+nav a.active{background:#211e19;color:#fff;font-weight:600}
+.meta-bar{background:#f1ece1;border-bottom:1px solid var(--line2);font-size:12.5px;color:var(--ink2)}
+.meta-bar .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;padding:9px 22px}
+.meta-bar b{color:#211e19;font-weight:600}
+.card,.stat{box-shadow:var(--sh1)}
+.card{border-radius:var(--r-lg)}
+.stat{border-radius:var(--r-lg)}
+footer{border-top:1px solid var(--line2)}
+@media(max-width:700px){
+  nav .nav-inner{height:50px;padding:0 14px}
+  .nav-brand{display:none}
+  .meta-bar .wrap{padding:8px 16px;font-size:12px}
+}
+</style>
+
+<style id="atlas-shell-fix">
+@media(max-width:700px){
+  nav .nav-inner{
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);
+    mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);
+  }
+}
+</style>
 </head>
 <body>
 <nav>
