@@ -214,6 +214,10 @@
   .pt-label:before{display:none!important}
   .z-far .pt-label{opacity:0!important;visibility:hidden;pointer-events:none}
 
+  /* ---------- 地形晕渲叠层：灰阶 128 基线，overlay 混色 ---------- */
+  .leaflet-layer.terrain-hs{mix-blend-mode:overlay;will-change:opacity}
+  html[data-theme="dark"] .leaflet-layer.terrain-hs{mix-blend-mode:soft-light}
+
   /* ---------- 深色界面 ---------- */
   html[data-theme="dark"]{
     --ink:#ece7dd; --ink2:#b3a898; --ink3:#8b8274;
@@ -288,6 +292,7 @@
           <button id="toggle-cia" class="on">天地图注记</button>
           <button id="toggle-st">街巷编号</button>
           <button id="toggle-lc">土地覆盖</button>
+          <button id="toggle-terrain" class="on">地形</button>
         </div>
         <div class="mlabel">界面</div>
         <div class="seg toggles">
@@ -304,6 +309,7 @@
   <b>卫星</b> 必应国际版（主）© Microsoft · Esri 旧片 © Esri/Maxar · 天地图 © 国家基础地理信息中心（在线）<br>
   <b>街道</b> © OpenStreetMap 贡献者（ODbL）· 天地图矢量 © 国家基础地理信息中心<br>
   <b>街巷编号</b> A/B/C 为本库自编，非官方街巷名<br>
+  <b>地形</b> 晕渲瓦片本机自算 · 高程源 AWS Terrain Tiles（SRTM）· 30 m<br>
   <b>抓取</b> 必应/Esri 瓦片 2026-12-23 本地抓取 · 宾居镇地方知识库
 </div>
 <div id="lc-legend" class="legend" style="display:none">
@@ -330,7 +336,8 @@
     <li><b>天地图两层是在线直连</b>（© 国家基础地理信息中心，需外网）：一是官方影像 z1—18 加影像注记，二是官方矢量街道加中文注记——后者是集镇街巷中文名的唯一公开来源。分辨率约 0.5 m，不如必应 z19，价值在「官方口径」。密钥由本人 2026-12-23 自行注册，写进 <code>config.js</code> 的 <code>window.TDT_TK</code>（该文件不入库）；未配置时这两个按钮自动隐藏。天地图官方影像只到 z18、注记 z17 空档，深层的字取上级瓦片放大，会略钝。</li>
     <li>镇政府电话 0872-7326696（宾居街41号，5 处来源互证）；八个村（社区）电话公开渠道未取得，弹窗写明「需到镇党政办索取」，未拿镇总机充村线。</li>
     <li>每个点带精度标签：POI 级 / 村庄级，均 ±50 m，没有一条是实地 GNSS 实测；毗村已补到村委会驻点（天地图 POI 记在村名同一点，2026-12-23 取）。</li>
-    <li>镇界来自 OSM/Nominatim 多边形，是示意范围，不是勘界成果。村界、地块权属类界线公开数据里没有，本图不画。</li>
+    <li><b>地形层</b>（2026-12-25 新增）：本机自算的晕渲瓦片，高程来自 AWS Terrain Tiles（SRTM 系，公开免密钥），块平均到 30 m 原生网格求坡度，光照方位 315°、高度角 45°、垂直夸张 1.6，灰阶以 128 为基线做 overlay 混色，所以深浅两套界面都能用。原生到 z16，再深是放大插值——<b>地形不再有细节，别把它当地物判据</b>。开关在「显示 → 地形」，网址加 <code>?terrain=0</code> 关掉、<code>?hs=0.8</code> 调强度。</li>
+    <li><b>镇界</b>来自 OSM/Nominatim 多边形，是示意范围，不是勘界成果。村界、地块权属类界线公开数据里没有，本图不画。</li>
   </ul>
 </div>
 
@@ -361,6 +368,8 @@
     sat:    {"01-all":16, "02-town":17, "03-county":17, "04-corridor":12, "05-shazhong":16},
     satb:   {"01-all":16, "02-town":19, "03-county":19, "04-corridor":12, "05-shazhong":16}
   };
+  // 地形晕渲：本机自算瓦片，原生上限 z16（再深由 Leaflet 放大，不再有细节）
+  var TERRAIN_NAT = {"01-all":16, "02-town":16, "03-county":16, "04-corridor":12, "05-shazhong":16};
   // 全域层深于 z16 只有 8 个村与沙中村各 5×5 瓦片，其余位置给一张素底，别留黑块或灰洞
   var BLANK = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP48vEVAAWsAtDTDPl1AAAAAElFTkSuQmCC";
   var COLORS = {town:"#c0392b", county:"#2c6e8f", village:"#6b8e4e", state:"#7a5a9e"};
@@ -419,6 +428,36 @@
       errorTileUrl: (ly === "satb" || ly === "sat") ? BLANK : "",
       attribution: "", tileSize: 256, updateWhenIdle: false
     });
+  }
+
+  // 地形晕渲叠层（本机自算：terrarium DEM → 30 m 网格坡度 → 方位 315°/高度 45°/夸张 1.6）
+  var terrainLayer = null, terrainOn = true;
+  function padB(b, p){
+    var s = b[0][0], w = b[0][1], n = b[1][0], e = b[1][1];
+    var dy = (n - s) * p, dx = (e - w) * p;
+    return L.latLngBounds([s - dy, w - dx], [n + dy, e + dx]);
+  }
+  function makeTerrain(sc){
+    var c = SCENES[sc];
+    return L.tileLayer("tiles/" + sc + "/terrain/{z}/{x}/{y}.png", {
+      minZoom: c.z[0], maxZoom: c.z[1] + 2,
+      minNativeZoom: c.z[0], maxNativeZoom: (TERRAIN_NAT[sc] || 16),
+      bounds: padB(c.b, 0.30), noWrap: true, keepBuffer: 2,
+      opacity: 0.40, className: "terrain-hs",
+      tileSize: 256, updateWhenIdle: false, attribution: ""
+    });
+  }
+  function front(l){
+    if (l && map.hasLayer(l) && typeof l.bringToFront === "function") l.bringToFront();
+  }
+  function syncTerrain(){
+    if (terrainLayer && map.hasLayer(terrainLayer)) map.removeLayer(terrainLayer);
+    terrainLayer = null;
+    if (!terrainOn) return;
+    terrainLayer = makeTerrain(scene);
+    terrainLayer.addTo(map);
+    // 压回底图之上、注记与点位之下（layerGroup 没有 bringToFront，要判类型）
+    front(ciaCur); front(ptsLayer); front(bjLayer); front(stLayer); front(lcLayer);
   }
 
   // 天地图在线层：img=影像，cia=影像注记（透明），vec=矢量街道，cva=矢量注记
@@ -502,6 +541,7 @@
     else { ensureFallback(); tileLayer = makeTiles(scene, layer); }
     tileLayer.addTo(map);
     syncCia();
+    try { syncTerrain(); } catch(e){ /* 地形层出错不许拖垮整页 */ }
     document.querySelectorAll("#scenes button").forEach(function(b){
       b.classList.toggle("on", b.dataset.scene === scene);
     });
@@ -637,6 +677,23 @@
   if (/[?&]lc=1/.test(location.search)){
     var lb = document.getElementById("toggle-lc");
     if (lb && !lb.classList.contains("on")) lb.click();
+  }
+  document.getElementById("toggle-terrain").addEventListener("click", function(){
+    terrainOn = this.classList.toggle("on");
+    syncTerrain();
+  });
+  // 深链：?terrain=0 关掉晕渲（对照用）
+  if (/[?&]terrain=0/.test(location.search)){
+    terrainOn = false;
+    var ttb = document.getElementById("toggle-terrain");
+    if (ttb) ttb.classList.remove("on");
+  }
+  // 深链：?hs=<0..1> 调叠加强度
+  var __hs = parseFloat((location.search.match(/[?&]hs=([\d.]+)/) || [])[1] || "");
+  if (!isNaN(__hs)){
+    var __st = document.createElement("style");
+    __st.textContent = ".leaflet-layer.terrain-hs{opacity:" + Math.max(0, Math.min(1, __hs)) + "!important}";
+    document.head.appendChild(__st);
   }
   // 点位名称标签：缩放越远越没必要，<z15 收起
   function syncPtLabels(){
