@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>光热与住宅手册 · 宾居地形图集 · 附册</title>
+<style>
+:root{--bg:#faf8f4;--ink:#2b231d;--dim:#6d5c4a;--rule:#e3dccf;--accent:#8a5a3b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font-family:"Noto Serif SC","Songti SC",Georgia,"Microsoft YaHei",serif;
+ font-size:17px;line-height:1.95}
+.wrap{max-width:820px;margin:0 auto;padding:56px 24px 96px}
+.kicker{font-size:12.5px;letter-spacing:.22em;color:var(--dim);margin-bottom:18px}
+h1{font-size:29px;margin:0 0 14px;line-height:1.45}
+.lede{color:var(--dim);margin:0 0 32px}
+h2{font-size:19.5px;margin:52px 0 14px;padding-top:20px;border-top:1px solid var(--rule)}
+h3{font-size:16.5px;margin:26px 0 6px}
+p{margin:0 0 14px}
+figure{margin:22px 0 26px}
+figure img{width:100%;display:block;border:1px solid var(--rule);background:#fff}
+figcaption{font-size:13px;color:var(--dim);line-height:1.75;margin-top:8px}
+.box{border:1px solid var(--rule);background:#fffdf9;border-radius:4px;padding:16px 18px;margin:18px 0;font-size:15.5px;line-height:1.85}
+.box b{color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:14.2px;margin:16px 0;line-height:1.65}
+th,td{border:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f3ede3;font-weight:600}
+td.n{font-family:"Consolas",monospace;font-size:13px;white-space:nowrap}
+.warn{border-left:3px solid #b4573f;background:#fdf4ee;padding:14px 16px;margin:18px 0;font-size:15.5px}
+.good{border-left:3px solid #3f7d5c;background:#f1f7f2;padding:14px 16px;margin:18px 0;font-size:15.5px}
+ul,ol{padding-left:22px;margin:0 0 14px}
+li{margin:5px 0}
+dl{margin:0}
+dt{font-weight:600;margin-top:16px}
+dd{margin:4px 0 0 0;color:#3a2f26}
+.foot{margin-top:60px;padding-top:18px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--dim)}
+.toc{border:1px solid var(--rule);background:#fffdf9;border-radius:4px;padding:16px 20px;font-size:15px;line-height:1.9}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px dotted #cdb9a5}
+.q{font-weight:600;color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="kicker">宾居 · 地形图集 · 附册</div>
+<h1>光热与住宅手册：宾居的光与热落到房子上怎么办</h1>
+<p class="lede">第四部算的是"这块地一年收多少太阳"，这一册把同一套几何搬到房子上：八个朝向的墙面各收多少光、屋面按什么角度铺、冬夏得热差多少、挑檐挑出多长能挡住夏天又放进冬天、一面墙一年有多少小时照得到太阳、院子里晾晒是快是慢、屋顶光伏一年能出多少电。所有辐射与时数由脚本按太阳几何逐时积分得出，折减系数与经验指数单独标注；不替实测温度、玻璃性能和室内舒适度下结论。</p>
+
+<div class="toc">
+<b>目录</b><br>
+<a href="#s0">一页速查</a>　<a href="#s1">一 · 八向垂直面年辐射</a>　<a href="#s2">二 · 屋面年辐射</a>　<a href="#s3">三 · 冬夏得热差</a>　<a href="#s4">四 · 挑檐与遮阳深度</a>　<a href="#s5">五 · 室外受光时数</a>　<a href="#s6">六 · 晾晒干燥能力</a>　<a href="#s7">七 · 屋顶光伏发电</a>　<a href="#s8">八 · 被动式设计六条结论</a>　<a href="#s9">口径与不确定</a>　<a href="#s10">NOT RUN</a>　<a href="#s11">反驳位</a>
+</div>
+
+<h2 id="s0">一页速查</h2>
+
+<table>
+<tr><th>指标</th><th>值</th><th>怎么用</th></tr>
+<tr><td>垂直面年辐射（校准口径，南墙）</td><td class="n">1027.0 kWh/m²</td><td>主要房间与晒台优先朝南；南墙冬季得热 364.8 kWh/m²，冬/夏比 2.71，是全年唯一"冬多夏少"的主要朝向</td></tr>
+<tr><td>垂直面年辐射（校准口径，北墙）</td><td class="n">442.7 kWh/m²</td><td>北墙年接收不到南墙一半，冬季得热 82.2 kWh/m²；卧室、采暖房间不宜朝北开口</td></tr>
+<tr><td>最佳朝南倾角</td><td class="n">23°</td><td>屋面与光伏板朝南、倾角 23° 时年接收最大；平屋面 0° 次之，朝北 23° 最低</td></tr>
+<tr><td>南墙挑檐（夏至正午临界）</td><td class="n">出檐/窗高 = 0.039</td><td>对应夏至正午高度角 87.7°；同一挑檐在冬至正午只遮住窗高的 3.4%，冬季阳光可进入窗口</td></tr>
+<tr><td>东/西墙低角度侧晒</td><td class="n">夏至 09:00 东墙需 d/h = 1.626</td><td>水平挑檐对低角度侧晒基本无效；东、西墙改用垂直遮阳板或竖向百叶</td></tr>
+<tr><td>年可晒日（第四部判据）</td><td class="n">220 天</td><td>可晒日集中在 11—4 月；7—8 月每月只剩 4.6—5.2 天，仓储按高湿季设计</td></tr>
+<tr><td>光伏年发电（本口径）</td><td class="n">1371.0—1420.0 kWh/kWp·年</td><td>按校准辐射 1713.7—1774.8 kWh/m²、组件效率 20%、PR 0.80 折算；第四部锚点：坝区朝南 1516.0 kWh/kWp</td></tr>
+<tr><td>校准折减系数 k</td><td class="n">0.793</td><td>晴空模型年值 × k 得校准口径；k 为年尺度平均，逐月折减在 0.63—0.95 之间，不可全年混用</td></tr>
+</table>
+
+<div class="box">
+<b>两套口径先说清。</b>本册"晴空口径"沿用第四部自写模型：给定太阳位置与真实地形地平线，逐时积分墙面/坡面接收的法向直射、各向同性散射与地面反射；"校准口径"为晴空年值乘以折减系数 k=0.793（ERA5 实测年短波 ÷ 模型镇址水平开阔年值）。墙面辐射全部在镇址像素（153, 314，高程 1533.3 m）计算；方位角 0=北、90=东、180=南、270=西。
+</div>
+
+<h2 id="s1">一 · 八向垂直面年辐射</h2>
+
+<figure>
+<img src="img/l4-poxiang-fushe.webp" alt="八向坡向年均辐射">
+<figcaption>图 1　八向坡向年均辐射（第四部图 4，晴空地形口径）。本册的八向垂直墙面在同一太阳几何下逐时积分，散射取各向同性，地面反射率 0.20；格局与坡向图一致：南、东南、西南为第一梯队，东、西次之，东北、西北再次，北墙最低。</figcaption>
+</figure>
+
+<p>把房子的外墙拆成八个垂直朝向，逐时统计每面墙一年接住的太阳辐射。直射分量按太阳光线与墙面法线的夹角取余弦投影；散射分量按各向同性处理，即水平散射辐射乘以 (1+cosβ)/2，垂直面 β=90°，折算系数为 0.5；地面反射分量取 0.20 × 水平入射 × (1−cosβ)/2。云与大气衰减不在几何模型内，统一由校准系数 k=0.793 折算。</p>
+
+<table>
+<tr><th>墙面朝向</th><th>方位角 °</th><th>晴空年辐射 kWh/m²</th><th>校准年辐射 kWh/m²</th><th>晴空冬季 kWh/m²</th><th>晴空夏季 kWh/m²</th><th>冬/夏比</th></tr>
+<tr><td>北 N</td><td class="n">0</td><td class="n">558.3</td><td class="n">442.7</td><td class="n">103.7</td><td class="n">188.6</td><td class="n">0.55</td></tr>
+<tr><td>东北 NE</td><td class="n">45</td><td class="n">844.1</td><td class="n">669.4</td><td class="n">124.5</td><td class="n">300.6</td><td class="n">0.41</td></tr>
+<tr><td>东 E</td><td class="n">90</td><td class="n">1233.6</td><td class="n">978.2</td><td class="n">246.5</td><td class="n">354.8</td><td class="n">0.69</td></tr>
+<tr><td>东南 SE</td><td class="n">135</td><td class="n">1361.4</td><td class="n">1079.6</td><td class="n">376.1</td><td class="n">284.8</td><td class="n">1.32</td></tr>
+<tr><td>南 S</td><td class="n">180</td><td class="n">1295.1</td><td class="n">1027.0</td><td class="n">460.0</td><td class="n">169.9</td><td class="n">2.71</td></tr>
+<tr><td>西南 SW</td><td class="n">225</td><td class="n">1357.6</td><td class="n">1076.6</td><td class="n">376.7</td><td class="n">280.3</td><td class="n">1.34</td></tr>
+<tr><td>西 W</td><td class="n">270</td><td class="n">1223.1</td><td class="n">969.9</td><td class="n">247.0</td><td class="n">344.8</td><td class="n">0.72</td></tr>
+<tr><td>西北 NW</td><td class="n">315</td><td class="n">833.0</td><td class="n">660.6</td><td class="n">124.6</td><td class="n">291.0</td><td class="n">0.43</td></tr>
+</table>
+
+<p>读数按梯队看：东南 1361.4、西南 1357.6、南 1295.1 为第一梯队，三者差距在 5% 以内；东 1233.6、西 1223.1 为第二梯队；东北 844.1、西北 833.0 为第三梯队；北墙 558.3 最低。南墙年值比北墙高 132.0%。需要注意一个低纬地区的特点：东南、西南墙面在年总量上略高于正南墙——夏天早晨与傍晚的太阳角度适中，斜向墙面接住的直射不少；而正南墙正午太阳过高，夏天直射角度偏斜。这与第四部坡向图上"东南坡 2312.0、南坡 2310.7"的格局一致，不是计算错误。</p>
+
+<p>真正决定冬暖夏热的是冬/夏比，而不是年总量。南墙冬/夏比 2.71，是八面墙里唯一冬季得热明显超过夏季的朝向；东南 1.32、西南 1.34 次之；东、西、东北、西北、北墙都在 0.72 以下，夏季得热多于冬季。布置房间时，要冬天晒太阳的房间放南面，要避开夏日西晒的房间别放在正西。</p>
+
+<div class="warn">
+<b>别把墙面辐射当成室内得热。</b>上表是室外墙面接收到的太阳辐射，还没有扣玻璃透射、墙体蓄热与传热损失；它回答"这面墙晒不晒"，不回答"屋里能升多少温"。
+</div>
+
+<h2 id="s2">二 · 屋面年辐射</h2>
+
+<figure>
+<img src="img/l7-jiaojian-fadian.webp" alt="最佳倾角与发电曲线">
+<figcaption>图 2　朝南组件年接收量随倾角变化（第四部图 7，1° 步长搜索）。坝区集镇与 2000 m 坡地样本最佳倾角均为 23°；本册在此基础上补算平屋面、缓坡与不同朝向屋面上的年接收量。</figcaption>
+</figure>
+
+<p>屋面是倾斜平面，接收量由倾角与朝向共同决定。下表在镇址像素按同一引擎计算，晴空口径为逐时积分年值，校准口径为晴空值 ×k=0.793。</p>
+
+<table>
+<tr><th>屋面形式</th><th>倾角 °</th><th>朝向</th><th>晴空年辐射 kWh/m²</th><th>校准年辐射 kWh/m²</th></tr>
+<tr><td>最佳倾角（本地最优）</td><td class="n">23</td><td>南</td><td class="n">2391.0</td><td class="n">1896.1</td></tr>
+<tr><td>平屋面</td><td class="n">0</td><td>—</td><td class="n">2242.1</td><td class="n">1778.0</td></tr>
+<tr><td>缓坡屋面</td><td class="n">15</td><td>南</td><td class="n">2373.0</td><td class="n">1881.8</td></tr>
+<tr><td>坡屋面</td><td class="n">23</td><td>东</td><td class="n">2135.5</td><td class="n">1693.5</td></tr>
+<tr><td>坡屋面</td><td class="n">23</td><td>西</td><td class="n">2130.1</td><td class="n">1689.2</td></tr>
+<tr><td>坡屋面</td><td class="n">23</td><td>北</td><td class="n">1818.2</td><td class="n">1441.8</td></tr>
+</table>
+
+<p>朝南 23° 屋面年接收最高，2391.0 kWh/m²（晴空）；15° 缓坡只比最优倾角少 18.0 kWh/m²，差别很小；平屋面比最优倾角少 148.9 kWh/m²。东西向 23° 屋面比朝南少约一成，朝北 23° 屋面损失接近两成。实际建房时，屋面坡度首先由排水、结构与当地民居做法决定，光伏铺设再在既有屋面上择优朝向；不必为了理论最优倾角把屋面做陡。</p>
+
+<p>对照水平开阔参照：镇址水平晴空年值 2242.1 kWh/m²，校准 1778.0 kWh/m²；第四部全域校准面平均 1713.7 kWh/m²，镇址 1774.8 kWh/m²。屋面与水平值的差值，就是坡度和朝向带来的得失。</p>
+
+<h2 id="s3">三 · 冬夏得热差</h2>
+
+<figure>
+<img src="img/l2-dong-xia-zhaoshi.webp" alt="冬夏可照时数对照">
+<figcaption>图 3　1 月 15 日与 7 月 15 日当日可照时数对照（第四部图 2）。冬季昼短、太阳高度低，沟谷早晚易被山体遮挡；夏季昼长、位置高，大部分地块全天开阔。墙面冬夏得热差在图 3 的季节格局上叠加了朝向因素。</figcaption>
+</figure>
+
+<p>冬季取 12、1、2 三个月代表，夏季取 6、7、8 三个月代表，按当月天数加权积分。下表为晴空口径墙面辐射，校准口径可直接按 k=0.793 折算（冬/夏比不受折减影响）。</p>
+
+<table>
+<tr><th>墙面</th><th>冬季 kWh/m²</th><th>夏季 kWh/m²</th><th>冬/夏比</th><th>季节特征</th></tr>
+<tr><td>北 N</td><td class="n">103.7</td><td class="n">188.6</td><td class="n">0.55</td><td>夏多冬少，全年寡照</td></tr>
+<tr><td>东北 NE</td><td class="n">124.5</td><td class="n">300.6</td><td class="n">0.41</td><td>夏季晨光为主</td></tr>
+<tr><td>东 E</td><td class="n">246.5</td><td class="n">354.8</td><td class="n">0.69</td><td>夏略多于冬，晨光朝向</td></tr>
+<tr><td>东南 SE</td><td class="n">376.1</td><td class="n">284.8</td><td class="n">1.32</td><td>冬多于夏，晨暖朝向</td></tr>
+<tr><td>南 S</td><td class="n">460.0</td><td class="n">169.9</td><td class="n">2.71</td><td>冬多夏少，被动采暖主朝向</td></tr>
+<tr><td>西南 SW</td><td class="n">376.7</td><td class="n">280.3</td><td class="n">1.34</td><td>冬多于夏，午后暖向</td></tr>
+<tr><td>西 W</td><td class="n">247.0</td><td class="n">344.8</td><td class="n">0.72</td><td>夏多于冬，西晒朝向</td></tr>
+<tr><td>西北 NW</td><td class="n">124.6</td><td class="n">291.0</td><td class="n">0.43</td><td>夏季夕照为主</td></tr>
+</table>
+
+<p>南墙冬季得热 460.0 kWh/m²，是八面墙里冬季最高的，夏季只剩 169.9；这套"冬抓得到、夏抓得少"的季节结构，正是被动式采暖最想要的朝向。东南与西南冬季各收 376.1 与 376.7 kWh/m²，冬季午后与上午各有一段暖阳，作为辅助采暖朝向。东墙夏季 354.8 略高于冬季 246.5，西墙夏季 344.8 高于冬季 247.0，两面墙夏天都要防日晒；西墙午后气温高、日照叠加，西晒的闷热感比东墙晨晒更难受。北、东北、西北三面冬季得热都只有 100—125 kWh/m²，冬季基本不提供采暖收益。</p>
+
+<h2 id="s4">四 · 挑檐与遮阳深度</h2>
+
+<p>挑檐遮阳是纯几何问题。设出檐水平深度为 d，窗高为 h，太阳高度角为 α。光线从檐口落到墙面上的垂直阴影深度为 d·tan α；要让阴影盖住整扇窗，需要 d·tan α ≥ h，即出檐/窗高 d/h ≥ cot α。下面各表按这个公式计算，角度由太阳几何给出；只有太阳位于墙面前方（入射角余弦为正）时，挑檐才挡得到这面墙。</p>
+
+<h3>南墙：按正午高度角定挑檐</h3>
+
+<table>
+<tr><th>参考时刻</th><th>高度角 °</th><th>方位角 °</th><th>入射角余弦</th><th>d/h = cot α</th></tr>
+<tr><td>夏至正午</td><td class="n">87.7</td><td class="n">180.0</td><td class="n">0.039</td><td class="n">0.039</td></tr>
+<tr><td>春秋分正午</td><td class="n">63.9</td><td class="n">180.0</td><td class="n">0.440</td><td class="n">0.490</td></tr>
+<tr><td>冬至正午</td><td class="n">40.9</td><td class="n">180.0</td><td class="n">0.756</td><td class="n">1.156</td></tr>
+<tr><td>夏至 10:00</td><td class="n">44.9</td><td class="n">81.7</td><td class="n">−0.102</td><td class="n">墙面在背阳侧，不适用</td></tr>
+<tr><td>夏至 14:00</td><td class="n">80.5</td><td class="n">258.5</td><td class="n">0.033</td><td class="n">0.167</td></tr>
+</table>
+
+<p>本地纬度 25.69°N，夏至正午太阳高度角 87.7°，冬至正午 40.9°，春秋分正午 63.9°。按夏至正午临界条件，南墙 d/h 只需 0.039：一扇高 1.5 m 的窗，出檐 5.9 cm 即可在夏至正午挡住直射。同一挑檐到冬至正午，窗面上的阴影只占窗高的 3.4%，冬季正午阳光大部分可以进入窗口。换句话说，南墙不需要大挑檐就能做到"夏遮正午、冬晒进窗"；真正要留意的是夏至 14:00 那束高度 80.5°、偏西的阳光，此时 d/h 需要 0.167，可由檐口或遮阳篷补足。</p>
+
+<h3>东、西墙：低角度侧晒，挑檐无解</h3>
+
+<table>
+<tr><th>墙面 · 时刻</th><th>高度角 °</th><th>方位角 °</th><th>入射角余弦</th><th>所需 d/h</th></tr>
+<tr><td>东墙 · 夏至 09:00</td><td class="n">31.6</td><td class="n">77.2</td><td class="n">0.830</td><td class="n">1.626</td></tr>
+<tr><td>东墙 · 冬至 09:00</td><td class="n">10.9</td><td class="n">122.8</td><td class="n">0.826</td><td class="n">5.217</td></tr>
+<tr><td>西墙 · 夏至 15:00</td><td class="n">67.0</td><td class="n">269.8</td><td class="n">0.390</td><td class="n">0.424</td></tr>
+<tr><td>西墙 · 冬至 15:00</td><td class="n">34.9</td><td class="n">209.2</td><td class="n">0.400</td><td class="n">1.436</td></tr>
+<tr><td>北墙 · 夏至 09:00</td><td class="n">31.6</td><td class="n">77.2</td><td class="n">0.189</td><td class="n">1.626</td></tr>
+<tr><td>北墙 · 夏至 15:00</td><td class="n">67.0</td><td class="n">269.8</td><td class="n">−0.002</td><td class="n">墙面在背阳侧，不适用</td></tr>
+</table>
+
+<p>东墙夏至 09:00 太阳高度只有 31.6°，要靠水平挑檐盖住这面窗，d/h 达到 1.626；冬至 09:00 高度 10.9°，d/h 高达 5.217——出檐要挑出窗高的五倍以上，工程上不成立。西墙夏至 15:00 高度 67.0°，d/h 0.424 尚可由挑檐兼顾，但冬至 15:00 高度 34.9°，d/h 1.436 仍然偏大。结论：东、西向的低角度侧晒，水平挑檐解决不了，应改用垂直遮阳板、竖向百叶或外廊，遮阳构件沿墙面竖直方向布置，遮挡横向扫过来的低角度阳光。北墙夏季只有清晨与傍晚少量斜射，做一般外墙保温与窗密封即可，不必专设遮阳。</p>
+
+<div class="good">
+<b>可施工的取值。</b>南墙：出檐/窗高 0.039（按夏至正午），檐口适当出挑兼顾 14:00 偏西阳光；东、西墙：不做长挑檐，改用垂直遮阳板或百叶，板片朝向按上午东、下午西的入射方向布置。以上为几何临界值，实际构件还要结合窗深、窗台高度与当地风压复核。
+</div>
+
+<h2 id="s5">五 · 室外受光时数</h2>
+
+<figure>
+<img src="img/l3-richi-beidang.webp" alt="日出被山遮挡分钟数">
+<figcaption>图 4　逐月被山地遮挡分钟数与年均遮挡空间分布（第四部图 3）。受光时数统计同样扣除了地形地平线遮挡；镇址日均被挡 14.7 min，深沟西坡可达 189.5 min。</figcaption>
+</figure>
+
+<p>受光时数统计的是：太阳在地平线以上、未被山体遮挡、且位于该墙面前方（入射角余弦为正）的累计小时数。晴空一套由几何直接计数；校准一套将晴空时数乘以时数折算系数 0.7193（官方县站年日照 2719 h ÷ 模型年可照均值 3780 h），用来对照观测口径。</p>
+
+<table>
+<tr><th>墙面</th><th>年 · 晴空 h</th><th>年 · 校准 h</th><th>冬 · 晴空 h</th><th>冬 · 校准 h</th><th>夏 · 晴空 h</th><th>夏 · 校准 h</th></tr>
+<tr><td>北 N</td><td class="n">948.0</td><td class="n">681.9</td><td class="n">0.0</td><td class="n">0.0</td><td class="n">626.5</td><td class="n">450.6</td></tr>
+<tr><td>东北 NE</td><td class="n">1538.0</td><td class="n">1106.3</td><td class="n">223.5</td><td class="n">160.8</td><td class="n">551.5</td><td class="n">396.7</td></tr>
+<tr><td>东 E</td><td class="n">2098.5</td><td class="n">1509.5</td><td class="n">464.0</td><td class="n">333.8</td><td class="n">567.0</td><td class="n">407.8</td></tr>
+<tr><td>东南 SE</td><td class="n">2676.5</td><td class="n">1925.2</td><td class="n">706.0</td><td class="n">507.8</td><td class="n">613.5</td><td class="n">441.3</td></tr>
+<tr><td>南 S</td><td class="n">3220.5</td><td class="n">2316.5</td><td class="n">929.5</td><td class="n">668.6</td><td class="n">492.5</td><td class="n">354.3</td></tr>
+<tr><td>西南 SW</td><td class="n">2630.5</td><td class="n">1892.1</td><td class="n">706.0</td><td class="n">507.8</td><td class="n">567.5</td><td class="n">408.2</td></tr>
+<tr><td>西 W</td><td class="n">2070.0</td><td class="n">1489.0</td><td class="n">465.5</td><td class="n">334.8</td><td class="n">552.0</td><td class="n">397.1</td></tr>
+<tr><td>西北 NW</td><td class="n">1492.0</td><td class="n">1073.2</td><td class="n">223.5</td><td class="n">160.8</td><td class="n">505.5</td><td class="n">363.6</td></tr>
+<tr><td>水平面（参照）</td><td class="n">4168.5</td><td class="n">2998.4</td><td class="n">929.5</td><td class="n">668.6</td><td class="n">1119.0</td><td class="n">804.9</td></tr>
+</table>
+
+<p>南墙年受光 3220.5 h（晴空），冬季 929.5 h，是冬季受光最多的墙面；北墙冬季受光为 0——冬天太阳全程在南侧天空，北墙面朝反方向，入射角全年不为正。水平参照面年受光 4168.5 h，校准后 2998.4 h，与官方县站 2719 h 同属一个量级。</p>
+
+<div class="warn">
+<b>这些是室外平面受光时数，不是室内照度。</b>上表统计墙面或水平面上有多少小时太阳在前方且未被山体挡住，不含玻璃透射、窗玻璃反射、楼层遮挡与室内反射；不能换算成室内勒克斯，也不能直接当作采光系数。室内照度与采光达标属于本册 NOT RUN 范围。
+</div>
+
+<h2 id="s6">六 · 晾晒干燥能力</h2>
+
+<figure>
+<img src="img/l8-liangshai-zhengfa.webp" alt="逐月蒸散、可晒日数与湿度">
+<figcaption>图 5　逐月参考蒸散 ET0、可晒日数与平均相对湿度（第四部图 8）。本节在这些气候量上合成一个 0—100 的晾晒干燥相对指数，只用于比较月份之间的相对难易，不是实测蒸发量。</figcaption>
+</figure>
+
+<p>晾晒快慢由辐射、蒸散能力、气温、湿度与降水共同决定。定义月干燥指数：</p>
+
+<div class="box">
+<b>指数公式（经验指数，非实测蒸发模型）</b><br>
+I = 100 × (0.30·R + 0.30·E + 0.15·T − 0.20·H − 0.15·P)，截断到 0—100<br>
+R = 月辐射 ÷ 年内最大月辐射；E = 月 ET0 ÷ 年内最大月 ET0；T = (月最高均温 − 10) / 20，截断 0—1；H = (月均相对湿度 − 40) / 50，截断 0—1；P = 月降水 ÷ 231.66 mm，截断 0—1。<br>
+<span style="color:#6d5c4a">权重 0.30 / 0.30 / 0.15 / 0.20 / 0.15 为经验取值；相对干燥时长以指数最高的 4 月为基准：衣服 t = I_ref / I；一担玉米为散粒堆，内部水分扩散慢，取 2.6 倍系数，t_corn = 2.6·I_ref / I。</span>
+</div>
+
+<table>
+<tr><th>月</th><th>辐射 MJ/m²</th><th>ET0 mm</th><th>湿度 %</th><th>降水 mm</th><th>干燥指数</th><th>衣服相对时长</th><th>玉米相对时长</th><th>难度判断</th></tr>
+<tr><td>1</td><td class="n">470.6</td><td class="n">75.8</td><td class="n">61.3</td><td class="n">16.2</td><td class="n">34.0</td><td class="n">1.91</td><td class="n">4.96</td><td>难干，需通风/除湿辅助</td></tr>
+<tr><td>2</td><td class="n">512.2</td><td class="n">90.6</td><td class="n">54.6</td><td class="n">12.0</td><td class="n">43.9</td><td class="n">1.48</td><td class="n">3.84</td><td>难干，需通风/除湿辅助</td></tr>
+<tr><td>3</td><td class="n">651.4</td><td class="n">125.5</td><td class="n">50.6</td><td class="n">17.0</td><td class="n">61.6</td><td class="n">1.05</td><td class="n">2.74</td><td>易干</td></tr>
+<tr><td>4</td><td class="n">678.7</td><td class="n">136.6</td><td class="n">54.2</td><td class="n">31.1</td><td class="n">64.9</td><td class="n">1.00</td><td class="n">2.60</td><td>易干</td></tr>
+<tr><td>5</td><td class="n">661.2</td><td class="n">135.8</td><td class="n">63.1</td><td class="n">91.6</td><td class="n">57.4</td><td class="n">1.13</td><td class="n">2.94</td><td>可晒，需翻面/延长</td></tr>
+<tr><td>6</td><td class="n">579.5</td><td class="n">115.2</td><td class="n">76.0</td><td class="n">162.3</td><td class="n">39.7</td><td class="n">1.63</td><td class="n">4.25</td><td>难干，需通风/除湿辅助</td></tr>
+<tr><td>7</td><td class="n">524.4</td><td class="n">101.0</td><td class="n">83.7</td><td class="n">231.7</td><td class="n">25.6</td><td class="n">2.54</td><td class="n">6.59</td><td>干得慢，宜摊薄并加强通风</td></tr>
+<tr><td>8</td><td class="n">532.0</td><td class="n">101.0</td><td class="n">84.2</td><td class="n">221.4</td><td class="n">26.3</td><td class="n">2.47</td><td class="n">6.42</td><td>干得慢，宜摊薄并加强通风</td></tr>
+<tr><td>9</td><td class="n">480.3</td><td class="n">89.2</td><td class="n">82.7</td><td class="n">160.0</td><td class="n">25.2</td><td class="n">2.58</td><td class="n">6.70</td><td>干得慢，宜摊薄并加强通风</td></tr>
+<tr><td>10</td><td class="n">457.7</td><td class="n">81.8</td><td class="n">79.0</td><td class="n">79.1</td><td class="n">27.8</td><td class="n">2.33</td><td class="n">6.07</td><td>干得慢，宜摊薄并加强通风</td></tr>
+<tr><td>11</td><td class="n">429.0</td><td class="n">72.7</td><td class="n">70.5</td><td class="n">22.6</td><td class="n">29.5</td><td class="n">2.20</td><td class="n">5.72</td><td>干得慢，宜摊薄并加强通风</td></tr>
+<tr><td>12</td><td class="n">421.3</td><td class="n">67.9</td><td class="n">66.5</td><td class="n">9.4</td><td class="n">28.7</td><td class="n">2.26</td><td class="n">5.88</td><td>干得慢，宜摊薄并加强通风</td></tr>
+</table>
+
+<p>指数最高的是 4 月（64.9）与 3 月（61.6），辐射与蒸散都在高位、湿度适中；5 月次之。7—9 月指数落到 25.2—26.3，湿度 82.7%—84.2%、月降水 160 mm 以上，衣服相对干燥时长是 4 月的 2.5 倍上下，玉米达到 6.4—6.7 倍。11—12 月虽然雨少、可晒日不少，但辐射与蒸散偏低，指数只有 28.7—29.5，干燥速度慢于春季。</p>
+
+<div class="warn">
+<b>指数是相对比较，不是脱水时间。</b>干燥指数没有代入物料初始含水率、铺放厚度、风速与遮阴条件，系数为经验取值；"衣服 1.00、玉米 2.60"是同月份内的相对倍数，不能当成实际晾晒小时数。物料实测脱水速率需要称重记录，本册未做。
+</div>
+
+<h2 id="s7">七 · 屋顶光伏发电</h2>
+
+<figure>
+<img src="img/l1-nian-fushe.webp" alt="年总辐射空间分布">
+<figcaption>图 6　年总辐射晴空地形口径空间分布（第四部图 1）。光伏发电按校准口径年辐射折算：全域均值 1713.7 kWh/m²，镇址 1774.8 kWh/m²。</figcaption>
+</figure>
+
+<p>发电估算按标准口径：单位面积年发电量 = 坡面年辐射 × 组件效率 η × 系统效率 PR。取 η=0.20（20% 效率组件）、PR=0.80；1 kWp 装机在标准辐照 1 kW/m² 下对应组件面积 1/η = 5.0 m²，故每 kWp 年发电 = 单位面积发电量 × 5.0 m²。</p>
+
+<table>
+<tr><th>口径</th><th>年辐射 kWh/m²</th><th>kWh/m²·年</th><th>kWh/kWp·年</th></tr>
+<tr><td>全域校准面平均</td><td class="n">1713.7</td><td class="n">274.2</td><td class="n">1371.0</td></tr>
+<tr><td>镇址校准</td><td class="n">1774.8</td><td class="n">284.0</td><td class="n">1420.0</td></tr>
+</table>
+
+<p>对照第四部锚点：坝区朝南 23° 每 kWp 首年发电 1516.0 kWh，2000 m 坡地朝南 1373.9 kWh；东西向铺设比朝南少 10.8%。上表 1371.0—1420.0 kWh/kWp 用水平校准辐射折算，锚点 1516.0 用最佳倾角坡面接收量折算，两者口径不同，区间对照时只比量级。</p>
+
+<table>
+<tr><th>工况</th><th>折减系数</th><th>kWh/kWp·年</th></tr>
+<tr><td>地面光伏 · 朝南 23°（第四部锚点）</td><td class="n">1.00</td><td class="n">1516.0</td></tr>
+<tr><td>屋面朝南 · 通风/温升折减</td><td class="n">0.95</td><td class="n">1440.2</td></tr>
+<tr><td>BIPV 一体化 · 温升/遮挡/匹配折减</td><td class="n">0.90</td><td class="n">1364.4</td></tr>
+<tr><td>屋面东西向布置 · 朝向损失 10.8%</td><td class="n">0.892</td><td class="n">1352.3</td></tr>
+</table>
+
+<p>屋面工况的 0.95 与 0.90 折减为工程经验假设：贴屋面安装通风条件差、组件温升偏高，BIPV 一体化还要计入接缝遮挡与组件匹配损失。这些系数未计入组件逐年衰减、清洗损失、逆变效率分级与局部遮挡返工；实际发电量以并网计量为准。</p>
+
+<h2 id="s8">八 · 被动式设计六条结论</h2>
+
+<ol>
+<li><b>朝向：主要房间朝南或东南，避开正西。</b>南墙校准年接收 1027.0 kWh/m²，冬季得热 364.8 kWh/m²，冬/夏比 2.71；东南墙 1079.6、冬季 298.2，可作为辅助朝向。西墙夏季 273.4 kWh/m²（校准），午后西晒，厨房、储藏间可放西侧，卧室尽量不正西。</li>
+<li><b>挑檐：南墙短挑檐即可，东西不靠挑檐。</b>南墙按夏至正午 87.7° 取 d/h=0.039，冬至正午窗上阴影仅占窗高 3.4%，冬阳可进；东墙夏至 09:00 需 d/h=1.626、冬至 09:00 需 5.217，水平挑檐不成立，东、西墙改用垂直遮阳板或百叶。</li>
+<li><b>蓄热：南向得热需要重质蓄热体承接。</b>南墙冬季晴空得热 460.0 kWh/m²，白天进入的热量若无蓄热体储存，夜间会迅速散掉；墙体、地面宜保留足够热惯量。围护结构传热系数与蓄热体实际热工本册未计算，需另行热工验算。</li>
+<li><b>通风：穿堂风沿夏季主导风向组织。</b>夏季主导风偏东南，房间与院落留有贯通的通风路径；干燥季节可借风加速物料脱水，闷热季靠通风降低体感温度。通风换气次数与室内风环境本册未算。</li>
+<li><b>防潮：仓储与居住按 7—9 月高湿季设防。</b>7、8、9 月相对湿度 83.7%、84.2%、82.7%，干燥指数 25.6、26.3、25.2；粮食、饲料与衣物仓储要预留通风与除湿条件，不能按全年平均湿度设计。</li>
+<li><b>遮阳：夏季遮阳优先解决东西侧晒，其次午后偏西阳光。</b>南墙夏季墙面接收最少（晴空 169.9 kWh/m²），遮阳压力小；东、西墙面夏季各收 354.8、344.8 kWh/m²，是夏季日晒的主要来源，以垂直遮阳与可调节百叶应对。</li>
+</ol>
+
+<h2 id="s9">口径与不确定</h2>
+
+<table>
+<tr><th>项目</th><th>口径</th><th>不确定度 / 边界</th></tr>
+<tr><td>墙面/坡面辐射</td><td class="n">镇址像素 (153, 314)；12 个代表日、半小时步长、按当月天数加权；直射按太阳几何余弦投影，散射各向同性，地面反射 0.20</td><td>未含气溶胶、水汽与季节反照率变化；各向同性散射低估晴天前向散射；地块级判断需回到高分辨率地形</td></tr>
+<tr><td>校准折减 k</td><td class="n">k=0.793（ERA5 年短波 ÷ 模型镇址水平开阔年值）；校准值 = 晴空值 × k</td><td>ERA5 为 9 km 格点面平均，含云平滑；逐月 k 在 0.63—0.95，全年套 0.793 会误差月尺度结果</td></tr>
+<tr><td>受光时数</td><td class="n">晴空时数由几何计数（太阳在地平线以上、未被地形遮挡、位于墙面前方）；校准时数 = 晴空 × 0.7193</td><td>0.7193 为官方县站 2719 h 与模型均值 3780 h 的比值，非本地实测日照序列；不含云遮时数</td></tr>
+<tr><td>挑檐比值</td><td class="n">d/h = cot α，阴影垂深 = d·tan α；角度由太阳几何计算</td><td>临界几何值，未计窗深、窗台高度、构件厚度与风压；实际构件需结合详图复核</td></tr>
+<tr><td>干燥指数</td><td class="n">辐射、ET0、气温正向加权，湿度、降水反向加权；权重 0.30/0.30/0.15/0.20/0.15，玉米倍数 2.6</td><td>经验合成指数，非实测蒸发或脱水模型；不含物料初始含水率、铺放厚度与风速</td></tr>
+<tr><td>光伏发电</td><td class="n">年辐射 × η=0.20 × PR=0.80；1 kWp 对应 5.0 m² 组件；屋面/BIPV 折减 0.95/0.90 为经验假设</td><td>未计组件衰减、清洗、遮挡返工与逆变分级；实际以并网计量为准</td></tr>
+<tr><td>网格与地形</td><td class="n">40 m 网格（460×433，像元 43.06 m），地平线方位步长 2°、视线 71 步</td><td>40 m 平滑掉局部陡坎与小片阴坡；林冠、建筑与远处林冠未计入遮挡</td></tr>
+</table>
+
+<h2 id="s10">NOT RUN</h2>
+
+<p>本册明确区分三类：哪些是几何计算结果，哪些用了经验系数，哪些完全没有计算。</p>
+
+<h3>由几何计算得出（可由脚本复算）</h3>
+<ul>
+<li>八向垂直面年辐射、冬季/夏季辐射与冬夏比；屋面各倾角与朝向年辐射。</li>
+<li>太阳高度角、方位角（冬至 40.9°、夏至 87.7°、春秋分 63.9° 正午及各代表时刻）。</li>
+<li>挑檐/窗高比值与对应高度角；墙面与水平面受光时数（晴空一套）。</li>
+<li>光伏发电中由坡面辐射 × 效率 × PR 的折算部分；最佳倾角 23° 沿用第四部搜索结果。</li>
+</ul>
+
+<h3>使用了经验系数（非几何推导，需标注来源与假设）</h3>
+<ul>
+<li>辐射校准折减 k=0.793；时数折算系数 0.7193；系统效率 PR=0.80；组件效率 20%。</li>
+<li>地面反射率 0.20；水平散射比例 0.14×0.85；大气透射 τ=0.75^(AM^0.678)。</li>
+<li>干燥指数五项权重与玉米 2.6 倍干燥系数；屋面 0.95、BIPV 0.90 的折减系数。</li>
+</ul>
+
+<h3>完全没算（NOT RUN，不给出推断值）</h3>
+<ul>
+<li>室内实测温度、冬季室温与室温日变化；围护结构传热系数（U 值）与热工验算。</li>
+<li>通风换气次数、室内风环境与穿堂风效率；玻璃性能（太阳得热系数 g 值、玻璃 U 值）。</li>
+<li>人体舒适度实测与热舒适评价；室内照度、采光系数与室内勒克斯水平。</li>
+<li>建筑蓄热体实际蓄热与放热过程；构件结露、防潮层实际效果；噪声与室内声环境。</li>
+<li>本地实测辐射与日照原始序列、坡面实测辐射、不同下垫面反射率观测。</li>
+</ul>
+
+<h2 id="s11">反驳位</h2>
+<table>
+<tr><th>主张</th><th>反对方可能怎么说</th><th>适用边界</th><th>什么证据能推翻</th></tr>
+<tr><td>南墙校准年接收 1027.0 kWh/m²，为被动采暖主朝向</td><td>"东南墙年总量比南墙还高，应该朝东南"</td><td>垂直墙面模型，镇址像素，各向同性散射；年总量上 SE/SW 略高，但冬/夏比只有 1.32，不如南墙 2.71</td><td>南、东南墙面辐射仪四季同步记录，南墙冬季得热不占优且夏季超热</td></tr>
+<tr><td>最佳朝南倾角 23°</td><td>"屋顶装平一点，或者做更陡都行"</td><td>年接收最大角度，晴空口径，未含积雪、清洗与组件衰减</td><td>同一场地不同倾角组件全年并网发电量，23° 非最优且偏差显著</td></tr>
+<tr><td>7—9 月不宜靠室外晾晒</td><td>"搭个晒棚、摊薄一点照样能晒"</td><td>干燥指数为经验合成，非实测蒸发；只反映辐射、湿度、降水的综合相对水平</td><td>本地逐月称重晾晒记录，雨季物料脱水速率与春季同档</td></tr>
+<tr><td>本口径光伏 1371.0—1420.0 kWh/kWp·年，锚点 1516.0</td><td>"实际并网发不到这个数"</td><td>未计组件衰减、清洗、遮挡返工与逆变分级；折减系数为经验假设</td><td>并网计量全年数据，实发低于估算区间下限 10% 以上且可排除运维因素</td></tr>
+<tr><td>东、西墙低角度侧晒不能靠长挑檐解决</td><td>"出檐挑长一点，遮阳不就够了"</td><td>水平挑檐对低角度光线的几何临界 d/h 达 1.626—5.217，构件尺度不成立</td><td>长挑檐实测夏季东/西墙面太阳辐射显著下降，且冬季未过度遮阴</td></tr>
+<tr><td>北墙冬季基本不提供采暖收益</td><td>"北墙冬天也有太阳晒到"</td><td>模型为镇址开阔地形；冬季太阳全程在南侧天空，北墙入射角不为正</td><td>北墙冬季逐时辐射记录存在稳定直射，且地形或朝向条件与模型不符</td></tr>
+</table>
+
+<div class="foot">
+数据：Open-Meteo Archive（ERA5/ERA5-Land，1996—2025 逐日短波、降水、湿度、气温、ET0）；地形晴空模型自写（太阳位置、DEM 地平线、墙面/坡面接收）；高程底图 terrarium z14；地名与水系来自 OpenStreetMap，ODbL 协议<br>
+复算：脚本 <code>C:\tmp\geo\vol10_calc.py</code>，结果 <code>C:\tmp\geo\vol10\facts10.json</code>（Python 3.13 + numpy），2026-12-26 生成；引用的网格与缓存只读取自 <code>C:\tmp\geo\vol4\</code><br>
+第四部《光与热》：<a href="04-光与热.html">04-光与热.html</a>　｜　附册《气候手册》：<a href="08-气候手册.html">08-气候手册.html</a>　｜　总目录：<a href="index.html">index.html</a>
+</div>
+</div>
+</body>
+</html>

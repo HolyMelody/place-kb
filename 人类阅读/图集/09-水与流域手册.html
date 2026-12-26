@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>水与流域手册 · 宾居地形图集 · 附册</title>
+<style>
+:root{--bg:#faf8f4;--ink:#2b231d;--dim:#6d5c4a;--rule:#e3dccf;--accent:#8a5a3b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font-family:"Noto Serif SC","Songti SC",Georgia,"Microsoft YaHei",serif;
+ font-size:17px;line-height:1.95}
+.wrap{max-width:820px;margin:0 auto;padding:56px 24px 96px}
+.kicker{font-size:12.5px;letter-spacing:.22em;color:var(--dim);margin-bottom:18px}
+h1{font-size:29px;margin:0 0 14px;line-height:1.45}
+.lede{color:var(--dim);margin:0 0 32px}
+h2{font-size:19.5px;margin:52px 0 14px;padding-top:20px;border-top:1px solid var(--rule)}
+h3{font-size:16.5px;margin:26px 0 6px}
+p{margin:0 0 14px}
+figure{margin:22px 0 26px}
+figure img{width:100%;display:block;border:1px solid var(--rule);background:#fff}
+figcaption{font-size:13px;color:var(--dim);line-height:1.75;margin-top:8px}
+.box{border:1px solid var(--rule);background:#fffdf9;border-radius:4px;padding:16px 18px;margin:18px 0;font-size:15.5px;line-height:1.85}
+.box b{color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:14.2px;margin:16px 0;line-height:1.65}
+th,td{border:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f3ede3;font-weight:600}
+td.n{font-family:"Consolas",monospace;font-size:13px;white-space:nowrap}
+.warn{border-left:3px solid #b4573f;background:#fdf4ee;padding:14px 16px;margin:18px 0;font-size:15.5px}
+.good{border-left:3px solid #3f7d5c;background:#f1f7f2;padding:14px 16px;margin:18px 0;font-size:15.5px}
+ul,ol{padding-left:22px;margin:0 0 14px}
+li{margin:5px 0}
+dl{margin:0}
+dt{font-weight:600;margin-top:16px}
+dd{margin:4px 0 0 0;color:#3a2f26}
+.foot{margin-top:60px;padding-top:18px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--dim)}
+.toc{border:1px solid var(--rule);background:#fffdf9;border-radius:4px;padding:16px 20px;font-size:15px;line-height:1.9}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px dotted #cdb9a5}
+.q{font-weight:600;color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="kicker">宾居 · 地形图集 · 附册</div>
+<h1>水与流域手册：水落地以后去哪，谁先淹</h1>
+<p class="lede">第三部回答"这块地的水从哪里来、往哪里走"，这一册回答三个按时间排的问题：一场雨从沟口出发，走的第几公里最急；到坝子以后，先停在哪个角；镇上十个村子，哪一个先见水。全部数字取第三部的 30 m 流域缓存重算，不重跑全量。</p>
+
+<div class="toc">
+<b>目录</b><br>
+<a href="#h1">一 · 流域账：五个数各意味着什么</a>　<a href="#h2">二 · 洪水路径：从河源到出口的次序</a>　<a href="#h3">三 · 十个村子谁先见水</a>　<a href="#h4">四 · 内涝：坝子的哪个角先停水</a>　<a href="#h5">五 · 水利设施与水源账</a>　<a href="#h6">六 · 十二个月的水历</a>　<a href="#h7">七 · 十问速查</a>　<a href="#h8">八 · 十个常见误读</a>　<a href="#h9">九 · 口径与没做的</a>
+</div>
+
+<h2 id="h1">一 · 流域账：五个数各意味着什么</h2>
+
+<p>先说结论：<b>宾居这条水系的账，大部分不在宾居镇里。</b>流域面积 435.58 km²，镇域面积 158.23 km²，前者是后者的 2.75 倍。也就是说，从山上冲到坝子的水，三分之二以上是从别人的地界上汇过来的，镇内能管的部分不到四成。这一条决定了后面所有判断的性质：这不是一个"把自家门口管好就行"的水问题。</p>
+
+<p>其余四个数这样读：</p>
+
+<table>
+<tr><th>数</th><th>值</th><th>意味着什么</th></tr>
+<tr><td>流域面积</td><td class="n">435.58 km²</td><td>流域的 <b>下限</b>：北缘出了 30 m 计算域，实际集水面积更大。所有产流、汇流、洪量的估算都偏小，不偏大。</td></tr>
+<tr><td>出口高程</td><td class="n">1476 m</td><td>全流域只有一个出水口（100.5762, 25.7299）。水不分散，最后都从这一点走。</td></tr>
+<tr><td>流域最低点</td><td class="n">1475 m</td><td>位置就在出口旁 200 m 内。锅底和锅沿的出水口是同一个地方，没有第二处低洼可分流。</td></tr>
+<tr><td>干流长度</td><td class="n">39.90 km</td><td>从河源 2442 m 到出口 1476 m。水走完全程要跨 39.9 km 的沟道，不是"一下山就到"。</td></tr>
+<tr><td>总落差</td><td class="n">966 m</td><td>端到端平均 24.2‰，即每公里掉 24 m。这个数字本身没意义，有意义的是它并不均匀。</td></tr>
+</table>
+
+<p>不均匀到什么程度？把 39.90 km 按 5 km 切段，逐段算端到端比降：</p>
+
+<table>
+<tr><th>河段（自河源算）</th><th>起点高程 m</th><th>终点高程 m</th><th>落差 m</th><th>比降 ‰</th></tr>
+<tr><td>0—5 km</td><td class="n">2442</td><td class="n">2070</td><td class="n">372</td><td class="n">74.5</td></tr>
+<tr><td>5—10 km</td><td class="n">2061</td><td class="n">1983</td><td class="n">78</td><td class="n">15.8</td></tr>
+<tr><td>10—15 km</td><td class="n">1989</td><td class="n">1832</td><td class="n">157</td><td class="n">31.7</td></tr>
+<tr><td>15—20 km</td><td class="n">1832</td><td class="n">1771</td><td class="n">61</td><td class="n">12.3</td></tr>
+<tr><td>20—25 km</td><td class="n">1773</td><td class="n">1647</td><td class="n">126</td><td class="n">25.4</td></tr>
+<tr><td>25—30 km</td><td class="n">1643</td><td class="n">1558</td><td class="n">85</td><td class="n">17.2</td></tr>
+<tr><td>30—35 km</td><td class="n">1558</td><td class="n">1507</td><td class="n">51</td><td class="n">10.3</td></tr>
+<tr><td>35—39.9 km</td><td class="n">1505</td><td class="n">1476</td><td class="n">29</td><td class="n">5.9</td></tr>
+</table>
+
+<figure>
+<img src="img/w5-zongpoumian.webp" alt="干流纵剖面">
+<figcaption>图 1　干流纵剖面（第三部图 5）。主链 948 个栅格节点、链长 39.90 km，坝区段与山区段按 350 m 落差划界分段，比降为端到端平均，不是断面实测。</figcaption>
+</figure>
+
+<p>三段话读完这张表：</p>
+
+<p><b>第一段最急。</b>头 5 km 掉了 372 m，74.5‰，相当于每一百米水平距离降 7.5 米。这一段是山脊到山腰的陡沟，水到这里是"冲"下来的，泥沙也主要在这里起动。</p>
+
+<p><b>中段忽急忽缓。</b>5—10 km 15.8‰、10—15 km 31.7‰、15—20 km 又掉回 12.3‰。这种节奏说明干流在穿越几块山间缓台：台面上水摊开、下切弱，容易积沙与临时滞水；台缘跌水处则是冲刷点。</p>
+
+<p><b>最后 5 km 最缓。</b>5.9‰，是全程最平的一段，也是洪水真正"摊开"的地方。坝区段（后 24.12 km，350 m）平均 14.5‰，山区段（前 15.78 km，616 m）平均 39.0‰——<b>山上比坝子急 2.7 倍</b>。这就是洪水在坝区成灾的物理原因：水带着山上的势能下来，到了 5.9‰ 的平地，流速一慢，搬运能力掉下来，水就必然横向铺开，因为它没有别的去处。</p>
+
+<div class="warn">
+<b>一处更正，必须写下来。</b>第三部页面把坝区段、山区段比降写成 <b>1.5‰ 与 2.42‰</b>，那是把脚本里的百分数字段直接印成了千分数。按端到端重算，正确值是 <b>坝区段 14.5‰、山区段 39.0‰</b>（第三部的 2.42 其实是全干流平均值 24.2‰ 除以十）。方向与结论不变——山区比坝区陡——但量级差了十倍，做渠道或洪演算时不能引用旧值。
+</div>
+
+<p>还有一个数值得单独说：<b>面积高程积分 HI = 0.381</b>。它衡量"流域的土是被切掉了还是还堆着"：HI 接近 1 说明流域像一块高原、还没切下去；接近 0 说明已经切得只剩少量高地。0.381 落在戴维斯侵蚀循环的"老年期"一档——山已经被沟切碎，坡面物质随时可以下来。配合 39.0‰ 的山区比降，泥沙来源不缺水动力。</p>
+
+<div class="good">
+<b>这条能干什么。</b>要判断"这场雨会不会成洪"，看三个数就够：流域 435.58 km²（产流量）、山区段 39.0‰（来水急）、末端 5.9‰（走得慢）。急来慢走，中间没有大水库拦，洪水在坝区必然摊开。反过来，要判断"坝区排水够不够"，只需要看末端 5.9‰ 那 4.9 km——那是唯一能出水的地方。
+</div>
+
+<h2 id="h2">二 · 洪水路径：从河源到出口的次序</h2>
+
+<p>第三部把流域切成 90 个面积 ≥2 km² 的子流域。这一册做了一件第三部没做的事：<b>把每个子流域的出口放到河网上跑最短路，算出"它的水到总出口还要走几公里"</b>，用这个长度替代"远近"的主观判断。</p>
+
+<figure>
+<img src="img/w7-zi-liuyu.webp" alt="子流域">
+<figcaption>图 2　90 个 ≥2 km² 子流域（第三部图 7）。前 12 名上色编号。子流域边界由 D8 流向在河网节点处切分，边界位置受 30 m 栅格限制，不代表实测分水线。</figcaption>
+</figure>
+
+<h3>按面积排的前十条沟</h3>
+
+<table>
+<tr><th>子流域</th><th>面积 km²</th><th>平均坡度 °</th><th>汇入处高程 m</th><th>到出口流程 km</th><th>总落差 m</th><th>平均比降 ‰</th></tr>
+<tr><td>#10</td><td class="n">11.03</td><td class="n">14.3</td><td class="n">1861</td><td class="n">26.55</td><td class="n">386</td><td class="n">14.5</td></tr>
+<tr><td>#53</td><td class="n">10.14</td><td class="n">22.7</td><td class="n">1591</td><td class="n">11.63</td><td class="n">116</td><td class="n">10.0</td></tr>
+<tr><td>#37</td><td class="n">9.93</td><td class="n">18.4</td><td class="n">1632</td><td class="n">14.47</td><td class="n">157</td><td class="n">10.8</td></tr>
+<tr><td>#89</td><td class="n">9.73</td><td class="n">16.7</td><td class="n">2382</td><td class="n">21.80</td><td class="n">907</td><td class="n">41.6</td></tr>
+<tr><td>#78</td><td class="n">8.41</td><td class="n">18.2</td><td class="n">1982</td><td class="n">15.91</td><td class="n">507</td><td class="n">31.9</td></tr>
+<tr><td>#57</td><td class="n">8.14</td><td class="n">20.8</td><td class="n">2092</td><td class="n">23.58</td><td class="n">617</td><td class="n">26.2</td></tr>
+<tr><td>#9</td><td class="n">8.07</td><td class="n">13.3</td><td class="n">1998</td><td class="n">29.79</td><td class="n">523</td><td class="n">17.6</td></tr>
+<tr><td>#76</td><td class="n">7.92</td><td class="n">20.4</td><td class="n">1609</td><td class="n">12.02</td><td class="n">134</td><td class="n">11.1</td></tr>
+<tr><td>#80</td><td class="n">7.87</td><td class="n">24.5</td><td class="n">1677</td><td class="n">12.85</td><td class="n">202</td><td class="n">15.7</td></tr>
+<tr><td>#8</td><td class="n">7.76</td><td class="n">11.4</td><td class="n">1982</td><td class="n">29.84</td><td class="n">507</td><td class="n">17.0</td></tr>
+</table>
+
+<p>这张表最反直觉的一行是 #89：面积只排第四（9.73 km²），但从汇入点到出口要掉 <b>907 m</b>，平均 41.6‰——全流域最陡的大沟。水量不是最大，来得最快、带的石头最粗。坝区人记"哪条沟最先响"，记的常是这种沟。</p>
+
+<h3>最先到出口的八条沟</h3>
+
+<p>按"到出口流程长度"排，前八名是：</p>
+
+<table>
+<tr><th>名次</th><th>子流域</th><th>到出口流程 km</th><th>面积 km²</th><th>汇入处高程 m</th><th>位置</th></tr>
+<tr><td>1</td><td>#27</td><td class="n">1.08</td><td class="n">2.31</td><td class="n">1479</td><td>出口正西 100.5700, 25.7225</td></tr>
+<tr><td>2</td><td>#28</td><td class="n">1.21</td><td class="n">3.89</td><td class="n">1480</td><td>100.5714, 25.7206</td></tr>
+<tr><td>3</td><td>#29</td><td class="n">1.91</td><td class="n">4.11</td><td class="n">1488</td><td>100.5772, 25.7191</td></tr>
+<tr><td>4</td><td>#34</td><td class="n">2.71</td><td class="n">4.24</td><td class="n">1484</td><td>100.5707, 25.7110</td></tr>
+<tr><td>5</td><td>#36</td><td class="n">3.05</td><td class="n">5.85</td><td class="n">1483</td><td>100.5731, 25.7088</td></tr>
+<tr><td>6</td><td>#33</td><td class="n">3.46</td><td class="n">2.15</td><td class="n">1495</td><td>100.5525, 25.7113</td></tr>
+<tr><td>7</td><td>#35</td><td class="n">3.89</td><td class="n">3.77</td><td class="n">1499</td><td>100.5487, 25.7098</td></tr>
+<tr><td>8</td><td>#39</td><td class="n">3.94</td><td class="n">6.27</td><td class="n">1494</td><td>100.5580, 25.7076（近龙泉村委会 1.63 km）</td></tr>
+</table>
+
+<p>八条沟全部集中在 <b>经度 100.548—100.577、纬度 25.708—25.723</b> 这一小片，也就是<b>坝区东北角、出口上游 1—4 km</b>。它们面积都不大（2.15—6.27 km²），流程都短（1—4 km），但加起来约 <b>32.6 km²</b>，占流域的 7.5%，却全部挤在离出口不到 4 km 的范围里同时到达。</p>
+
+<div class="warn">
+<b>这是本册最重要的一条判断。</b>坝区的洪水不是"一条大河灌进来"，而是<b>东北角八条短沟几乎同时到</b>。短沟的汇流时间短（流程 1—4 km），峰值几乎不衰减；八条叠加，才是出口断面那个尖峰。这意味着：盯着"上游那条最长的沟"看洪峰是错的，真正决定坝子东北角淹不淹的，是这一圈本地短沟在 2 小时内同时降雨。
+</div>
+
+<h3>来的次序：先近、后远、最后是大家伙</h3>
+
+<p>把三类沟分开看，洪水到达的顺序是清楚的：</p>
+
+<ul>
+<li><b>头 1—2 小时：本地短沟。</b>上面那八条，流程 1—4 km，比降 10‰ 量级，落雨即成流。</li>
+<li><b>第 2—6 小时：中程支沟。</b>#53（11.63 km）、#76（12.02 km）、#80（12.85 km）、#37（14.47 km）、#78（15.91 km）。这些沟面积 8—10 km²，比降 10—32‰，是坝区洪水的主体。</li>
+<li><b>第 6 小时以后：远端大支流。</b>#10（26.55 km）、#9（29.79 km）、#8（29.84 km）、#57（23.58 km）。最远的 #8、#9 到出口 29.8 km，比降只有 17‰ 上下，走得慢，但面积大（各约 8 km²）。</li>
+</ul>
+
+<p>远端大沟来得晚，不等于来得小。河网最远流路 <b>38.20 km</b>，干流链长 39.90 km，差 1.7 km 是平面弯折所致。一条 30 km 的沟，比降只有 17‰，水量在 6—10 小时后到，正好接在本地短沟的退水段上，<b>把一次洪水拖成两次</b>——这就是"雨停了水还在涨"的机制。</p>
+
+<div class="good">
+<b>这条能干什么。</b>做汛期值守的班次安排时，前两小时守东北角（短沟叠加），6 小时后守出口断面（远端支流到达）。反过来，做工程选址时最该避开的不是"离大沟近"，而是"离这八条短沟的汇口近"——那些地方的水位抬升最快。
+</div>
+
+<h2 id="h3">三 · 十个村子谁先见水</h2>
+
+<p>这一节把十个点位（八个村与社区 + 沙中 + 干海子）放在同一套判据下打分。判据只有三条，都用栅格能算的量，不用印象：</p>
+
+<div class="box">
+<b>三条判据与打分（分越低越靠前）</b><br>
+① <b>上游汇流面积</b>（村点 400 m 窗口内最大汇流值）：≥100 km² 记 1 分，10—100 记 2 分，&lt;10 记 3 分。<br>
+② <b>到最近河网的距离</b>（河网取汇流 ≥1 km² 的格）：&lt;0.2 km 记 1 分，0.2—0.5 记 2 分，&gt;0.5 记 3 分。<br>
+③ <b>所在高程</b>：&lt;1560 m 记 1 分，1560—1700 记 2 分，&gt;1700 记 3 分。<br>
+三项合计 ≤4 判"先淹"，5—6 判"次之"，≥7 判"安全"。
+</div>
+
+<table>
+<tr><th>点位</th><th>高程 m</th><th>坡度 °</th><th>距河网 km</th><th>上游汇流 km²</th><th>① / ② / ③</th><th>合计</th><th>判</th></tr>
+<tr><td>杨官村委会</td><td class="n">1538</td><td class="n">1.6</td><td class="n">0.03</td><td class="n">211.0</td><td class="n">1/1/1</td><td class="n">3</td><td><b>先淹</b></td></tr>
+<tr><td>石马村委会</td><td class="n">1518</td><td class="n">2.1</td><td class="n">0.17</td><td class="n">227.4</td><td class="n">1/1/1</td><td class="n">3</td><td><b>先淹</b></td></tr>
+<tr><td>宾居社区</td><td class="n">1532</td><td class="n">1.7</td><td class="n">0.05</td><td class="n">35.4</td><td class="n">2/1/1</td><td class="n">4</td><td><b>先淹</b></td></tr>
+<tr><td>清河社区</td><td class="n">1512</td><td class="n">1.5</td><td class="n">0.42</td><td class="n">49.3</td><td class="n">2/2/1</td><td class="n">5</td><td>次之</td></tr>
+<tr><td>龙泉村委会</td><td class="n">1520</td><td class="n">3.3</td><td class="n">0.03</td><td class="n">1.4</td><td class="n">3/1/1</td><td class="n">5</td><td>次之</td></tr>
+<tr><td>毗村（完小）</td><td class="n">1640</td><td class="n">6.9</td><td class="n">0.24</td><td class="n">172.2</td><td class="n">1/2/2</td><td class="n">5</td><td>次之</td></tr>
+<tr><td>沙中村</td><td class="n">1669</td><td class="n">6.9</td><td class="n">0.22</td><td class="n">160.1</td><td class="n">1/2/2</td><td class="n">5</td><td>次之</td></tr>
+<tr><td>龙口村委会</td><td class="n">1629</td><td class="n">5.8</td><td class="n">0.42</td><td class="n">0.9</td><td class="n">3/2/2</td><td class="n">7</td><td>安全</td></tr>
+<tr><td>干海子</td><td class="n">1693</td><td class="n">7.2</td><td class="n">0.37</td><td class="n">1.3</td><td class="n">3/2/2</td><td class="n">7</td><td>安全</td></tr>
+<tr><td>乌龙坝村委会</td><td class="n">2603</td><td class="n">5.9</td><td class="n">0.31</td><td class="n">6.6</td><td class="n">3/2/3</td><td class="n">8</td><td>安全</td></tr>
+</table>
+
+<p>读这张表，四类情况一眼能分开：</p>
+
+<p><b>先淹的三个（杨官、石马、宾居社区）。</b>都坐在干流边上，高程 1518—1538 m，到河网不到 170 m。杨官与石马的上游汇流 211.0 与 227.4 km²——<b>门口那条沟背着半个流域的水</b>。宾居社区上游汇流只有 35.4 km²，但它是集镇、硬化比例最高、离河 50 m，机制不同：前两个是过境洪水，它是本地积水排不掉。</p>
+
+<p><b>次之的四个（清河、龙泉、毗村、沙中）。</b>清河与龙泉在坝区，高程 1512—1520 m，但门口沟小（1.4—49.3 km²），属"地低水不大"。毗村与沙中相反：1640—1669 m 的半山台地，上游汇流却有 160—172 km²，属"地高水大"，靠的是离沟只有 0.22—0.24 km。两类都要再看一场雨才定。</p>
+
+<p><b>安全的三个（龙口、干海子、乌龙坝）。</b>龙口 1629 m、干海子 1693 m，都离开了主汇流带（上游汇流 0.9—1.3 km²，只有坡面来水），乌龙坝 2603 m 在山上。但"安全"只指洪水，不指别的：乌龙坝 400 m 窗口内低洼地占比 13.6%，是村内自己的洼地积水（见第四节），跟流域洪水是两回事。</p>
+
+<div class="warn">
+<b>别读错三条。</b>① 这是"地形上水会先到"，不是"必然淹进屋子"。房子的台基抬高 0.5 m、门口有一道 0.3 m 的坎、沟渠通畅，都能改变结果，而这三样都不在模型里。② 村点取的是村委会或村庄质心（±50 m），村子本身沿沟展开可能有 1 km，村头村尾能差一档。③ 分值法只是把三个已算的量压成可排序的数，权重等权，未做洪水演算——不是淹没概率。
+</div>
+
+<h2 id="h4">四 · 内涝：坝子的哪个角先停水</h2>
+
+<p>第三部给每一格 30 m 栅格标了水风险等级，判据写在元信息里，可以直接查：3 级＝坡 &lt;3° 且汇流 ≥5 km²（近河漫滩、沟口）；2 级＝（坡 &lt;5° 且汇流 ≥1 km²）或（填洼 &gt;0.3 m 且坡 &lt;5°）；1 级＝坡 &lt;10° 且汇流 ≥0.25 km²。</p>
+
+<p>按这套判据，流域内 ≥2 级共 <b>12.90 km²，占流域 3.0%</b>（2 级 10.25 + 3 级 2.65）。把它们连成片，面积 ≥0.1 km² 的有 6 片，合计 6.12 km²：</p>
+
+<table>
+<tr><th>片</th><th>面积 km²</th><th>平均高程 m</th><th>最低高程 m</th><th>平均坡度 °</th><th>距河网 km</th><th>位置与最近村</th></tr>
+<tr><td>1</td><td class="n">3.74</td><td class="n">1985</td><td class="n">1974</td><td class="n">2.0</td><td class="n">0.21</td><td>流域西北角 100.3304, 25.7810；最近村 15 km（桑园河上游，不在本镇）</td></tr>
+<tr><td>2</td><td class="n">1.19</td><td class="n">1486</td><td class="n">1479</td><td class="n">1.2</td><td class="n">0.08</td><td>坝区东北 100.5750, 25.7080；清河社区 3.17 km</td></tr>
+<tr><td>3</td><td class="n">0.38</td><td class="n">1483</td><td class="n">1475</td><td class="n">1.2</td><td class="n">0.05</td><td>坝区东北 100.5666, 25.7206；龙泉村委会 2.45 km</td></tr>
+<tr><td>4</td><td class="n">0.36</td><td class="n">2571</td><td class="n">2566</td><td class="n">2.3</td><td class="n">0.11</td><td>乌龙坝村旁 100.4473, 25.6445；村点 0.72 km</td></tr>
+<tr><td>5</td><td class="n">0.27</td><td class="n">2279</td><td class="n">2267</td><td class="n">3.1</td><td class="n">0.30</td><td>流域西北 100.3193, 25.7437；最近村 14 km</td></tr>
+<tr><td>6</td><td class="n">0.18</td><td class="n">1542</td><td class="n">1539</td><td class="n">1.4</td><td class="n">0.26</td><td>集镇西南 100.5049, 25.6907；杨官村委会 1.14 km</td></tr>
+</table>
+
+<p>分三档看：</p>
+
+<p><b>最大的一片不在本镇。</b>3.74 km² 那片在流域西北角 1985 m，属桑园河上游方向，离最近村 15 km。它提醒一件事：流域比镇域大 2.75 倍，上游低洼地也会滞水，滞不住就往下泄。列出来是为了不误当成本镇内涝点。</p>
+
+<p><b>坝区内真正的两片都在东北角。</b>1.19 km²（平均 1486 m、坡 1.2°）与 0.38 km²（平均 1483 m、最低 1475 m）——后者就是全流域最低点所在。两片都在出口上游 1—3 km，正是第二节里那八条短沟汇入的地带。<b>先停水的地方，和先来水的地方，是同一处。</b>这不是巧合：汇流到了平地，速度掉到 5.9‰，水只能就地铺开。</p>
+
+<p><b>真正的"锅底"很小。</b>坝区内高程 &lt;1480 m 只有 <b>0.23 km²</b>，&lt;1500 m 9.04 km²，&lt;1520 m 22.28 km²。所以"坝区要淹掉一大片"要打折：<b>积水最深的是那 0.23 km²</b>，再往上是 9 km² 的浅水风险带。坝区（&lt;1700 m 且坡 &lt;5°）共 60.54 km²，高风险只占一角。</p>
+
+<figure>
+<img src="img/w9-baoyu-shuizhang.webp" alt="暴雨产流账">
+<figcaption>图 3　84.8 mm 场次暴雨的产流账（第三部图 9）。径流系数取 0.3 / 0.5 / 0.7 三档假设值，不是实测；下图为面积前 10 子流域按 R=0.5 分解。</figcaption>
+</figure>
+
+<h3>7—8 月的 23 天雨日意味着什么</h3>
+
+<p>第二部的月气候表里，7 月雨日 23.2 天、8 月 23.7 天。这个数的含义经常被读错，要算清：</p>
+
+<ul>
+<li><b>23.2 / 31 = 74.8%</b> 的日子有雨。也就是说，7 月里三天有两天在下雨。</li>
+<li>但月降水 231.7 mm 摊到 23.2 个雨日，<b>平均每个雨日只有 10.0 mm</b>。多数日子是毛毛雨、阵雨，不是暴雨。</li>
+<li>真正危险的是少数几天：全年 ≥25 mm 的日子平均 5.9 天、≥50 mm 的只有 0.47 天（约两年一次）。2014-06-07 的 84.8 mm 是 30 年最大值。</li>
+<li>84.8 mm 落在 435.58 km² 上是 <b>3694 万 m³</b>；按 R=0.3 / 0.5 / 0.7 产流 1108 / 1847 / 2586 万 m³。这一场的水，相当于把坝区 60.54 km² 平均淹 0.3—0.43 m（R=0.5 时 0.31 m）——当然实际不会均铺，会先灌进那 0.23 km² 的锅底。</li>
+</ul>
+
+<p>排水方面只有一个可靠的地形结论：<b>全流域只有一个出水口，末端 5.9‰</b>。排水能力不由沟渠决定，而由"末端过水断面"决定——而断面数据本库没有。</p>
+
+<div class="warn">
+<b>NOT RUN：</b>坝区排水沟断面与坡度、涵洞与泵站、地下排水、土壤渗透率、县城方向的承泄水位。所以"某块田会不会淹三天"这类问题，本册答不了，只能答"水会先停在哪"。
+</div>
+
+<div class="box">
+<b>一处口径差异，先讲清。</b>第七部图 3 的图注写"内涝 9.2%"，那是把 30 m 风险格用"邻域取最大"重采样到 40 m 图幅后再数格子的结果——邻域最大会把 3 格宽的一条险带膨胀成 5 格，所以是<b>膨胀口径</b>。真实面积占比是 <b>3.0%</b>（12.90 km² / 435.58 km²）。两个数都对，但不能互相换算，也不能拿 9.2% 去乘面积。
+</div>
+
+<h2 id="h5">五 · 水利设施与水源账</h2>
+
+<p>这一节只摆已核实的数，并把不确定明写。宾居的水不是"靠天吃饭"，是三部分拼起来的：<b>降水 + 引洱入宾外调水 + 两座小（一）型水库</b>。</p>
+
+<table>
+<tr><th>设施</th><th>规模 / 数据</th><th>与宾居的关系</th></tr>
+<tr><td>乌龙坝水库</td><td class="n">小（一）型，总库容 327.8 万 m³</td><td>在镇内（2600 m 一带），以农田灌溉为主</td></tr>
+<tr><td>人池湖水库</td><td class="n">小（一）型，总库容 158.7 万 m³</td><td>宾居与州城集镇供水的主要水源；OSM 里对应"仁慈湖"，<b>名称对应暂定，待核</b></td></tr>
+<tr><td>引洱入宾</td><td class="n">1987 年动工，1994 年 4 月通水，引水里程 48.46 km</td><td>跨流域调水，宾居受益；年引水量两说并存：<b>5000 万 / 7300 万 m³</b>，未取得设计验收文件核定</td></tr>
+<tr><td>鲁地拉配套（滇中引水一期配套）</td><td class="n">管线经片角、力角、金牛、大营</td><td>不经过宾居镇驻地；公开资料未见本镇分水口，图上若出现过境渠线只能标"过境穿越"</td></tr>
+<tr><td>异水系水体</td><td class="n">小官村、游丰坝、品甸海、浑水海、中河</td><td>属祥云青海湖—中河（渔泡江）水系，<b>不是宾居水源</b>，不可标为调蓄</td></tr>
+</table>
+
+<p>把这几座库放进流域的尺度里，量级关系就清楚了：</p>
+
+<ul>
+<li>年度降水总量：1054.5 mm × 435.58 km² ≈ <b>4.59 亿 m³</b>（45,930 万 m³）。</li>
+<li>乌龙坝水库总库容 327.8 万 m³，等于年降水的 <b>0.7%</b>；两库合计 486.5 万 m³，等于 <b>1.06%</b>。</li>
+<li>但对比一场暴雨：84.8 mm 场次 R=0.5 产流 1847 万 m³，乌龙坝一座库的库容是它的 <b>17.7%</b>。<b>也就是说，一座水库拦不住一场大暴雨的零头。</b></li>
+<li>引洱入宾按 5000 万 m³ 计，等于流域年降水的 <b>10.9%</b>；按 7300 万 m³ 计 <b>15.9%</b>。这是水账里最大的一笔：比两库合计大一个数量级。</li>
+</ul>
+
+<div class="warn">
+<b>三个不确定必须同时写。</b>① 库容是<b>总库容</b>，不是可用蓄水量，更不是当前蓄水；死库容、汛限水位都不知道。② 引洱入宾的年引水量两说差 46%，本册只并列，不取中值。③ 库水到田间的分配比例、渠系走向与实际供水对象，公开资料未取得——本册只能说"哪座库归哪个方向用"，不能说"哪个村分多少水"。
+</div>
+
+<h2 id="h6">六 · 十二个月的水历</h2>
+
+<p>降水与蒸散并排、再按"该干什么"排一遍，就是年度水历。取 30 年均值（格点口径），差值为当月收支。</p>
+
+<table>
+<tr><th>月</th><th>降水 mm</th><th>ET0 mm</th><th>收支 mm</th><th>累计 mm</th><th>该干什么</th></tr>
+<tr><td>1 月</td><td class="n">16.2</td><td class="n">75.8</td><td class="n">−59.6</td><td class="n">−59.6</td><td>旱季最闲：查渠、修闸、清淤可在本月做；果园清园</td></tr>
+<tr><td>2 月</td><td class="n">12.0</td><td class="n">90.6</td><td class="n">−78.6</td><td class="n">−138.2</td><td>全年降水最少；蓄水靠库不放；春灌方案定下来</td></tr>
+<tr><td>3 月</td><td class="n">17.0</td><td class="n">125.5</td><td class="n">−108.5</td><td class="n">−246.7</td><td>最干月：渠道试水、提水设备检修；土壤开始明显失水</td></tr>
+<tr><td>4 月</td><td class="n">31.1</td><td class="n">136.6</td><td class="n">−105.5</td><td class="n">−352.2</td><td>蒸散全年最高；<b>汛前检查的关键月</b>：沟道清障、涵洞疏通</td></tr>
+<tr><td>5 月</td><td class="n">91.6</td><td class="n">135.8</td><td class="n">−44.2</td><td class="n">−396.4</td><td>雨季门槛；<b>累计亏缺最深（−396.4）</b>；水库开始按汛限腾库</td></tr>
+<tr><td>6 月</td><td class="n">162.3</td><td class="n">115.2</td><td class="n">+47.1</td><td class="n">−349.3</td><td>主汛开始；收支首次转正；短沟第一次叠加风险</td></tr>
+<tr><td>7 月</td><td class="n">231.7</td><td class="n">101.0</td><td class="n">+130.7</td><td class="n">−218.6</td><td>最湿、雨日 23.2 天；<b>内涝与坡面冲刷高发</b>；排沟要通</td></tr>
+<tr><td>8 月</td><td class="n">221.4</td><td class="n">101.0</td><td class="n">+120.4</td><td class="n">−98.2</td><td>与 7 月同型；<b>水库蓄水的窗口</b>：拦尾水、蓄洪水</td></tr>
+<tr><td>9 月</td><td class="n">160.0</td><td class="n">89.2</td><td class="n">+70.8</td><td class="n">−27.4</td><td>雨季尾声；<b>蓄水最后一班车</b>；秋收要看连阴雨</td></tr>
+<tr><td>10 月</td><td class="n">79.1</td><td class="n">81.8</td><td class="n">−2.7</td><td class="n">−30.1</td><td>基本收支平衡；<b>汛后清淤、修复水毁</b>的最佳月</td></tr>
+<tr><td>11 月</td><td class="n">22.6</td><td class="n">72.7</td><td class="n">−50.1</td><td class="n">−80.2</td><td>干季开始；渠道冬修、库塘保水；冬灌准备</td></tr>
+<tr><td>12 月</td><td class="n">9.4</td><td class="n">67.9</td><td class="n">−58.5</td><td class="n">−138.7</td><td>全年降水最少；塘坝蓄满越冬；防火</td></tr>
+</table>
+
+<p>三段读法：</p>
+
+<p><b>亏缺最深在 5 月底，−396.4 mm。</b>3 月 −108.5、4 月 −105.5、5 月 −44.2，连亏三个月。这就是"雨季来了但土还是干的"的原因：6 月 162.3 mm 先补土壤，地表径流要等土湿透才有。</p>
+
+<p><b>6—9 月四个月把账拉回来 369 mm。</b>其中 7、8 两个月合计 251.1 mm 正差，是唯一能把亏缺补上甚至有余的窗口。水库蓄水、塘坝回蓄都应该卡在这两个月——尤其是 8 月，雨日 23.7 天但暴雨天数少，来水均匀，最适合拦蓄。</p>
+
+<p><b>年账收在 −138.7 mm。</b>这是格点口径（降水 1054.4、ET0 1193.1）。第二部页面给的是 −182 mm（降水 1055、ET0 1237），差 44 mm 出在 ET0 的取值上：1237 是坝区订正口径，1193 是格点月值求和。方向一致，都是净亏；引用时连口径一起写，不要混。</p>
+
+<div class="warn">
+<b>这张表不能当调度指令用。</b>它是 30 年平均的月账，不是任何一年的实际来水。真实调度要看当年 6—9 月的实际雨情、库水位与下游需求。表里的"该干什么"是按收支方向给的时序建议，不是规范条文。
+</div>
+
+<h2 id="h7">七 · 十问速查</h2>
+
+<dl>
+<dt class="q">1. 这个镇的流域到底多大？</dt>
+<dd>435.58 km²，是镇域的 2.75 倍，且是下限——北缘出了计算域，实际更大。上游三分之二不在本镇。</dd>
+
+<dt class="q">2. 水最后从哪里出去？</dt>
+<dd>只有一个口：100.5762, 25.7299，高程 1476 m。全流域最低点 1475 m 就在旁边 200 m 内。出口上游末端 5 km 比降只有 5.9‰。</dd>
+
+<dt class="q">3. 山上和坝子，水哪个更急？</dt>
+<dd>山区段 39.0‰、坝区段 14.5‰，差 2.7 倍。全干流端到端平均 24.2‰（39.90 km 掉 966 m）。</dd>
+
+<dt class="q">4. 一场暴雨会有多少水？</dt>
+<dd>2014-06-07 的 84.8 mm，落在 435.58 km² 上 3694 万 m³；按径流系数 0.3/0.5/0.7 产流 1108/1847/2586 万 m³。径流系数是假设档，非实测。</dd>
+
+<dt class="q">5. 洪水先到哪？</dt>
+<dd>坝区东北角。八条 2.15—6.27 km² 的短沟（出口上游 1—4 km）几乎同时到，合计 32.6 km²。不是"一条大河灌进来"。</dd>
+
+<dt class="q">6. 哪个村最先见水？</dt>
+<dd>按三条判据打分：杨官（3 分）、石马（3 分）、宾居社区（4 分）判"先淹"。杨官与石马门口那条沟背着 211—227 km² 的上游。</dd>
+
+<dt class="q">7. 坝子哪里积水最深？</dt>
+<dd>东北角、出口上游 1—3 km。两片低洼 1.19 km² 与 0.38 km²；真正的锅底（&lt;1480 m）只有 0.23 km²，&lt;1500 m 也才 9.04 km²。</dd>
+
+<dt class="q">8. 内涝面积到底占多少？</dt>
+<dd>流域内 ≥2 级 12.90 km²，占 3.0%。第七部图注的 9.2% 是"邻域取最大"重采样的膨胀口径，两者不能互相换算。</dd>
+
+<dt class="q">9. 靠水库能拦住洪水吗？</dt>
+<dd>拦不住。乌龙坝 327.8 万 m³、人池湖 158.7 万 m³，两库合计只占年降水 1.06%；单场 84.8 mm 暴雨 R=0.5 产流 1847 万 m³，一座库只顶 17.7%。调水大头是引洱入宾（5000—7300 万 m³/年）。</dd>
+
+<dt class="q">10. 什么时候最缺水、什么时候最该蓄？</dt>
+<dd>亏缺最深在 5 月底（累计 −396.4 mm）；6—9 月回补 369 mm，8 月来水最均匀、最适合拦蓄；10 月是汛后清淤的窗口。</dd>
+</dl>
+
+<h2 id="h8">八 · 十个常见误读</h2>
+
+<ol>
+<li><b>"水是从山上流下来的一条河。"</b>不是一条。90 个子流域，坝区东北角就有八条短沟同时到；坝子的洪水是叠加出来的，不是单条河的洪峰。</li>
+<li><b>"流域就是镇的边界。"</b>差 2.75 倍。流域 435.58 km²、镇域 158.23 km²，上游的水从别人地界来，本地管不了来水，只能管过水与滞水。</li>
+<li><b>"落差 967 m，平均比降就是每公里 24 m 到处一样。"</b>不是。同样的干流，头 5 km 是 74.5‰，最后 5 km 只有 5.9‰，中间还有 12.3‰ 与 31.7‰ 的交替。</li>
+<li><b>"坝子平，所以水流得慢，淹不了。"</b>恰恰相反：平才淹。水在 5.9‰ 的坡上失去搬运能力，只能横向铺开。</li>
+<li><b>"水库能防洪。"</b>两座小（一）型合计 486.5 万 m³，是年降水的 1.06%、单场暴雨产流的四分之一上下。它们管灌溉与供水，不承担流域防洪。</li>
+<li><b>"7—8 月下了 23 天雨，天天下大雨。"</b>23.2 天里平均每雨日 10.0 mm；≥25 mm 的日子全年 5.9 天，≥50 mm 的两年才一次。</li>
+<li><b>"内涝 9.2%，差不多四十平方公里都积水。"</b>9.2% 是重采样膨胀后的格数占比，不是面积；流域内 ≥2 级实际 12.90 km²（3.0%）。</li>
+<li><b>"村里淹水就是因为雨大。"</b>同样 84.8 mm，落在山脊上是冲刷，落在坝区东北角是积水。位置比雨量更决定结果。</li>
+<li><b>"小官村、品甸海这些水库也是宾居的水源。"</b>不是。它们属祥云青海湖—中河（渔泡江）水系，与宾居河不是一条水。混淆这一点会把水源账算多。</li>
+<li><b>"这些数字是实测。"</b>月降水与气温来自再分析，库容与引水里程来自公开资料，其余（流域、汇流、内涝、比降）都是 30 m 栅格计算值，不是断面实测。</li>
+</ol>
+
+<h2 id="h9">九 · 口径与没做的</h2>
+
+<table>
+<tr><th>项目</th><th>口径</th><th>不确定性</th></tr>
+<tr><td>流域边界与面积</td><td class="n">30 m DEM（34.47 × 34.24 m）D8 流向 + 填洼，出口 100.5762/25.7299</td><td>北缘出图幅，面积为下限；分水线受栅格限制，误差可达百米级</td></tr>
+<tr><td>干流长度与比降</td><td class="n">干流链 948 节点、39.90 km，端到端高程差 966 m</td><td>链长是栅格路径长度，非河道实测深泓线；坝区/山区界按 350 m 落差划，与第三部按高程划差 0.7 km</td></tr>
+<tr><td>河网与子流域</td><td class="n">阈值 1.0 km²、河网格 8136、Strahler 最高 9 级、≥2 km² 子流域 90 个</td><td>阈值变 0.5 或 2 km² 会改变子流域条数与汇入次序，但大支流的相对次序稳定</td></tr>
+<tr><td>到出口流程长度</td><td class="n">在河网格上建图、以出口为源做单源最短路（边长按 8 邻域实际距离）</td><td>只沿已提取的河网走，不含漫流路径；平地段的河网位置受填洼影响</td></tr>
+<tr><td>村庄读数</td><td class="n">村点取 400 m 窗口内的最大值或中位数；点位为村庄质心或村委会地名点（±50 m）</td><td>村子沿沟展开 1 km 时村头村尾会差一档；房屋台基、坎、沟渠均不在模型内</td></tr>
+<tr><td>内涝等级</td><td class="n">坡 &lt;3°/5°/10° 与汇流 ≥5/1/0.25 km²、填洼 &gt;0.3 m 的组合判据</td><td>判据是地形代理，不含排水能力、土壤入渗、短历时雨强；等级不是重现期</td></tr>
+<tr><td>产流体积</td><td class="n">全流域面积 × 雨量 × 径流系数（0.3/0.5/0.7 三档假设）</td><td>未考虑前期土壤含水量、坡度、植被、土壤类型；不是洪水演算</td></tr>
+<tr><td>月水账</td><td class="n">格点月降水与月 ET0（1996—2025 均值）</td><td>格点在山上（2435 m），坝区需外推；ET0 两口径差 44 mm</td></tr>
+</table>
+
+<p><b>NOT RUN（本册没做、也不假装做了）：</b>实测断面与糙率、洪水演进与洪峰流量、短历时雨强与重现期、坝区排水沟断面与涵洞泵站、土壤入渗与地下水补给、水库实际蓄水与调度记录、引洱入宾在本镇的实际配水、渠系走向与分水口、各子流域实测分水线、坡面泥沙输移量、村庄房屋台基高程与受灾历史。</p>
+
+<h2>反驳位</h2>
+<table>
+<tr><th>主张</th><th>反对方可能怎么说</th><th>适用边界</th><th>什么证据能推翻</th></tr>
+<tr><td>流域 435.58 km² 是下限</td><td>"北边那条沟的水也该算进来"</td><td>30 m 计算域北缘截断</td><td>把计算域北扩 10 km 重算，面积增加 &gt;5%</td></tr>
+<tr><td>坝区段比降 14.5‰、山区段 39.0‰</td><td>"第三部写的是 1.5‰，差十倍"</td><td>端到端重算，与第三部原字段单位不同</td><td>实测纵断面（至少 10 个断面）复算，端到端差 &gt;20%</td></tr>
+<tr><td>东北角八条短沟决定坝区洪峰</td><td>"水主要是大沟下来的"</td><td>只按流程长度与面积排序，未做演进</td><td>一次实测洪水过程线，显示峰值来自远端大支流</td></tr>
+<tr><td>杨官、石马、宾居社区判"先淹"</td><td>"村里从来没进过水"</td><td>地形三判据等权打分，不含台基与堤防</td><td>近 20 年受灾记录：这三个村无进水而其他村有</td></tr>
+</table>
+
+<div class="foot">
+数据：30 m 流域缓存（C:\tmp\geo\vol3，流域/填洼/汇流/风险格）＋ 月气候（1996—2025，10,958 天）＋ 镇情与水利公开资料｜全部数字可由 <code>C:\tmp\geo\vol9_calc.py</code>、<code>vol9_stem.py</code>、<code>vol9_tables.py</code> 复算，结果落 <code>vol9\facts9.json</code> 与 <code>vol9\stem9.json</code><br>
+第三部《水与流域》：<a href="03-水与流域.html">03-水与流域.html</a>　｜　气候手册：<a href="08-气候手册.html">08-气候手册.html</a>　｜　总目录：<a href="index.html">index.html</a>
+</div>
+</div>
+</body>
+</html>
