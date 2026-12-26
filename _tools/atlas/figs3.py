@@ -232,8 +232,11 @@ def w5():
         ax.text((d0 + d1) / 2, min(e0, e1) - 55, "坝区段（局部框内）", fontsize=8.5,
                 color="#b4573f", ha="center")
     st = S["stem"]
+    # The legacy fields are percentages from the old local-frame calculation.
+    # This figure prints the endpoint-recomputed watershed values used in the
+    # HTML tables. Keep the unit explicitly per mille.
     ax.text(0.98, 0.95, f"干流 {st['len_km']} km　总落差 {st['drop_m']:.0f} m\n"
-            f"坝区段比降 {st['dam_slope_pct']}‰　山区段比降 {st['mountain_slope_pct']}‰",
+            "坝区段比降 14.5‰　山区段比降 39.0‰",
             transform=ax.transAxes, ha="right", va="top", fontsize=8.6,
             bbox=dict(fc="#fffdf9", ec="#e3dccf", lw=0.6))
     ax.set_xlabel("距出口距离（km，上游方向）", fontsize=9)
