@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>从沙中认山 · 两座马鞍山</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f4eb;color:#183d37;font:18px/1.85 "Microsoft YaHei",sans-serif;margin:0}
+main{max-width:1080px;margin:auto;padding:30px 4% 70px}a{color:#215c52}nav{display:flex;justify-content:space-between;font-size:15px}
+h1,h2,h3{font-family:Georgia,"Songti SC",serif;line-height:1.4}h1{font-size:clamp(30px,4.6vw,49px);margin:30px 0 10px}h2{margin:35px 0 12px;font-size:26px}h3{margin:4px 0 10px}p{margin:8px 0 16px}
+.pair{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;align-items:center}
+section{background:#fffef8;border:1px solid #c8d1c7;border-radius:14px;padding:20px;margin:20px 0}
+svg{width:100%;display:block;overflow:visible}text{fill:#193f38;font:16px sans-serif}
+button{cursor:pointer;background:#faf7ee;border:1px solid #a8b9ad;color:inherit;font:inherit;font-size:16px;line-height:1.6;border-radius:7px;padding:7px}
+button[aria-pressed=true],button:hover{background:#15564d;color:white}
+#list,#wind{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+#wind{grid-template-columns:repeat(8,1fr)}#spot,#reading{background:#edf3eb;border-left:4px solid #317462;padding:12px 16px;margin-top:16px}
+.note,details{font-size:15px;color:#445c53}summary{cursor:pointer}article{max-width:780px;margin:auto}
+strong{color:#984721}table{border-collapse:collapse;width:100%;font-size:16px}td,th{text-align:right;padding:5px;border-bottom:1px solid #d3ddd3}td:first-child,th:first-child{text-align:left}
+@media(max-width:760px){main{padding:16px 12px 45px}.pair{display:block}section{padding:12px}#wind{grid-template-columns:repeat(4,1fr)}nav{font-size:14px}#list{margin-top:12px}h2{font-size:23px}article{padding:0 4px}text{font-size:17px}}
+</style>
+<main><nav><a href="index.html">← 宾居图集</a><a href="沙中村.html">旋转三维地形 ↗</a></nav>
+<h1>在沙中说起马鞍山，往哪边指？</h1>
+<p>从沙中村往西偏南约 3.6 公里，地图标着一座马鞍山。转身朝东南看，约 5.5 公里外，又有一座同名的山。两处相距八公里多。下次听人说“马鞍山那边”，多问一句方向，就能少绕一个大弯。</p>
+<section class="pair">
+<div><svg id="map" viewBox="0 0 450 450" role="img" aria-label="沙中村周围八公里山名方位图，北向上，西侧和东南各有马鞍山"></svg>
+<div class="note">圆心为沙中村代表点，每圈相隔 2 公里。虚线只指方向。山名点据 © OpenStreetMap 贡献者，ODbL。</div></div>
+<div><h3>以沙中为中心，找一座山</h3>
+<div id="list"></div><div id="spot" aria-live="polite"></div>
+<p class="note">这里列出公开地图里查到的七处山名。括号里的方向用于区分同名点。村里怎么称呼、站在村里能不能看见，都还需要核实。</p></div>
+</section>
+<article>
+<h2>西边两座山，为什么容易认混？</h2>
+<p>在图上依次选西边的马鞍山和庙高山。它们一个偏西南一点，一个几乎正西。离村子近的那个点约 3.6 公里，远的约 6.1 公里。从村里朝西拍一张照片，两处可能挤在画面很窄的一段里。看照片认山时，先记拍摄位置和朝向，再看近处山脊有没有遮住远山。</p>
+<h2>沿八个方向，各走三公里会怎样？</h2>
+<p>想象沿地面拉出八条直线，把每条线下面的土切开来看。先看西，再点东。两张图用同一把尺，起点也相同。</p>
+<section><div id="wind"></div>
+<svg id="profile" viewBox="0 0 440 245" role="img" aria-label="沙中出发三公里地形剖面"></svg>
+<div id="reading" aria-live="polite"></div>
+<div class="note">横向为直线距离，纵向为模型海拔。竖向比例放大。三公里以内的剖面还没到两座马鞍山。</div></section>
+<details><summary>展开八个方向的海拔对照表（米）</summary>
+<table><thead><tr><th>方向</th><th>1 公里</th><th>2 公里</th><th>3 公里</th></tr></thead><tbody></tbody></table></details>
+<h2>最容易猜错的是东南边</h2>
+<p>往东南两公里，模型海拔从约 1,666 米降到 1,624 米。再往前一公里，又上到 1,707 米。就算前一段都能看见低地，也不能据此推断再往前还是下坡。河沟也可能早就拐向别处。</p>
+<p><b>在地里看水路</b>　先在图上找到大致坡向，再从自家地的出水口往下找，看水过了路是进沟、进涵洞，还是被田埂挡住。网格一格约 77 米，图上看不见这些细节。</p>
+<p><b>回村看运输条件</b>　谈收果或租地时，听到“山那边”先问从哪条路进、在哪儿装车。约好同一个路口，再量实际行车里程。图上的直线可能横穿沟谷。</p>
+<h2>给家里人留一道认山题</h2>
+<p>先把山名遮住，请熟悉这一带的人从村里指一指，“你们说的马鞍山在哪边？过去要经过哪条沟？山背后是哪一个村？”把不同人的叫法分开记。山头、山梁和整片山地有时会共用一个名字。</p>
+<details><summary>查来源、精度和计算办法</summary>
+<p>山名数据来自 <a href="https://www.openstreetmap.org/copyright">OpenStreetMap 贡献者（ODbL）</a>，2026-12-26 提取的 natural=peak 节点。每个按钮附对应节点链接。村庄点为 WGS84 东经 100.457622°、北纬 25.710283°，标称误差约 50 米。按本地经纬度比例换算直线距离，方位角从正北顺时针量。方位图独立于高程图幅，部分远山超出高程范围。</p>
+<p>地形来自 AWS Terrain Tiles 的 Terrarium 第 14 级，9×9 像素中位数网格。每 50 米按双线性插值取样，不会提高原始精度。距离按每格约 77.48 米近似，显示整数便于复算。山名位置、剖面采样位置和实际最高点需分别理解。代码在 _tools/atlas/hills.py。</p></details>
+<p><a href="沙中村.html">回到立体图，自己画一条剖面 →</a></p></article></main>
+<script>
+const {peaks,profiles}={"peaks":[{"name":"马鞍山","lon":100.4219054,"lat":25.7069703,"id":10831375766,"x":-3.582,"y":-0.367,"km":3.6,"bearing":264},{"name":"马鞍山","lon":100.5022229,"lat":25.6812191,"id":7364320810,"x":4.473,"y":-3.219,"km":5.5,"bearing":126},{"name":"庙高山","lon":100.3964137,"lat":25.7097543,"id":10831375768,"x":-6.139,"y":-0.059,"km":6.1,"bearing":269},{"name":"金山坡","lon":100.4287183,"lat":25.6595928,"id":13186812112,"x":-2.899,"y":-5.615,"km":6.3,"bearing":207},{"name":"白果箐山","lon":100.4156398,"lat":25.7549087,"id":10831375739,"x":-4.211,"y":4.943,"km":6.5,"bearing":320},{"name":"飞松山","lon":100.4027652,"lat":25.6679094,"id":10831375762,"x":-5.502,"y":-4.694,"km":7.2,"bearing":230},{"name":"杨梅山","lon":100.3884315,"lat":25.6890271,"id":10831375767,"x":-6.94,"y":-2.355,"km":7.3,"bearing":251}],"profiles":{"北":[1666,1670,1673,1678,1684,1690,1698,1704,1708,1713,1717,1723,1730,1736,1741,1749,1758,1771,1785,1801,1817,1833,1849,1869,1890,1915,1938,1958,1976,1983,1992,2010,2033,2058,2082,2101,2116,2122,2126,2129,2132,2131,2125,2123,2121,2119,2122,2127,2132,2131,2128,2128,2121,2109,2095,2092,2100,2111,2120,2129,2138],"东北":[1666,1669,1671,1674,1675,1677,1681,1685,1688,1690,1690,1694,1699,1703,1706,1709,1710,1712,1724,1734,1741,1749,1756,1763,1771,1775,1781,1791,1804,1825,1854,1872,1886,1887,1881,1881,1893,1911,1927,1938,1942,1949,1975,2001,2030,2055,2059,2056,2056,2061,2068,2074,2086,2101,2114,2134,2159,2183,2205,2227,2248],"东":[1666,1667,1667,1666,1665,1666,1666,1666,1660,1655,1657,1656,1652,1652,1653,1657,1658,1658,1657,1654,1651,1649,1649,1651,1653,1653,1652,1651,1649,1647,1643,1641,1641,1640,1638,1637,1636,1635,1636,1637,1639,1641,1642,1643,1642,1641,1640,1638,1637,1635,1635,1634,1633,1632,1631,1628,1628,1628,1626,1623,1619],"东南":[1666,1663,1660,1653,1646,1641,1639,1634,1629,1626,1624,1625,1628,1631,1637,1647,1649,1650,1657,1661,1660,1660,1663,1665,1663,1658,1657,1659,1657,1649,1640,1636,1632,1629,1628,1627,1630,1631,1628,1626,1624,1623,1624,1625,1625,1625,1625,1628,1632,1639,1650,1658,1661,1668,1673,1683,1694,1700,1702,1703,1707],"南":[1666,1661,1653,1644,1635,1634,1639,1643,1646,1648,1648,1649,1652,1654,1655,1655,1654,1654,1657,1659,1660,1663,1666,1670,1679,1690,1705,1718,1737,1765,1779,1785,1781,1788,1801,1822,1837,1846,1834,1825,1817,1827,1837,1847,1854,1861,1870,1873,1878,1890,1906,1922,1932,1938,1942,1945,1943,1937,1925,1915,1907],"西南":[1666,1662,1656,1648,1640,1639,1639,1645,1654,1662,1664,1665,1669,1675,1684,1695,1697,1701,1704,1705,1710,1717,1725,1733,1740,1753,1764,1778,1793,1803,1813,1828,1849,1867,1880,1888,1894,1907,1930,1955,1961,1975,1998,2022,2050,2084,2112,2135,2161,2180,2190,2185,2183,2199,2223,2244,2266,2288,2306,2326,2346],"西":[1666,1664,1661,1659,1657,1657,1657,1657,1655,1666,1681,1698,1712,1725,1735,1748,1761,1763,1764,1762,1765,1769,1772,1789,1805,1816,1827,1838,1854,1872,1889,1894,1902,1913,1931,1948,1964,1972,1976,1970,1965,1962,1961,1961,1963,1968,1973,1979,1985,1995,2009,2015,2020,2023,2037,2062,2108,2136,2154,2160,2154],"西北":[1666,1668,1669,1671,1675,1678,1680,1682,1682,1683,1685,1686,1686,1686,1685,1686,1687,1695,1703,1708,1712,1715,1715,1718,1722,1726,1733,1740,1746,1749,1753,1758,1761,1763,1771,1782,1789,1792,1796,1805,1813,1822,1829,1842,1862,1879,1890,1901,1912,1920,1923,1928,1919,1907,1910,1921,1925,1922,1924,1934,1944]}}, $=id=>document.getElementById(id);
+const labels=['北','东北','东','东南','南','西南','西','西北'];
+const nameOf=p=>p.name+(p.name==='马鞍山'?(p.x<0?'（西）':'（东南）'):'');
+function buttons(id,items,fn){
+ items.forEach((t,i)=>{let b=document.createElement('button');b.textContent=t;b.onclick=()=>fn(i);$(id).append(b)})
+}
+function select(id,n){[...$(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n))}
+const txt=(x,y,t)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle">'+t+'</text>';
+function show(n){
+ select('list',n);let p=peaks[n],X=q=>225+q.x*24,Y=q=>225-q.y*24;
+ let svg='<circle cx="225" cy="225" r="192" fill="#eff3e7"/>';
+ for(let i=1;i<=4;i++)svg+='<circle cx="225" cy="225" r="'+i*48+'" fill="none" stroke="#b6cabe"/>'+txt(239,230-i*48,2*i);
+ svg+='<path d="M33 225H417 M225 33V417" stroke="#a6b8a8"/>'+txt(225,21,'北')+txt(225,442,'南')+txt(15,230,'西')+txt(435,230,'东');
+ svg+='<path d="M225 225L'+X(p)+' '+Y(p)+'" stroke="#b64c23" stroke-width="3" stroke-dasharray="5 3"/><circle cx="225" cy="225" r="6" fill="#184e46"/>'+txt(254,220,'沙中');
+ peaks.forEach((q,i)=>{
+  let x=X(q),y=Y(q);
+  svg+='<g transform="translate('+x+' '+y+')" fill="'+(i===n?'#b64c23':'#24594d')+'">'+(i===n?'<circle r="14" fill="none" stroke="#b64c23" stroke-width="2"/>':'')+'<path d="M-9 6L0 -9L9 6Z"/></g>'+txt(x,y+(q.name==='杨梅山'||q.name==='飞松山'||q.name==='金山坡'?29:-19),q.name)
+ });
+ $('map').innerHTML=svg;
+ $('spot').innerHTML='<b>'+nameOf(p)+'</b><br>从沙中往'+labels[Math.round(p.bearing/45)%8]+'，直线约 <strong>'+p.km+' 公里</strong>。方位角 '+p.bearing+'°。<br><a href="https://www.openstreetmap.org/node/'+p.id+'">查看地图原始标注 ↗</a>'
+}
+function plot(n){
+ select('wind',n);let d=labels[n],a=profiles[d],X=i=>54+i*6,Y=t=>210-(t-1500)*.2;
+ let s='';
+ for(let h of [1500,1800,2100,2400])s+=txt(24,Y(h)+5,h)+'<path stroke="#c5d4c4" d="M54 '+Y(h)+'H414"/>';
+ let path=a.map((h,i)=>X(i)+','+Y(h)).join(' ');
+ s+='<polygon fill="#d7e5cb" points="54,210 '+path+' 414,210"/><polyline points="'+path+'" fill="none" stroke="#276651" stroke-width="3"/>';
+ for(let i of [0,20,40,60])s+='<circle cx="'+X(i)+'" cy="'+Y(a[i])+'" r="5" fill="#a84820"/>'+txt(X(i),Y(a[i])-12,a[i])+txt(X(i),236,i?i/20+' km':'沙中');
+ $('profile').innerHTML=s;
+ let diff=a[60]-a[0];
+ $('reading').innerHTML='往<b>'+d+'</b>三公里，终点比村庄代表点<strong>'+(diff>0?'高':'低')+Math.abs(diff)+' 米</strong>。沿线模型约 '+Math.min(...a)+' 至 '+Math.max(...a)+' 米。'
+}
+buttons('list',peaks.map(nameOf),show);buttons('wind',labels,plot);
+document.querySelector('tbody').innerHTML=labels.map(d=>'<tr><td>'+d+'</td>'+[20,40,60].map(i=>'<td>'+profiles[d][i]+'</td>').join('')+'</tr>').join('');
+show(0);plot(6)
+</script></html>

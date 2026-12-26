@@ -31,8 +31,12 @@ for name in ["沙中村","龙口村委会","宾居镇人民政府"]:
     u,v = (pixel(lon,lat)-origin-start)/step
     assert 0<u<nx-1 and 0<v<ny-1
     points.append([round(u,3),round(v,3),name.replace("人民","")])
-    print(name,lon,lat,u,v,grid[round(v),round(u)])
+    print(name,lon,lat,u,v,"nearest cell",grid[round(v),round(u)])
 print("metres per cell",scale,"excluded by median (<1200m)",(blocks<1200).sum())
 data = dict(z=grid.tolist(),places=points,metres=round(scale,4))
-html = Path(__file__).with_suffix(".html").read_text(encoding="utf8")
-(site/"图集/沙中村.html").write_text(html.replace("__DATA__",json.dumps(data,ensure_ascii=False,separators=(",",":"))),encoding="utf8")
+data["anchor"] = [100.457622,25.710283]
+assert np.allclose((pixel(*data["anchor"])-origin-start)/step,points[0][:2],atol=.001)
+(root/"02-自然/地形水系/沙中村_地形网格.json").write_text(json.dumps(data,ensure_ascii=False,separators=(",",":")),encoding="utf8")
+# Render both pages using exactly the same path as a clean repository checkout.
+import runpy
+runpy.run_path(str(Path(__file__).with_name("hills.py")))
