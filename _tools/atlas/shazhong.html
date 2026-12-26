@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从沙中看宾居 · 村庄地形图</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8ef;color:#183d38;font:18px/1.85 "Microsoft YaHei",sans-serif}
+main{max-width:1110px;margin:auto;padding:28px 4% 70px}a{color:#24655c}nav,small,.note,summary{font-size:15px;color:#475f58}
+nav{display:flex;justify-content:space-between}h1,h2,h3{font-family:Georgia,"Songti SC",serif;line-height:1.38}h1{font-size:clamp(30px,5vw,52px);margin:22px 0 6px}p{margin:8px 0 16px}
+section{border:1px solid #c3cec1;background:#fffdf7;border-radius:14px;overflow:hidden}
+#sky{position:relative;background:linear-gradient(#e1ebe5,#f4f3e7);overflow:hidden}
+canvas{display:block;width:100%;height:clamp(310px,46vw,490px);touch-action:none;cursor:grab}
+#key{position:absolute;bottom:9px;left:13px;font-size:13px;background:#fffdf7e8;padding:2px 10px;border-radius:5px;pointer-events:none}
+i{display:inline-block;width:96px;height:10px;background:linear-gradient(90deg,#99c9b4,#e7d794,#a6734a,#faf4e6)}
+.bar{display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding:12px 14px}button{font:inherit;font-size:16px;background:#fffdf7;border:1px solid #a7b9ac;color:inherit;border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#184e46;color:white}
+#hint{padding:0 16px 10px;margin:0}#profile{border-top:1px solid #d6ded2;padding:14px 16px}
+svg{display:block;width:100%;height:166px}#result{font-weight:bold;color:#8f431e}
+article{max-width:780px;margin:38px auto}h2{font-size:26px;margin:34px 0 12px}h3{margin:16px 0 5px;font-size:20px}
+details{border-top:1px solid #b7c5b8;padding:14px 0;font-size:16px}summary{cursor:pointer;font-weight:bold}
+@media(max-width:560px){main{padding:15px 12px 45px}nav{font-size:13px}button{padding:5px 9px}.bar{gap:5px;padding:10px}#profile{padding:12px}article{padding:0 6px}}
+</style>
+<main>
+<nav><a href="index.html">← 宾居地形图集</a><span>宾川县 · 宾居镇 · 龙口村委会</span></nav>
+<h1>从沙中村望向坝子</h1>
+<p id="intro"></p>
+<section>
+<div id="sky"><canvas aria-label="沙中村周边立体地形，可拖动旋转。下方提供预设剖面。"></canvas>
+<div id="key">低 1,500 米 <i></i> 高 2,500 米以上</div></div>
+<div class="bar">
+<button id="oblique">立体</button><button id="topview">正北俯视</button><button id="left" aria-label="向左旋转">↶</button><button id="right" aria-label="向右旋转">↷</button>
+<button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="缩小">−</button><button id="reset">复位</button>
+</div>
+<p class="note" id="hint" aria-live="polite"></p>
+<div id="profile">
+<b>沿线看高低</b>
+<div class="bar" style="padding:8px 0">
+<button id="via">经龙口看集镇</button><button id="cross">沙中东西横切</button><button id="pick">自己选两点</button>
+</div>
+<div id="result" aria-live="polite"></div>
+<svg role="img" aria-label="沿线海拔剖面"></svg>
+<div class="note" id="labels"></div>
+<small>横轴为水平距离，纵轴为海拔。折线穿过地表，和实际走的路有出入。图的上下方向放大了高差。</small>
+</div>
+</section>
+<article>
+<h2>第一次来，先认这三个地方</h2>
+<p>沙中是龙口村委会下的一个自然村。问路时听到“龙口”，先问清对方说的是村委会驻地，还是它管的这一片地方。图上的龙口只点出村委会位置。再往东偏南，宾居镇政府附近就是集镇。</p>
+<p>当地说的“坝子”，指山间比较宽、比较平的地带。点一下“沙中东西横切”，从左往右看。西边的山地起伏大，到了沙中附近，线条逐渐放缓。再往东，地势还在降。站在村里觉得平，放到十几公里的尺度看，才看得出这片缓坡。</p>
+<h3>同样走出两公里，东西两边差多少？</h3>
+<p id="compare"></p>
+<p>这也解释了为什么只报一个“全村海拔”容易让人误会。有人说的是山脚下的地，有人说的是往坝子方向的地。要比较两片果园，先说清楚各自在哪条沟的哪一侧、离坡脚多远，再谈开花早晚和用水。</p>
+<h2>回村做生意，先跟一趟运货车</h2>
+<p>看图上沙中到龙口那一段，直线只有约两公里。要是准备收果子，得先弄清车从哪边进、在哪儿能掉头、下雨后哪段路难走。试着从地头跟一趟车，把装筐、等车、会车和到收购点的时间分开记。下次比较两家报价，就知道多跑一趟值不值。</p>
+<p>这里有条值得走的路。<a href="https://m.yunnan.cn/system/2024/04/03/032998549.shtml">云南网 2024 年的报道</a>提到，两条机耕路合计约 2.6 公里，串起上毘、下毘和沙中，接到瓦溪公路。这个长度算的是两条工程路段。今天哪段好走、旺季在哪儿交货，还得问常跑这条路的人。</p>
+<h2>在地里，怎么用这张图？</h2>
+<p>比如要看一片果园上方有没有一大片坡，点“自己选两点”，从西边山坡点到村子附近。看剖面中间有没有隆起的坎。回到地里，再沿着田埂找水从哪里进、从哪个涵洞出去。尤其留心修过机耕路的地方，沟和涵洞可能把水引到另一边。</p>
+<p><strong>一格约 77 米，田埂、沟口和院门都看不清。</strong>这张图能帮你想好去哪里看。判断地块会不会淹、两块地能不能自流灌溉，要现场量高差、查沟渠和出水口。</p>
+<details><summary>数字从哪里来？为什么旧资料写着 1,560 米？</summary>
+<p>沙中村、龙口村委会和镇政府采用本库《地图底图与坐标·2026》第 23、18、1 号 WGS84 点位，标称误差约 50 米，未经现场测量。沙中是村庄代表点。旧点位备注的 1,560 米没有对应沙中实测位置，龙口行政村旧资料也有这个数字，暂不采用。</p>
+<p>高程来自 <a href="https://registry.opendata.aws/terrain-tiles/">AWS Terrain Tiles · Terrarium</a> 第 14 级。图幅约 13 × 7 公里，覆盖沙中到集镇一带，边缘是裁图线。每 9 × 9 个原始像素取中位数，减轻异常低值影响，再双线性插值读高程。输出取整只是方便阅读。色带按高程着色，明暗模拟山体阴影。立体图垂直放大 3 倍。</p>
+<p>距离按当地纬度折算，东、南方向约 6.15 和 1.58 公里，沙中直达镇政府约 6.35 公里。默认剖面经过龙口，分两段相加。其他册若选点或平滑方式不同，读数会有差异。生成脚本为 _tools/atlas/shazhong.py。</p>
+</details>
+<a href="01-地形骨架.html">继续读 · 宾居的山脊和谷地 →</a>
+</article></main>
+<script>
+const {z,places,metres}=__DATA__, $=id=>document.getElementById(id), c=document.querySelector('canvas'),ctx=c.getContext('2d'),X=z[0].length-1,Y=z.length-1;
+const clamp=(x,l,h)=>Math.min(h,Math.max(l,x)),mix=(a,b,t)=>a+(b-a)*t;
+function height([x,y]){
+ let i=Math.min(X-1,Math.floor(x)),j=Math.min(Y-1,Math.floor(y));
+ return mix(...[j,j+1].map(k=>mix(z[k][i],z[k][i+1],x-i)),y-j)
+}
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])*metres/1000;
+let angle=0,tilt=.68,zoom=1,ox=0,oy=0,mode='via',line=places,samples=[],w,h,scale,drag;
+const palette=[[1530,153,201,180],[1700,231,215,148],[2100,166,115,74],[2530,250,244,230]];
+const cells=[];
+for(let j=0;j<Y;j++)for(let i=0;i<X;i++){
+ let a=z[j][i],b=z[j][i+1],d=z[j+1][i],e=z[j+1][i+1],alt=(a+b+d+e)/4;
+ let k=alt<1700?0:alt<2100?1:2,l=palette[k],r=palette[k+1];
+ let light=clamp(.93+(e-a)/150,.52,1.19);
+ let rgb=[1,2,3].map(n=>Math.round(light*mix(l[n],r[n],clamp((alt-l[0])/(r[0]-l[0]),0,1))));
+ cells.push({i,j,color:'rgb('+rgb+')'})
+}
+function draw(){
+ w=c.clientWidth;h=c.clientHeight;
+ const ratio=Math.min(devicePixelRatio,2);c.width=w*ratio;c.height=h*ratio;ctx.scale(ratio,ratio);
+ let u=Math.cos(angle),v=Math.sin(angle),a=Math.sin(tilt),b=Math.cos(tilt);
+ scale=zoom*Math.min((w-24)/(X*Math.abs(u)+Y*Math.abs(v)),(h-50)/((X*Math.abs(v)+Y*Math.abs(u))*a+42*b));
+ function proj(x,y,t){
+  x-=X/2;y-=Y/2;
+  return [w/2+ox+scale*(x*u-y*v),h*.49+oy+scale*((x*v+y*u)*a-(t-1880)*3/metres*b)]
+ }
+ let grid=z.map((row,j)=>row.map((t,i)=>proj(i,j,t)));
+ cells.sort((l,r)=>(l.i-r.i)*v+(l.j-r.j)*u);
+ ctx.lineWidth=.72;
+ for(let {i,j,color} of cells){
+  let t=grid[j],s=grid[j+1];ctx.fillStyle=ctx.strokeStyle=color;ctx.beginPath();
+  ctx.moveTo(...t[i]);ctx.lineTo(...t[i+1]);ctx.lineTo(...s[i+1]);ctx.lineTo(...s[i]);ctx.closePath();ctx.fill();ctx.stroke()
+ }
+ ctx.beginPath();for(let p of samples)ctx.lineTo(...proj(p[0],p[1],height(p)));
+ ctx.strokeStyle='#fff9ed';ctx.lineWidth=4;ctx.stroke();ctx.strokeStyle='#ac411e';ctx.lineWidth=2;ctx.stroke();
+ ctx.font='bold 14px sans-serif';ctx.textAlign='center';
+ let marks=mode==='pick'?line:places,boxes=[];
+ marks.forEach((p,i)=>{
+  let [x,y]=proj(p[0],p[1],height(p)),bw=ctx.measureText(p[2]).width+16,tx=clamp(x,bw/2+2,w-bw/2-2),ty=y-32;
+  if(i===1&&w<660)ty=y+32;
+  ty=clamp(ty,15,h-16);
+  for(let q of boxes)if(Math.abs(q[0]-tx)<(q[2]+bw)/2&&Math.abs(q[1]-ty)<26)ty=ty>h/2?ty-30:ty+30;
+  boxes.push([tx,ty,bw]);ctx.strokeStyle='#193d37';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(tx,ty);ctx.stroke();
+  ctx.fillStyle='#ac411e';ctx.beginPath();ctx.arc(x,y,5,0,7);ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle='#183d38';ctx.fillRect(tx-bw/2,ty-12,bw,24);ctx.fillStyle='white';ctx.fillText(p[2],tx,ty+5)
+ });
+ ctx.save();ctx.translate(32,34);ctx.rotate(Math.atan2(v,u*a));ctx.fillStyle='#193d37';ctx.beginPath();ctx.moveTo(0,-12);ctx.lineTo(-6,9);ctx.lineTo(0,5);ctx.lineTo(6,9);ctx.fill();ctx.restore();
+ ctx.fillStyle='#193d37';ctx.fillText('北',32,16);
+ $('hint').textContent=mode==='pick'&&line.length<2?'在地形范围内点选'+(line.length?'终点 B':'起点 A')+'，按“复位”退出。':tilt===Math.PI/2?'俯视图 · 拖动平移，红线是下方剖面的位置。':'拖动旋转山体，放大后拖动平移。红线表示剖面位置，山高放大 3 倍。';
+ for(let id of ['via','cross','pick'])$(id).setAttribute('aria-pressed',mode===id)
+}
+function refresh(){
+ samples=[];let total=0,svg=document.querySelector('svg');
+ for(let i=1;i<line.length;i++){
+  let p=line[i-1],q=line[i],d=dist(p,q),n=Math.ceil(d*30);
+  for(let j=i===1?0:1;j<=n;j++)samples.push([mix(p[0],q[0],j/n),mix(p[1],q[1],j/n),total+d*j/n]);
+  total+=d
+ }
+ draw();svg.innerHTML='';$('labels').textContent='';
+ svg.style.display=total?'block':'none';
+ if(!total){$('result').textContent=line.length?'起点约 '+Math.round(height(line[0]))+' 米，请选另一点。':'点击图中两处，查看沿线高低。';return}
+ let delta=Math.round(height(line.at(-1))-height(line[0])),alts=samples.map(height);
+ $('result').textContent='全长约 '+total.toFixed(2)+' 公里 · 终点比起点'+(delta>0?'高 ':delta<0?'低 ':'相差 ')+Math.abs(delta)+' 米';
+ $('labels').textContent=line.map(p=>p[2]+' '+Math.round(height(p))+' 米').join('　→　');
+ let lo=Math.floor((Math.min(...alts)-5)/20)*20,hi=Math.ceil((Math.max(...alts)+5)/20)*20,W=svg.clientWidth;
+ let xy=(t,d)=>[46+(W-55)*d/total,130-108*(t-lo)/(hi-lo)];
+ let path=alts.map((t,i)=>xy(t,samples[i][2]).join(',')).join(' ');
+ let out='<polygon fill="#d6e6d5" points="46,130 '+path+' '+(W-9)+',130"/>';
+ for(let t of [lo,(lo+hi)/2,hi]){
+  let y=xy(t,0)[1];out+='<path d="M46 '+y+' H'+(W-9)+'" stroke="#b3bfae" stroke-dasharray="4 3"/><text x="2" y="'+(y+5)+'">'+t+'</text>'
+ }
+ out+='<polyline points="'+path+'" stroke="#195345" stroke-width="2.5" fill="none"/>';
+ let d=0;
+ line.forEach((p,i)=>{
+  if(i)d+=dist(line[i-1],p);
+  let [x,y]=xy(height(p),d);
+  out+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="#ac411e"/><text x="'+x+'" y="154" text-anchor="'+(i===0?'start':i===line.length-1?'end':'middle')+'">'+d.toFixed(2)+'</text>'
+ });
+ svg.innerHTML='<g font-size="13" fill="#395249">'+out+'</g>'
+}
+function view(flat){angle=ox=oy=0;tilt=flat?Math.PI/2:.68;zoom=1;draw()}
+function preset(id){
+ mode=id;line=id==='via'?places:id==='pick'?[]:[[0,places[0][1],'西端'],places[0],[X,places[0][1],'东端']];
+ view(id==='pick');refresh()
+}
+for(let id of ['via','cross','pick'])$(id).onclick=()=>preset(id);
+$('reset').onclick=()=>preset('via');
+$('topview').onclick=()=>view(true);
+$('oblique').onclick=()=>mode==='pick'&&line.length<2?preset('via'):view(false);
+for(let [id,n] of [['left',-1],['right',1]])$(id).onclick=()=>{
+ if(mode==='pick'&&line.length<2)return;
+ angle+=n*Math.PI/8;draw()
+};
+for(let [id,n] of [['plus',1.35],['minus',1/1.35]])$(id).onclick=()=>{
+ zoom=clamp(zoom*n,1,4);if(zoom<1.01){zoom=1;ox=oy=0}draw()
+};
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,angle,tilt,ox,oy]};
+c.onpointermove=e=>{
+ if(!drag)return;
+ let dx=e.clientX-drag[0],dy=e.clientY-drag[1];
+ if(zoom>1||drag[3]===Math.PI/2){ox=clamp(drag[4]+dx,-w*zoom*.44,w*zoom*.44);oy=clamp(drag[5]+dy,-h*zoom*.44,h*zoom*.44)}
+ else{angle=drag[2]+dx*.009;tilt=clamp(drag[3]+dy*.006,.23,1.5)}
+ draw()
+};
+c.onpointercancel=()=>drag=null;
+c.onpointerup=e=>{
+ if(!drag)return;
+ let moved=Math.hypot(e.clientX-drag[0],e.clientY-drag[1]);drag=null;
+ if(mode!=='pick'||line.length===2||moved>6)return;
+ let r=c.getBoundingClientRect(),x=X/2+(e.clientX-r.left-w/2-ox)/scale,y=Y/2+(e.clientY-r.top-h*.49-oy)/scale;
+ if(x<0||x>X||y<0||y>Y||line.length&&dist(line[0],[x,y])<.08){$('hint').textContent='请点在地形内，两点至少相距 80 米。';return}
+ line.push([x,y,line.length?'B':'A']);refresh()
+};
+$('intro').textContent='从沙中往东偏南看，约 '+dist(places[0],places[2]).toFixed(2)+' 公里外的宾居镇政府，比村子代表点低约 '+Math.round((height(places[0])-height(places[2]))/10)*10+' 米。中间的坡是怎样缓下来的？';
+const [sx,sy]=places[0], west=height([sx-2000/metres,sy]),east=height([sx+2000/metres,sy]),base=height(places[0]);
+const tens=n=>Math.round(n/10)*10;
+$('compare').textContent='沿着沙中村代表点所在的纬线，往西量两公里，地面比村里高约 '+tens(west-base)+' 米；往东量两公里，却只低了约 '+tens(base-east)+' 米。把东西两段放在一起，西边的山坡和东边的缓地就很容易分辨了。这里比较的是两端的高差，沿途还会翻过小沟和坡坎。';
+window.onresize=refresh;refresh()
+</script></html>
