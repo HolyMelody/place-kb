@@ -61,6 +61,30 @@ python D:\Place\_tools\lidar\lidar2terrain.py 输入.laz --out out --ground pmf
 
 同一文件强制 `--ground pmf`（假装它没有分类码）的结果，作为近似分支的实测底数：推荐栅格 1.31 m、坡度中位 1.60°、**DTM 空值 20.7%**（PMF 分出的地面点只有分类码口径的一小部分），脚本自动告警"地面点太稀"。这就是"自分类不能替代专业库"的量化证明。
 
+## 同类工具的位置（2026-12 核对）
+
+| 工具 | 角色 | 与本脚本的关系 |
+|---|---|---|
+| PDAL 2.10.2（BSD-3） | 点云 ETL 事实标准，SMRF/CSF 正规地面分类 | 未用。分类码齐全时它只多一层算法库；无分类码数据必须接它 |
+| LAStools / TerraScan / LP360 / LiDAR360 | 商业地面分类与成图 | 地面分类精度更高；单价千余欧元～两千余美元/年 |
+| CloudCompare（+CSF 插件） | 免费交互查看、CSF 地面提取 | 适合抽查；公开评测中地面分类精度低于 TerraScan/LAStools |
+| GDAL `gdaldem` / WhiteboxTools | 栅格坡度、晕渲 | 坡度与本脚本同为 Horn 3×3，可互相验算 |
+| QGIS、muend/geoai-skills（MIT，18 skills） | 把 GIS/点云封成 Agent Skill | 思路可抄：调真工具、留处理脚本、交付前重开工程校验 |
+| Potree / deck.gl / Cesium / Entwine | 点云流式浏览 | 本脚本只出静态图与栅格，没有三维浏览 |
+
+精度参照（引用，非本机实测）：同一批样本的地面点分类 F1 —— TerraScan 0.885、VisionLidar 0.718、LAStools 0.716、CloudCompare 0.590。样本各异，只读排序不读绝对值。
+
+## 缺口清单（现在做不到的）
+
+1. 地面分类只有近似法（无 PDAL/SMRF/CSF），无分类码数据空值率翻倍。
+2. 无外部精度评估（无 RTK 检查点），全篇不写"精度 ±x 米"。
+3. 单文件串行，不分块不并行；上亿点会吃满内存。
+4. 无多时相配准，做不了变化检测。
+5. CRS 靠解析 WKT/EPSG 字符串与少数别名，不查完整 EPSG 库，罕见基准直接中止。
+6. 无点云浏览器（Potree/deck.gl 那一类）。
+7. 无自动回归测试，只有一份人工验证用例。
+8. 不是 Agent Skill 形态（缺 SKILL.md 与结构化输入输出契约）。
+
 ## 反驳位
 
 | 可能的反驳 | 我的答复 | 反例条件 |

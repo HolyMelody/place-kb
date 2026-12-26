@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>点云 → 地形：自动池 1 m 地面模型实测报告</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap">
+<style>
+  :root{
+    --bg:#f7f4ee; --card:#fffdfa; --ink:#241d18; --muted:#6d5c4a;
+    --rule:#e2d8c8; --accent:#8a5a3b; --soft:#efe9dd;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    font-weight:400;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:64px 26px 96px}
+  h1,h2,h3{font-family:"Noto Serif SC","Songti SC",Georgia,serif;font-weight:600;letter-spacing:.01em}
+  .kicker{font-size:11.5px;letter-spacing:.22em;color:var(--accent);text-transform:uppercase;margin-bottom:14px}
+  h1{font-size:34px;line-height:1.32;margin:0 0 16px}
+  .lede{font-size:15px;line-height:1.95;color:#3c3229;margin:0 0 22px;max-width:46em}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:44px}
+  .chip{font-size:12px;color:var(--muted);background:var(--card);border:1px solid var(--rule);
+    border-radius:999px;padding:5px 12px}
+  section{margin:0 0 56px}
+  h2{font-size:21px;margin:0 0 6px;padding-top:22px;border-top:1px solid var(--rule)}
+  .h2sub{font-size:13px;color:var(--muted);margin:0 0 20px;line-height:1.8}
+  figure{margin:0}
+  figure img{width:100%;height:auto;display:block;border:1px solid var(--rule);border-radius:3px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--muted);line-height:1.85;margin-top:10px}
+  /* 对比器 */
+  .cmp{position:relative;overflow:hidden;border:1px solid var(--rule);border-radius:3px;background:#fff;touch-action:none}
+  .cmp img{display:block;width:100%;height:auto}
+  .cmp .top{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
+  .cmp .top img{width:100%}
+  .cmp .bar{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--accent);
+    box-shadow:0 0 0 1px rgba(255,255,255,.7)}
+  .cmp .knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:34px;height:34px;border-radius:50%;background:#fffdfa;border:1.5px solid var(--accent);
+    display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--accent);user-select:none}
+  .cmp .tag{position:absolute;top:12px;font-size:11.5px;letter-spacing:.06em;background:rgba(255,253,250,.92);
+    border:1px solid var(--rule);border-radius:999px;padding:3px 10px;color:var(--muted)}
+  .cmp .tag.l{left:12px} .cmp .tag.r{right:12px}
+  input[type=range]{width:100%;margin:14px 0 0;accent-color:var(--accent)}
+  /* 数字卡 */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);
+    border:1px solid var(--rule);border-radius:3px;overflow:hidden;margin:0 0 8px}
+  .stat{background:var(--card);padding:18px 16px 16px}
+  .stat b{display:block;font-family:"Noto Serif SC",serif;font-size:23px;font-weight:600;line-height:1.1}
+  .stat span{display:block;font-size:11.5px;color:var(--muted);margin-top:7px;letter-spacing:.03em}
+  /* 表 */
+  table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);
+    border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--soft);vertical-align:top;line-height:1.8}
+  th{font-weight:500;color:var(--muted);width:22%;background:#fbf8f2;white-space:nowrap}
+  tr:last-child th,tr:last-child td{border-bottom:none}
+  /* 分级条 */
+  .bars{margin:18px 0 0}
+  .bars .row{display:flex;align-items:center;gap:10px;font-size:12.5px;margin-bottom:7px;color:var(--muted)}
+  .bars .row i{width:74px;flex:none;color:var(--ink);font-style:normal}
+  .bars .row .t{flex:1;height:9px;background:var(--soft);border-radius:99px;overflow:hidden}
+  .bars .row .t b{display:block;height:100%;border-radius:99px}
+  .bars .row em{width:44px;text-align:right;font-style:normal;color:var(--ink);font-variant-numeric:tabular-nums}
+  .note{font-size:12.5px;color:var(--muted);line-height:1.9;border-left:2px solid var(--rule);
+    padding:2px 0 2px 14px;margin:20px 0 0}
+  .warn{border-left-color:#b4763f}
+  footer{border-top:1px solid var(--rule);padding-top:22px;font-size:12px;color:var(--muted);line-height:1.9}
+  code{font-family:"JetBrains Mono",Consolas,monospace;font-size:.92em;background:#f0eade;
+    padding:1px 5px;border-radius:3px;color:#5a4632}
+  @media (max-width:640px){
+    .wrap{padding:40px 18px 64px}
+    h1{font-size:25px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    th{width:34%;white-space:normal}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">点云 → 地形 · 实测报告</div>
+  <h1>1065 万点激光测量数据，<br>变成一张 1 米地面模型</h1>
+  <p class="lede">这是 <code>lidar2terrain.py</code> 的完整输出：从 COPC 点云出发，做去噪、地面点提取、栅格化、坡度、剖面和精度自检，全程只用 laspy + numpy + scipy，没有 PDAL、没有 GDAL、没有 QGIS。下面每个数字都能用同一条命令重跑出来。</p>
+  <div class="chips">
+    <span class="chip">样本：Hobu Autzen（COPC 1.4 / 78 MB）</span>
+    <span class="chip">坐标系：NAD83 + NAVD88，单位英尺 → 自动换算米</span>
+    <span class="chip">2 核 3 GB 云主机实测</span>
+  </div>
+
+  <section>
+    <h2>先用眼睛看差别：同一块地，1 米 vs 30 米</h2>
+    <p class="h2sub">拖动滑块或下面的滑条。左边是 1 米网格，右边重采样到约 30 米（公开 DEM 的量级）。两张图同范围、同色带、同光照，只改网格尺寸。</p>
+    <div class="cmp" id="cmp">
+      <img src="assets/cmp30.png" alt="30 米网格地形">
+      <div class="top" id="cmpTop"><img src="assets/cmp1.png" alt="1 米网格地形"></div>
+      <div class="bar" id="cmpBar"></div>
+      <div class="knob" id="cmpKnob">⇄</div>
+      <span class="tag l">1 m（LiDAR 实测）</span>
+      <span class="tag r">≈30 m</span>
+    </div>
+    <input type="range" id="cmpRange" min="0" max="100" value="50" aria-label="对比滑块">
+    <p class="note">区别不是"画得精不精细"，而是<strong>有的东西在不在</strong>：1 米图上能读到河道岸线、体育场的看台台阶、堤顶路与排水沟；30 米图上这些全部糊成一个坡面。也就是说，分辨率不够时，美化调色只是在给不存在的地形上色。</p>
+  </section>
+
+  <section>
+    <div class="stats">
+      <div class="stat"><b>10,653,336</b><span>点数</span></div>
+      <div class="stat"><b>1.48 km²</b><span>覆盖面积</span></div>
+      <div class="stat"><b>1.13 m</b><span>按密度推荐的栅格</span></div>
+      <div class="stat"><b>47 s</b><span>全流程耗时（2 核）</span></div>
+    </div>
+    <p class="note">栅格不是随手定的：地面点密度 7.19 点/m²，按"每格约 6 个地面点"反推得 √(6/7.19) ≈ 1.13 m。指定得比它小，DTM 就会到处是洞。</p>
+  </section>
+
+  <section>
+    <h2>地面模型（DTM）</h2>
+    <p class="h2sub">多方位光照混合晕渲 + 5 米等高线（20 米加粗），分层设色按实际高程范围归一。</p>
+    <figure>
+      <img src="assets/map.png" alt="1 米地面模型：高程着色 + 多方位晕渲 + 等高线 + 比例尺">
+      <figcaption>高程 123.9–147.0 米，栅格 1.13 米。空白处是无地面回波的位置（河道水面、建筑遮挡），占 11.6%——这些地方留白，不拿邻域糊一个假地形出来。晕渲只压暗不提亮，所以亮坡不会发白成"积雪"。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>坡度五级</h2>
+    <p class="h2sub">Horn 3×3 算子，与 <code>gdaldem slope</code> 同法；分级阈值沿用《水土保持法》二十五度口径。</p>
+    <figure>
+      <img src="assets/slope_map.png" alt="坡度五级图（无标题版）">
+      <figcaption>颜色只表示坡度等级，晕渲仅作为底纹。空白为空洞，不参与任何统计。</figcaption>
+    </figure>
+    <div class="bars">
+      <div class="row"><i>0–5° 平缓</i><span class="t"><b style="width:77.6%;background:#cfe3c4"></b></span><em>77.6%</em></div>
+      <div class="row"><i>5–15° 缓坡</i><span class="t"><b style="width:16.4%;background:#a5cd94"></b></span><em>16.4%</em></div>
+      <div class="row"><i>15–25° 斜坡</i><span class="t"><b style="width:4.0%;background:#f0d78a"></b></span><em>4.0%</em></div>
+      <div class="row"><i>25–35° 陡坡</i><span class="t"><b style="width:1.6%;background:#d08f4e"></b></span><em>1.6%</em></div>
+      <div class="row"><i>&gt;35° 急坡</i><span class="t"><b style="width:0.4%;background:#9d3324"></b></span><em>0.4%</em></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>地形剖面</h2>
+    <p class="h2sub">沿一条 1600 米测线切一刀，同时叠出冠层高度（DSM − DTM）。</p>
+    <figure>
+      <img src="assets/profile.png" alt="地形剖面与冠层高度">
+      <figcaption>中间两段"平到反常"的高程，是空洞补齐的位置，冠层却在旁边窜到 30 米（体育场看台）。所以剖面不能单独读，必须与空洞率一起看——这条已经写进脚本的边界说明里。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>质量评估</h2>
+    <p class="h2sub">工具每次运行都会写出这些数，缺一项就说明哪一步没走通。</p>
+    <table>
+      <tr><th>地面点占比</th><td>64.9%（LAS 分类码 2）</td></tr>
+      <tr><th>每格地面点</th><td>中位 8 个，5% 分位 2 个</td></tr>
+      <tr><th>DTM 空值率</th><td>11.6%，其中 15 米内补洞 147,377 格，更远留白</td></tr>
+      <tr><th>残差 RMSE</th><td>0.103 米；bias +0.065 米；P95 0.210 米</td></tr>
+      <tr><th>这个残差是什么</th><td><strong>自洽性</strong>——地面点到它自己所在格 DTM 的距离，天然接近 0，<strong>不构成测绘精度</strong>。要谈精度，必须有独立检查点（RTK/GNSS 实测点或 1:1 万等高线）。</td></tr>
+      <tr><th>去噪</th><td>40 万点抽样，k=8 邻域，阈值 4.43 米，判为噪点 4.21%</td></tr>
+    </table>
+    <p class="note warn">本次<strong>没有做外部精度评估</strong>，所以本页任何地方都不写"精度 ±x 米"。这是纪律，不是谦虚。</p>
+  </section>
+
+  <section>
+    <h2>市面上的同类工具，与这个脚本的位置</h2>
+    <p class="h2sub">结论先说：这类活已经在成熟软件里干了二十年，本脚本没有发明任何算法，只是把"取数—分类—栅格—坡度—自检"这条最短路径做成一条命令，好让一台 3 GB 的机器也能跑。</p>
+    <table>
+      <tr><th>PDAL 2.10.2</th><td>开源（BSD-3），点云 ETL 的事实标准。地面分类有 SMRF、CSF 等正规滤波器。<strong>本项目没用</strong>——样本自带分类码，取码即可；没有分类码的原始数据，PMF 近似扛不住（实测空值 11.6% → 20.7%）。</td></tr>
+      <tr><th>LAStools</th><td>lasground/las2dem 的商业实现，地面分类口碑最稳的一档；价格量级：单工具千余欧元起，全套年费数千欧元。</td></tr>
+      <tr><th>CloudCompare（+CSF 插件）</th><td>免费，交互式看云、切剖面、做 CSF 地面提取。横向评测里它的地面分类精度低于 TerraScan 与 LAStools，但零成本、看得见，适合抽查。</td></tr>
+      <tr><th>ArcGIS Pro / Global Mapper / LP360 / LiDAR360</th><td>商业测绘台面，各自有 3–5 种地面检测法与成熟出图。单价年费从千余到两千余美元不等；LiDAR360 不公开报价。</td></tr>
+      <tr><th>WhiteboxTools / GDAL gdaldem</th><td>栅格侧工具。本项目的坡度就是 Horn 3×3，与 <code>gdaldem slope</code> 同法，可互相验算。</td></tr>
+      <tr><th>QGIS + qgis-agent、muend/geoai-skills</th><td>把 QGIS/PDAL 包成 Agent Skill 的思路（MIT，18 个 skill，含 point-cloud-lidar）。它不是让模型"想象地形"，而是调真工具、留处理脚本、交付前重开工程校验——这条纪律值得抄。</td></tr>
+      <tr><th>Potree / deck.gl / Cesium / Entwine / viewer.copc.io</th><td>点云的可视化与流式发布。本项目只出静态图，<strong>没有</strong>能拖动旋转的点云浏览器。</td></tr>
+      <tr><th>精度参照（引用，非实测）</th><td>公开横向评测中同一批样本的地面点分类 F1：TerraScan 0.885、VisionLidar 0.718、LAStools 0.716、CloudCompare 0.590。样本与区域各不相同，<strong>只能读排序，不能读绝对值</strong>。</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>这个工具还差什么（缺口清单）</h2>
+    <p class="h2sub">不列完就不算交付。下面每一条都是现在做不到的事，不是"以后再说"。</p>
+    <table>
+      <tr><th>1 地面分类只有近似法</th><td>无 PDAL/SMRF/CSF。无分类码数据只能 PMF，空值率翻倍。<strong>生产环境必须外接 PDAL。</strong></td></tr>
+      <tr><th>2 没有外部精度评估</th><td>没有 RTK 检查点、没有等高线套合，所以全页不出现"精度 ±x 米"。</td></tr>
+      <tr><th>3 不分块、不并行</th><td>单文件串行。千万点 47 秒够用，上亿点会吃满内存，需按瓦片切。</td></tr>
+      <tr><th>4 无多时相配准</th><td>只能处理单期数据，做不了变化检测与两期对比。</td></tr>
+      <tr><th>5 坐标系只认常见写法</th><td>靠解析 WKT/EPSG 字符串与少数别名，不查完整 EPSG 库；罕见基准会中止而不是猜。</td></tr>
+      <tr><th>6 无点云浏览器</th><td>交付物是静态图与栅格，没有可交互的三维浏览（Potree/deck.gl 那一类）。</td></tr>
+      <tr><th>7 没有回归测试</th><td>只有一份人工验证用例；换数据、换坐标系后靠人眼看报告，没有自动断言。</td></tr>
+      <tr><th>8 不是 Agent Skill 形态</th><td>是一支 CLI 加一份 README。要能被智能体按任务调度，还缺 SKILL.md 与结构化输入输出契约。</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>口径（复算用）</h2>
+    <table>
+      <tr><th>坐标系</th><td>复合坐标系：水平 NAD83 / Oregon GIC Lambert（美制测量英尺），垂直 NAVD88（英尺）。脚本自动识别并换算为米——不换算，栅格边长会差 3.28 倍，图能出、数全错。</td></tr>
+      <tr><th>地面点</th><td>优先取 LAS 分类码 2；无分类码时走简化渐进形态学滤波（PMF），属近似。同一文件强制 PMF 实测：DTM 空值从 11.6% 涨到 20.7%。</td></tr>
+      <tr><th>栅格化</th><td>DTM 取每格地面点最小高程，DSM 取每格全部点最大高程，CHM = DSM − DTM（负值归零）。</td></tr>
+      <tr><th>补洞</th><td>只补 10 米以内的洞（栅格)；剖面与图上显示放宽到 15 米，更远留白。任何补洞都不参与坡度与面积统计。</td></tr>
+      <tr><th>坡度</th><td>Horn 3×3，单位度；在 1.13 米原生网格上直接算，不做块平均（块平均会低估陡坡）。</td></tr>
+      <tr><th>不能拿来干什么</th><td>不能当测绘成果、不能替代 RTK 实测、不能用于土方计量；陡崖与建筑边缘的分类误差会直接进 DTM。</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>反驳位</h2>
+    <p class="h2sub">这份报告如果错了，最可能错在这几处。</p>
+    <table>
+      <tr><th>没有 PDAL 算不算专业管线</th><td>分类码齐全时，PDAL 只多一层算法库；栅格化与坡度与 GDAL 同法。需要在无分类码的原始点云上做生产级地面分类时，本题的 PMF 不够，必须上 PDAL 的 SMRF/CSF。</td></tr>
+      <tr><th>"每格 6 点"是规范值吗</th><td>不是。它是经验式，用来给默认值；正规项目要按技术设计书与实测点间距定分辨率。</td></tr>
+      <tr><th>0.103 米残差说明数据好吗</th><td>只说明栅格化自洽。栅格本身的量化误差下限约 res/3，真实精度要独立检查点。</td></tr>
+      <tr><th>剖面可以用吗</th><td>空洞率 11.6%（>15% 时禁用）；本例的平段是补齐值，不能用于纵断面设计。</td></tr>
+    </table>
+  </section>
+
+  <footer>
+    数据：<code>s3.amazonaws.com/hobu-lidar/autzen-classified.copc.laz</code>（COPC 1.4，78 MB，公开样本）<br>
+    工具：<code>D:\Place\_tools\lidar\lidar2terrain.py</code> · 制图：<code>figs/atlas5.py</code>（地图/坡度）、<code>figs/atlas3.py</code>（1 m↔30 m 对比） · 日期：2026-12-26<br>
+    复跑：<code>python lidar2terrain.py 输入.laz --out out --res auto --profile x1,y1,x2,y2</code>
+  </footer>
+
+</div>
+<script>
+(function(){
+  var range = document.getElementById('cmpRange'),
+      top   = document.getElementById('cmpTop'),
+      bar   = document.getElementById('cmpBar'),
+      knob  = document.getElementById('cmpKnob'),
+      cmp   = document.getElementById('cmp');
+  function set(p){
+    p = Math.max(0, Math.min(100, p));
+    var right = 100 - p;
+    top.style.clipPath = 'inset(0 ' + right + '% 0 0)';
+    bar.style.left = p + '%';
+    knob.style.left = p + '%';
+  }
+  range.addEventListener('input', function(){ set(+range.value); });
+  var drag = false;
+  function fromEvent(e){
+    var r = cmp.getBoundingClientRect();
+    var x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+    set(x / r.width * 100);
+  }
+  cmp.addEventListener('mousedown', function(e){ drag = true; fromEvent(e); });
+  window.addEventListener('mousemove', function(e){ if(drag) fromEvent(e); });
+  window.addEventListener('mouseup', function(){ drag = false; });
+  cmp.addEventListener('touchstart', function(e){ drag = true; fromEvent(e); }, {passive:true});
+  cmp.addEventListener('touchmove', function(e){ if(drag) fromEvent(e); }, {passive:true});
+  cmp.addEventListener('touchend', function(){ drag = false; });
+  set(50);
+})();
+</script>
+</body>
+</html>
