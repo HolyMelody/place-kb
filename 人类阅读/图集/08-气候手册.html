@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>气候手册 · 宾居地形图集 · 附册</title>
+<style>
+:root{--bg:#faf8f4;--ink:#2b231d;--dim:#6d5c4a;--rule:#e3dccf;--accent:#8a5a3b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font-family:"Noto Serif SC","Songti SC",Georgia,"Microsoft YaHei",serif;
+ font-size:17px;line-height:1.95}
+.wrap{max-width:820px;margin:0 auto;padding:56px 24px 96px}
+.kicker{font-size:12.5px;letter-spacing:.22em;color:var(--dim);margin-bottom:18px}
+h1{font-size:29px;margin:0 0 14px;line-height:1.45}
+.lede{color:var(--dim);margin:0 0 32px}
+h2{font-size:19.5px;margin:52px 0 14px;padding-top:20px;border-top:1px solid var(--rule)}
+h3{font-size:16.5px;margin:26px 0 6px}
+p{margin:0 0 14px}
+figure{margin:22px 0 26px}
+figure img{width:100%;display:block;border:1px solid var(--rule);background:#fff}
+figcaption{font-size:13px;color:var(--dim);line-height:1.75;margin-top:8px}
+.box{border:1px solid var(--rule);background:#fffdf9;border-radius:4px;padding:16px 18px;margin:18px 0;font-size:15.5px;line-height:1.85}
+.box b{color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:14.2px;margin:16px 0;line-height:1.65}
+th,td{border:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f3ede3;font-weight:600}
+td.n{font-family:"Consolas",monospace;font-size:13px;white-space:nowrap}
+.warn{border-left:3px solid #b4573f;background:#fdf4ee;padding:14px 16px;margin:18px 0;font-size:15.5px}
+.good{border-left:3px solid #3f7d5c;background:#f1f7f2;padding:14px 16px;margin:18px 0;font-size:15.5px}
+ul,ol{padding-left:22px;margin:0 0 14px}
+li{margin:5px 0}
+dl{margin:0}
+dt{font-weight:600;margin-top:16px}
+dd{margin:4px 0 0 0;color:#3a2f26}
+.foot{margin-top:60px;padding-top:18px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--dim)}
+.toc{border:1px solid var(--rule);background:#fffdf9;border-radius:4px;padding:16px 20px;font-size:15px;line-height:1.9}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px dotted #cdb9a5}
+.q{font-weight:600;color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="kicker">宾居 · 地形图集 · 附册</div>
+<h1>气候手册：十四个点位、十二个月、二十个问题</h1>
+<p class="lede">第二部讲的是"这块地上空一年发生什么"，这一册讲"落到具体的人和具体的地块上怎么办"。不新增图，把已经算出来的数字摆成能查的形态：一个村一行、一个月一条、一个问题一段回答。</p>
+
+<div class="toc">
+<b>目录</b><br>
+<a href="#h1">一 · 一个镇，两种气候</a>　<a href="#h2">二 · 十四行：每个点位的气候档案</a>　<a href="#h3">三 · 十二个月怎么过</a>　<a href="#h4">四 · 作物气候清单</a>　<a href="#h5">五 · 二十问速查</a>　<a href="#h6">六 · 十个常见误读</a>　<a href="#h7">七 · 口径与没做的</a>
+</div>
+
+<h2 id="h1">一 · 一个镇，两种气候</h2>
+
+<p>先把最反直觉的一条摆出来：<b>宾居镇镇域内，年均气温从 18.8 ℃ 到 11.7 ℃，差了 7.1 ℃；年霜日从 0.1 天到 77.7 天，差了 70 多天。</b>这不是"山上凉一点"，这是两个气候带被塞进了一个行政边界里。</p>
+
+<figure>
+<img src="img/c10-nongye-dai.webp" alt="农业气候带">
+<figcaption>图 1　六条农事带（第二部图 10）。分界高程 1630 / 1900 / 2200 / 2500 / 2800 m。底色是晕渲，不是土地利用。</figcaption>
+</figure>
+
+<p>为什么在同一个小镇里会有这种差别？因为宾居的地形是"一个坝子 + 一圈陡然抬升的山"。坝子底 1500—1560 m，往外走十几公里就上到 2600 m 以上，中间没有缓坡过渡。<b>海拔每升 100 m 降 0.65 ℃</b>，1000 m 的抬升就是 6.5 ℃——正好是一整个气候带的分量。</p>
+
+<p>这条换算关系是本册所有数字的骨架：</p>
+<div class="box">
+<b>三条换算公式（本册通用）</b><br>
+① 气温：T(z) = 18.6 ℃ − 0.0065 ×(z − 1535)<br>
+② 降水：P(z) = 886 mm + 0.101 ×(z − 1535)<br>
+③ 霜日与高温日：把 30 年逐日序列整体平移 0.0065×(z−1535) 后重新计数<br>
+<span style="color:#6d5c4a">z 为海拔（米），1535 m 是镇政府所在地。①②是线性近似，③保留了逐年波动，所以能给出"平均多少天"和"最多年多少天"。</span>
+</div>
+
+<h2 id="h2">二 · 十四行：每个点位的气候档案</h2>
+
+<p>下表按海拔从低到高排。用的是站内 <code>points.json</code> 的点位坐标（POI 级或村庄级，±50 m），高程从 8.6 m 栅格取值——<b>点位的海拔误差可能到 ±20 m，气温误差约 ±0.13 ℃</b>，够用来判断"这一带是什么气候"，不够用来判断"我家院子"。</p>
+
+<table>
+<tr><th>点位</th><th>海拔 m</th><th>年均温 ℃</th><th>年降水 mm</th><th>≤2 ℃ 日</th><th>≤0 ℃ 日</th><th>≥30 ℃ 日</th><th>生长季 天</th></tr>
+<tr><td>清河社区</td><td class="n">1515</td><td class="n">18.8</td><td class="n">884</td><td class="n">0.1</td><td class="n">0.0</td><td class="n">25.6</td><td class="n">360</td></tr>
+<tr><td>石马村委会</td><td class="n">1515</td><td class="n">18.8</td><td class="n">884</td><td class="n">0.1</td><td class="n">0.0</td><td class="n">25.6</td><td class="n">360</td></tr>
+<tr><td>龙泉村委会</td><td class="n">1519</td><td class="n">18.7</td><td class="n">884</td><td class="n">0.1</td><td class="n">0.0</td><td class="n">25.6</td><td class="n">360</td></tr>
+<tr><td>宾居社区</td><td class="n">1533</td><td class="n">18.7</td><td class="n">886</td><td class="n">0.1</td><td class="n">0.0</td><td class="n">24.3</td><td class="n">360</td></tr>
+<tr><td><b>镇政府（基准）</b></td><td class="n">1535</td><td class="n">18.6</td><td class="n">886</td><td class="n">0.1</td><td class="n">0.0</td><td class="n">24.3</td><td class="n">360</td></tr>
+<tr><td>杨官村委会</td><td class="n">1538</td><td class="n">18.6</td><td class="n">886</td><td class="n">0.1</td><td class="n">0.0</td><td class="n">24.3</td><td class="n">360</td></tr>
+<tr><td>龙口村委会</td><td class="n">1626</td><td class="n">18.0</td><td class="n">895</td><td class="n">0.4</td><td class="n">0.1</td><td class="n">16.6</td><td class="n">355</td></tr>
+<tr><td>毗村完小（村委会驻点未取得）</td><td class="n">1632</td><td class="n">18.0</td><td class="n">896</td><td class="n">0.4</td><td class="n">0.1</td><td class="n">16.6</td><td class="n">355</td></tr>
+<tr><td>沙中村</td><td class="n">1667</td><td class="n">17.8</td><td class="n">899</td><td class="n">0.6</td><td class="n">0.1</td><td class="n">13.6</td><td class="n">351</td></tr>
+<tr><td>干海子</td><td class="n">1689</td><td class="n">17.6</td><td class="n">901</td><td class="n">0.6</td><td class="n">0.1</td><td class="n">12.4</td><td class="n">350</td></tr>
+<tr><td><b>乌龙坝村委会</b></td><td class="n">2599</td><td class="n">11.7</td><td class="n">993</td><td class="n">77.7</td><td class="n">36.8</td><td class="n">0.0</td><td class="n">237</td></tr>
+</table>
+
+<p class="box" style="border:none;background:none;padding:0;font-size:14px;color:#6d5c4a">说明：表中"日"为单位面积年平均日数（30 年合计 ÷ 30）。乌龙坝海拔取自村委会点位所在的栅格；该村范围跨 2400—2800 m，村内不同地块还会再差 2—3 ℃。</p>
+
+<p>这张表最有用的一行是最后一行。乌龙坝年均 11.7 ℃、生长季只有 237 天、一年里 78 天最低气温低于 2 ℃、37 天低于 0 ℃——<b>这个村和坝区的差别，相当于从昆明走到香格里拉</b>。同一个镇，同一个季节，坝区在防葡萄日灼，山上在防马铃薯霜冻。</p>
+
+<p>而坝区五个点位（清河、石马、龙泉、宾居、杨官、镇政府）挤在 1515—1538 m 的 23 m 高差里，气候几乎一模一样：<b>年均温都在 18.6—18.8 ℃，霜日都在 0.1 天，生长季 360 天。</b>换句话说，坝区内部的"哪儿更暖和"没有意义，差不到 0.2 ℃；真正有差别的是坝区与山坡之间。</p>
+
+<h3>积温：比年均温更能说明能种什么</h3>
+
+<p>年均温是个粗糙指标。农业上更常用的是<b>≥10 ℃ 有效积温</b>（GDD10，把每天超过 10 ℃ 的部分累加）：</p>
+
+<table>
+<tr><th>位置</th><th>海拔 m</th><th>GDD10 均值</th><th>最少年—最多年</th><th>能覆盖的作物类型</th></tr>
+<tr><td>坝区（镇政府）</td><td class="n">1535</td><td class="n">3163 ℃·d</td><td class="n">2772—3565</td><td>早中熟葡萄、柑橘、石榴、水稻、冬早蔬菜</td></tr>
+<tr><td>沙中村</td><td class="n">1667</td><td class="n">2857 ℃·d</td><td class="n">2470—3252</td><td>中熟葡萄、玉米、烤烟</td></tr>
+<tr><td>乌龙坝</td><td class="n">2599</td><td class="n">1067 ℃·d</td><td class="n">830—1308</td><td>马铃薯、春小麦、药材、牧草、耐寒树种</td></tr>
+</table>
+
+<p>坝区 3163 ℃·d 这个数是什么水平？葡萄早熟品种通常要 2500—2800，中熟 2800—3200，晚熟 3200 以上——<b>坝区刚好卡在中熟偏晚的门槛上，所以本地能种出糖度高的中晚熟品种，但晚熟极晚熟品种有风险</b>。而乌龙坝 1067 ℃·d，只够一季马铃薯（通常 1000—1400），种葡萄连早熟品种都不够。</p>
+
+<h2 id="h3">三 · 十二个月怎么过</h2>
+
+<p>下面这张表是本册的核心。每行一个月：气候数字（30 年均值）+ 这个月该干什么 + 这个月容易出什么事。<b>数字列可以直接引用，判断列要结合当年的实际天气修正。</b></p>
+
+<table>
+<tr><th>月</th><th>均温<br>℃</th><th>日最高<br>均 ℃</th><th>日最低<br>均 ℃</th><th>降水<br>mm</th><th>蒸散<br>mm</th><th>雨日<br>天</th><th>相对<br>湿度 %</th></tr>
+<tr><td>1 月</td><td class="n">12.0</td><td class="n">18.1</td><td class="n">6.6</td><td class="n">16</td><td class="n">76</td><td class="n">2.7</td><td class="n">61</td></tr>
+<tr><td>2 月</td><td class="n">14.1</td><td class="n">20.7</td><td class="n">8.0</td><td class="n">12</td><td class="n">91</td><td class="n">2.5</td><td class="n">55</td></tr>
+<tr><td>3 月</td><td class="n">17.4</td><td class="n">24.1</td><td class="n">11.0</td><td class="n">17</td><td class="n">125</td><td class="n">3.5</td><td class="n">51</td></tr>
+<tr><td>4 月</td><td class="n">20.2</td><td class="n">26.8</td><td class="n">14.0</td><td class="n">31</td><td class="n">137</td><td class="n">5.5</td><td class="n">54</td></tr>
+<tr><td>5 月</td><td class="n">22.2</td><td class="n">28.1</td><td class="n">16.8</td><td class="n">92</td><td class="n">136</td><td class="n">9.6</td><td class="n">63</td></tr>
+<tr><td>6 月</td><td class="n">23.3</td><td class="n">28.2</td><td class="n">19.5</td><td class="n">162</td><td class="n">115</td><td class="n">17.6</td><td class="n">76</td></tr>
+<tr><td>7 月</td><td class="n">22.8</td><td class="n">27.0</td><td class="n">19.8</td><td class="n">232</td><td class="n">101</td><td class="n">23.2</td><td class="n">84</td></tr>
+<tr><td>8 月</td><td class="n">22.5</td><td class="n">26.8</td><td class="n">19.3</td><td class="n">221</td><td class="n">101</td><td class="n">23.7</td><td class="n">84</td></tr>
+<tr><td>9 月</td><td class="n">21.4</td><td class="n">25.7</td><td class="n">18.2</td><td class="n">160</td><td class="n">89</td><td class="n">20.2</td><td class="n">83</td></tr>
+<tr><td>10 月</td><td class="n">19.2</td><td class="n">23.8</td><td class="n">15.7</td><td class="n">79</td><td class="n">82</td><td class="n">11.8</td><td class="n">79</td></tr>
+<tr><td>11 月</td><td class="n">15.6</td><td class="n">21.0</td><td class="n">11.2</td><td class="n">23</td><td class="n">73</td><td class="n">3.9</td><td class="n">71</td></tr>
+<tr><td>12 月</td><td class="n">12.7</td><td class="n">18.5</td><td class="n">7.9</td><td class="n">9</td><td class="n">68</td><td class="n">1.9</td><td class="n">67</td></tr>
+</table>
+
+<h3>1 月：全年最冷，但不结冰</h3>
+<p>均温 12.0 ℃，日最低均 6.6 ℃，降水 16 mm。<b>该干的</b>：清园、修剪、施基肥；水利上检查渠道，这是全年最闲的月份。<b>要防的</b>：晴夜辐射降温，清晨低洼田可能到 0—3 ℃（图上 30 年只 3 天 ≤2 ℃，但洼地另算）；风大而干，果园防火。<b>生活</b>：白天 18 ℃ 穿单衣，清晨 6 ℃ 要外套，一天两季。</p>
+
+<h3>2 月：干到极点的前奏</h3>
+<p>均温 14.1 ℃，降水只有 12 mm（全年最少），相对湿度 55%。<b>该干的</b>：春灌准备、育苗棚搭建；葡萄催芽水要跟上。<b>要防的</b>：土壤干裂、苗床失水；这个月的风开始起势，棚膜要压牢。<b>注意</b>：2 月的 12 mm 是 30 年平均，有的年份整月滴雨不下。</p>
+
+<h3>3 月：全年最干的一个月</h3>
+<p>均温 17.4 ℃，降水 17 mm，蒸发 125 mm，相对湿度 51%——<b>全年最干</b>。<b>该干的</b>：葡萄出土上架、柑橘春梢管理、灌水。<b>要防的</b>：干热风伤新梢；土壤水分亏到 100 mm 以上，滴灌要开。<b>生活</b>：皮肤、鼻咽最难受的月份，加湿器必须开。</p>
+
+<h3>4 月：辐射最强，水最紧</h3>
+<p>均温 20.2 ℃，降水 31 mm，蒸散 137 mm（全年最高），太阳辐射 679 MJ/m²（全年最高）。<b>该干的</b>：葡萄花期前后水肥、柑橘保花保果、玉米播种（等雨）。<b>要防的</b>：<b>春旱</b>——收支差 −106 mm，是全年最紧的月份；高温干热风可能让花期坐果率掉。<b>这一条要记住</b>：4 月不是"雨开始多"，是"最缺水"。</p>
+
+<h3>5 月：雨季的门槛</h3>
+<p>均温 22.2 ℃，降水 92 mm（比 4 月跳 3 倍），雨日 9.6 天。<b>该干的</b>：玉米、水稻栽插趁雨；葡萄膨果水。<b>要防的</b>：雨季开始期年际差很大（有的 5 月中就下，有的拖到 6 月中），"等雨播种"要留退路——预备灌溉。<b>另外</b>：5 月是极端高温的月份，37.2 ℃ 的纪录就在 5 月底。</p>
+
+<h3>6 月：雨热同季正式开始</h3>
+<p>均温 23.3 ℃（全年最热月），降水 162 mm，雨日 17.6 天，湿度跳到 76%。<b>该干的</b>：玉米追肥、水稻分蘖、葡萄套袋。<b>要防的</b>：暴雨（6 月是日雨 84.8 mm 那种事件的高发月）、病害随湿度上来（霜霉、炭疽）。<b>生活</b>：从干转湿的转折月，衣柜、粮食要开始防潮。</p>
+
+<h3>7 月：雨最多，也最闷</h3>
+<p>均温 22.8 ℃，降水 232 mm（全年最多），雨日 23.2 天，湿度 84%。<b>该干的</b>：排水沟清淤、果园排水；葡萄成熟前控水。<b>要防的</b>：内涝（坝区低洼地）、裂果、坡地塌方；连续阴雨导致的光照不足。<b>生活</b>：衣服难干，除湿机派上用场。</p>
+
+<h3>8 月：和 7 月几乎一样</h3>
+<p>均温 22.5 ℃，降水 221 mm，雨日 23.7 天（全年最多）。<b>该干的</b>：葡萄采收（早中熟）、烤烟采收烘烤。<b>要防的</b>：采收期遇连续雨，烂果与烘烤难度同时上升；山地路滑。<b>别以为</b>：8 月平均气温比 7 月只低 0.3 ℃，"立秋"在这里没有气候意义。</p>
+
+<h3>9 月：雨季尾声，收获季</h3>
+<p>均温 21.4 ℃，降水 160 mm，雨日 20.2 天。<b>该干的</b>：秋收、秋播（晚秋作物）、蓄水。<b>要防的</b>：连阴雨导致收获期推迟、霉变；水库蓄水要看 9 月的雨。</p>
+
+<h3>10 月：雨季结束的转折</h3>
+<p>均温 19.2 ℃，降水 79 mm，雨日 11.8 天，湿度 79%。<b>该干的</b>：冬早蔬菜定植、果园秋施基肥、修缮水利。<b>要防的</b>：雨季结束期的最后一场暴雨；昼夜温差拉大（日较差 8.1 ℃）。<b>生活</b>：一年里最舒服的月份。</p>
+
+<h3>11 月：干季开始</h3>
+<p>均温 15.6 ℃，降水 23 mm，蒸散 73 mm。<b>该干的</b>：冬灌、果树越冬准备、蔬菜保温。<b>要防的</b>：土壤失水快；早晨开始有凉意（日最低 11.2 ℃）。</p>
+
+<h3>12 月：干、晴、温差大</h3>
+<p>均温 12.7 ℃，降水 9 mm（全年最少），湿度 67%。<b>该干的</b>：修剪、清园、积肥。<b>要防的</b>：晴夜低温（历史极值 0.05 ℃ 出现在 12 月 17 日）；风干物燥，防火。<b>生活</b>：白天 18.5 ℃、清晨 7.9 ℃，一天差 10.6 ℃。</p>
+
+<h2 id="h4">四 · 作物气候清单</h2>
+
+<p>下表把本地主要作物（以及"能不能引进"的候选）逐个对照气候条件。<b>阈值是文献常用区间，不是本地试验结果</b>；"本地匹配"一列是基于本册数字的判断。</p>
+
+<table>
+<tr><th>作物</th><th>热量需求（GDD10）</th><th>关键限制</th><th>坝区（3163）</th><th>半山（≈2850）</th><th>高山（1067）</th></tr>
+<tr><td>葡萄（早熟）</td><td class="n">2500—2800</td><td>成熟期怕连雨、怕日灼</td><td>充裕，可提前</td><td>刚好</td><td>不够</td></tr>
+<tr><td>葡萄（中熟）</td><td class="n">2800—3200</td><td>同上，另怕秋季低温</td><td>刚好，是本地的甜点区</td><td>临界，需选早熟替代</td><td>不够</td></tr>
+<tr><td>葡萄（晚熟）</td><td class="n">3200 以上</td><td>需长生长季 + 秋季干燥</td><td>偏紧，遇上低温年不足</td><td>不够</td><td>不够</td></tr>
+<tr><td>柑橘（沃柑/椪柑）</td><td class="n">≥10 ℃ 年积温 5000 以上（含冬季）</td><td>极端低温 &lt;−3 ℃ 会冻伤；需年均 16 ℃ 以上</td><td>适宜（极端最低 0.1 ℃）</td><td>临界（霜日 0.6 天，洼地有风险）</td><td>不适宜（霜日 78 天）</td></tr>
+<tr><td>石榴</td><td class="n">3000 以上</td><td>花期怕阴雨；喜干热</td><td>适宜，品质好</td><td>临界</td><td>不适宜</td></tr>
+<tr><td>枇杷</td><td class="n">年均 15—17 ℃、冬无严寒</td><td>幼果期怕霜</td><td>适宜</td><td>需选晚花品种避霜</td><td>不适宜</td></tr>
+<tr><td>水稻（一季中稻）</td><td class="n">2500—3000</td><td>需灌溉；抽穗期怕低温</td><td>适宜（有水源处）</td><td>偏紧</td><td>不适宜</td></tr>
+<tr><td>玉米</td><td class="n">2200—2800</td><td>花期怕干旱与高温</td><td>适宜（需灌溉）</td><td>适宜</td><td>只能早熟种</td></tr>
+<tr><td>烤烟</td><td class="n">2600—3000</td><td>成熟期需少雨、昼夜温差大</td><td>适宜，但成熟期遇雨季要抢收</td><td>更适宜（雨略少、温差大）</td><td>不适宜（热量不足）</td></tr>
+<tr><td>核桃</td><td class="n">年均 8—15 ℃、无霜期 150 天以上</td><td>花期怕晚霜</td><td>海拔偏低、品质一般</td><td>适宜带</td><td>接近上限（237 天生长季）</td></tr>
+<tr><td>花椒</td><td class="n">年均 10—15 ℃、喜光耐旱</td><td>怕涝</td><td>偏热，产量一般</td><td>适宜</td><td>临界</td></tr>
+<tr><td>马铃薯（一季）</td><td class="n">1000—1400</td><td>块茎期怕高温（&gt;25 ℃ 停止膨大）</td><td>冬作可，春作偏热</td><td>可作</td><td>最适宜带</td></tr>
+<tr><td>中药材（当归/木香类）</td><td class="n">年均 8—12 ℃、凉爽</td><td>怕热、怕积水</td><td>不适宜（太热）</td><td>部分适宜</td><td>适宜带</td></tr>
+<tr><td>牧草/草甸</td><td class="n">年均 &lt;12 ℃</td><td>—</td><td>—</td><td>可作</td><td>适宜（生态优先）</td></tr>
+</table>
+
+<div class="warn">
+<b>别把这张表当"能不能种"的批文。</b>热量只是第一道门槛，后面还有水（坝区年亏 351 mm）、土壤、市场、劳力、道路。反过来说，热量达不到的作物，靠技术也很难补——比如在乌龙坝种晚熟葡萄，加温、补光、避雨全上，成本也压不住。这张表用来<b>快速排除不可能</b>，不用来保证"一定行"。
+</div>
+
+<h2 id="h5">五 · 二十问速查</h2>
+
+<dl>
+<dt class="q">1. 一年里最难受的是哪几个月？</dt>
+<dd>3—4 月（最干、辐射最强、风起）和 7—8 月（最湿、雨日 23 天、衣物难干）。前者伤皮肤和苗，后者伤心情和仓储。</dd>
+
+<dt class="q">2. 什么时候来最舒服？</dt>
+<dd>10 月中到 11 月中，以及 2 月末到 3 月初。前者雨季刚过、空气清、日较差 8 ℃；后者白天 20 ℃ 出头、雨少。</dd>
+
+<dt class="q">3. 雨季到底几号开始？</dt>
+<dd>没有固定日期。30 年里 5 月下旬到 6 月中旬都有，5—10 月合计占全年降水 89.7%。要判断当年，看 5 月降水量是否超过 60 mm——过了就是雨季开了。</dd>
+
+<dt class="q">4. 冬天会下雪吗？</dt>
+<dd>坝区不会。30 年最低气温 0.05 ℃（2013-12-17），没到结冰的程度。2500 m 以上会有积雪，乌龙坝一带冬季有霜 78 天。</dd>
+
+<dt class="q">5. 要不要买除湿机？</dt>
+<dd>要。7—8 月相对湿度 84%、雨日 23 天，室内霉变与衣物返潮是常态。同时要买加湿器——3 月湿度 51%，两头都极端。</dd>
+
+<dt class="q">6. 空调需要制冷吗？</dt>
+<dd>需要，但用量不大。≥30 ℃ 年均 24 天，极端 37.2 ℃；夜里很少超过 25 ℃（7 月夜间均 19.8 ℃）。真正需要的是"除湿"模式。</dd>
+
+<dt class="q">7. 太阳能热水器好用吗？</dt>
+<dd>好用。年辐射 1747 kWh/m²（第二部口径），旱季晴天率极高；雨季 7—8 月要备电辅热。</dd>
+
+<dt class="q">8. 晾衣服一般几天干？</dt>
+<dd>旱季当天干；雨季（7—8 月）室内 2—3 天，室外遇连雨不干。65.3% 的日子降水不到 1 mm，所以"大部分时候很好晾"。</dd>
+
+<dt class="q">9. 什么时候容易停电/停水？</dt>
+<dd>本库没有停电记录，NOT RUN。可推断的风险期：7—8 月强对流（雷击线路）、1—2 月大风。停水风险集中在 3—5 月（水源最紧）。</dd>
+
+<dt class="q">10. 种葡萄什么时候要防什么？</dt>
+<dd>3 月防干热风伤芽、4 月防花期缺水（亏 106 mm）、6 月防霜霉随湿度上来、7—8 月防裂果与日灼、9—10 月防采收期连雨。</dd>
+
+<dt class="q">11. 为什么坝区葡萄甜？</dt>
+<dd>三个条件叠加：生长季 360 天、辐射强（4 月 679 MJ/m² 全年最高）、成熟期（8—10 月）雨开始减少、日较差大。糖分积累靠辐射与温差，不靠高温。</dd>
+
+<dt class="q">12. 春旱到底多严重？</dt>
+<dd>4 月降水 31 mm、蒸散 137 mm，净亏 106 mm；3 月亏 108 mm。连续两个月每月亏 100 mm，等于每亩少 67 立方米水。</dd>
+
+<dt class="q">13. 山上为什么雨多？</dt>
+<dd>地形抬升。降水随高度每 100 m 增 10.1 mm（8 个格点拟合，R²=0.71）。坝区 886 mm，山顶约 1046 mm。</dd>
+
+<dt class="q">14. 一年下几场大雨？</dt>
+<dd>≥10 mm 的 35.5 天、≥25 mm 的 5.9 天、≥50 mm 的 0.47 天（两年一次）。最大日雨 84.8 mm（2014-06-07）。</dd>
+
+<dt class="q">15. 会不会有冰雹？</dt>
+<dd>本库没有冰雹记录，NOT RUN。云南高原春季强对流有冰雹可能，防雹要靠气象预警与防雹网，不能靠本册推断。</dd>
+
+<dt class="q">16. 风大不大？要不要防风？</dt>
+<dd>年平均 3.2 m/s、95% 分位 5.4 m/s，不算大风。但主导风集中在东南（28.7%），大棚、遮阳网要按东南向来风加固。</dd>
+
+<dt class="q">17. 什么时候最适合建房施工？</dt>
+<dd>11 月到次年 4 月：雨少、地基干、施工期长。避开 6—9 月（雨日 20 天以上，混凝土养护与土方都难）。</dd>
+
+<dt class="q">18. 屋顶朝哪边好？</dt>
+<dd>正南偏西 5—10°（第二部第四部会细讲坡面辐射，本册只给结论：本地最佳倾角约 23°，朝南即可，不必追角度）。</dd>
+
+<dt class="q">19. 这里的气候在变吗？</dt>
+<dd>30 年气温趋势 +0.48 ℃/10 年，方向明确；降水趋势 +144 mm/10 年被最后几年偏湿抬高了，不能当预测。可靠的说法是"这 30 年没有变干的迹象"。</dd>
+
+<dt class="q">20. 这套数字能直接写进报告吗？</dt>
+<dd>能，但要连口径一起写：再分析格点 9 km、高程订正 +5.85 ℃、降水按梯度外推到坝区 886 mm。只写"年降水 1055 mm"会被本地人质疑，因为那是山地格点的值。</dd>
+</dl>
+
+<h2 id="h6">六 · 十个常见误读</h2>
+
+<ol>
+<li><b>"云南四季如春，这里也差不多。"</b>不对。这里是干热河谷，年均 18.6 ℃，比昆明高 3—4 ℃；季节感来自雨，不来自温度。</li>
+<li><b>"海拔高所以凉快。"</b>方向对，量级常被高估。升 100 m 只降 0.65 ℃，从坝区到乌龙坝 1064 m 才降 6.9 ℃。</li>
+<li><b>"雨季就是天天下雨。"</b>7 月雨日 23 天，但其中多数是小雨；≥25 mm 的日子一年只有 5.9 天。</li>
+<li><b>"冬天不冷，不用取暖。"</b>白天不冷，清晨 6—7 ℃，室内无供暖时体感更冷；这是日较差 11 ℃ 的算术结果，不是错觉。</li>
+<li><b>"山上的雨和坝子一样多。"</b>差两成。坝区 886 mm、山顶约 1046 mm，梯度 10.1 mm/100 m。</li>
+<li><b>"霜冻只看季节。"</b>霜是高度问题：坝区 0.1 天、半山 0.6 天、高山 78 天。同一个 1 月，三个地方三种情况。</li>
+<li><b>"气温年较差大，所以冬天冷。"</b>年较差只有 11.3 ℃（6 月 23.3、1 月 12.0），小得出奇；真正大的是日较差（11 ℃）。</li>
+<li><b>"最热一定在 7 月。"</b>极端最高 37.2 ℃ 在 5 月底。7—8 月有雨蒸腾，气温反而压得住。</li>
+<li><b>"降水多就不缺水。"</b>年降水 1055 mm（坝区 886）小于蒸散 1237 mm，全年净亏；亏缺集中在 3—5 月。</li>
+<li><b>"这套图是实拍照片。"</b>不是。所有面都是模型或插值算出来的，只有气温、降水的时间序列来自再分析，点位来自 POI 库。</li>
+</ol>
+
+<h2 id="h7">七 · 口径与没做的</h2>
+
+<table>
+<tr><th>项目</th><th>口径</th><th>不确定性</th></tr>
+<tr><td>气温（年、月、日）</td><td class="n">再分析格点 25.629 N / 100.452 E，格点高程 2435 m，+5.85 ℃ 订正到 1535 m</td><td>绝对值 ±1 ℃；日最低温被平滑，霜判据偏保守</td></tr>
+<tr><td>降水平均</td><td class="n">同格点 1055 mm；坝区按梯度外推 886 mm</td><td>格点在山上，含地形抬升；坝区实测未取得</td></tr>
+<tr><td>各村气温</td><td class="n">按点位高程 + 递减率换算</td><td>点位高程 ±20 m → 气温 ±0.13 ℃</td></tr>
+<tr><td>各村霜日</td><td class="n">逐日最低温整体平移后计数（30 年 ÷ 30）</td><td>低洼地实际更冷；未考虑逆温</td></tr>
+<tr><td>GDD10</td><td class="n">逐日均温减 10 后累加，年均值与极值</td><td>用日均温，与农业常用"日平均法"一致；不同算法差 5%</td></tr>
+<tr><td>作物阈值</td><td class="n">文献常用区间</td><td>品种差异大，非本地试验</td></tr>
+</table>
+
+<p><b>NOT RUN（本册没做、也不假装做了）：</b>气象站逐日实测对照、短历时雨强与重现期、冰雹与雷暴日数、日照时数、雾日与逆温、土壤水分实测、各村小气候实测（温度链）、停电停水记录、作物产量与气候的本地回归。</p>
+
+<h2>反驳位</h2>
+<table>
+<tr><th>主张</th><th>反对方可能怎么说</th><th>适用边界</th><th>什么证据能推翻</th></tr>
+<tr><td>乌龙坝年均 11.7 ℃、霜日 78 天</td><td>"我们村没那么冷"</td><td>点位高程 2599 m，按递减率换算</td><td>村内温度计一年记录，年均温差 &gt;1.5 ℃</td></tr>
+<tr><td>坝区 GDD10 3163</td><td>"葡萄积温不止这个数"</td><td>日均温法、30 年均值</td><td>用逐时温度重算，差值 &gt;10%</td></tr>
+<tr><td>4 月最缺水</td><td>"5 月更干"</td><td>月尺度降水−蒸散</td><td>连续 5 年 4 月降水 &gt;100 mm 的记录</td></tr>
+<tr><td>作物阈值表可用</td><td>"我们这儿种成了表里说不行的"</td><td>文献区间，非本地试验</td><td>本地 3 年以上成功栽培记录 + 产量数据</td></tr>
+</table>
+
+<div class="foot">
+数据：Open-Meteo Archive（1996—2025 逐日，10,958 天）＋ terrarium z14 高程 ＋ 站内 points.json 点位｜制图：2026-12-26｜全部数字可由 <code>C:\tmp\geo\</code> 下脚本复算<br>
+第二部《天气与气候》：<a href="02-天气与气候.html">02-天气与气候.html</a>　｜　总目录：<a href="index.html">index.html</a>
+</div>
+</div>
+</body>
+</html>
