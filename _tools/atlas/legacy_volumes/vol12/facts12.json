@@ -1,0 +1,543 @@
+{
+ "meta": {
+  "source": "Open-Meteo Archive 1996—2025 逐日 10958 天；village_climate.json；precip_lapse.json；dem.npy",
+  "correction": "raw tmean + 5.85 ℃ 订正到 1535 m；递减率 0.0065 ℃/m",
+  "guarantee_def": "80% 保证率：30 年中至少 24 年满足阈值；初日取 20% 分位（偏早安全），终日取 80% 分位（偏晚安全）",
+  "generated": "2026-12-26"
+ },
+ "bands": {
+  "baqu": {
+   "name": "坝区",
+   "z": 1535,
+   "zlabel": "1515—1540 m",
+   "T_mean": 18.6,
+   "P_mm": 885.8,
+   "gdd10_mean": 3163.0,
+   "gdd10_min": 2772,
+   "gdd10_max": 3565,
+   "f2_mean": 0.1,
+   "f2_max": 1,
+   "f0_mean": 0.0,
+   "f0_max": 0,
+   "h30_mean": 24.3,
+   "h30_max": 65,
+   "g10_mean": 360.0
+  },
+  "banshan_low": {
+   "name": "低半山",
+   "z": 1632,
+   "zlabel": "1626—1632 m",
+   "T_mean": 18.0,
+   "P_mm": 895.6,
+   "gdd10_mean": 2937.0,
+   "gdd10_min": 2549,
+   "gdd10_max": 3335,
+   "f2_mean": 0.4,
+   "f2_max": 4,
+   "f0_mean": 0.1,
+   "f0_max": 1,
+   "h30_mean": 16.6,
+   "h30_max": 52,
+   "g10_mean": 355.0
+  },
+  "banshan_high": {
+   "name": "高半山",
+   "z": 1667,
+   "zlabel": "1667—1689 m",
+   "T_mean": 17.8,
+   "P_mm": 899.1,
+   "gdd10_mean": 2857.0,
+   "gdd10_min": 2470,
+   "gdd10_max": 3252,
+   "f2_mean": 0.6,
+   "f2_max": 5,
+   "f0_mean": 0.1,
+   "f0_max": 1,
+   "h30_mean": 13.6,
+   "h30_max": 46,
+   "g10_mean": 351.0
+  },
+  "wulong": {
+   "name": "乌龙坝",
+   "z": 2599,
+   "zlabel": "2599 m",
+   "T_mean": 11.7,
+   "P_mm": 993.4,
+   "gdd10_mean": 1067.0,
+   "gdd10_min": 830,
+   "gdd10_max": 1308,
+   "f2_mean": 77.7,
+   "f2_max": 112,
+   "f0_mean": 36.8,
+   "f0_max": 57,
+   "h30_mean": 0.0,
+   "h30_max": 1,
+   "g10_mean": 237.0
+  }
+ },
+ "windows": {
+  "baqu": {
+   "onset_10c": "02-01",
+   "cease_10c": "12-31",
+   "onset_15c": "03-31",
+   "last_frost2": "01-12",
+   "first_frost2": "12-16",
+   "rainy_onset": "04-04",
+   "rainy_end": "11-15",
+   "n_years": 30
+  },
+  "banshan_low": {
+   "onset_10c": "02-01",
+   "cease_10c": "12-30",
+   "onset_15c": "03-31",
+   "last_frost2": "01-28",
+   "first_frost2": "12-15",
+   "rainy_onset": "04-04",
+   "rainy_end": "11-15",
+   "n_years": 30
+  },
+  "banshan_high": {
+   "onset_10c": "02-01",
+   "cease_10c": "12-30",
+   "onset_15c": "03-31",
+   "last_frost2": "01-31",
+   "first_frost2": "12-15",
+   "rainy_onset": "04-04",
+   "rainy_end": "11-15",
+   "n_years": 30
+  },
+  "wulong": {
+   "onset_10c": "03-02",
+   "cease_10c": "11-17",
+   "onset_15c": "04-14",
+   "last_frost2": "03-25",
+   "first_frost2": "11-19",
+   "rainy_onset": "04-04",
+   "rainy_end": "11-15",
+   "n_years": 30
+  }
+ },
+ "water": {
+  "et0_published_mm": 1237.0,
+  "et0_daily_field_mm": 1193.0,
+  "et0_note": "主账采用已发布册 1237 mm；逐日 et0 字段 30 年求和为 1193 mm，差 44 mm 属字段版本/口径差，未并入主账",
+  "pr_grid_mm": 1054.5,
+  "pr_baqu_mm": 886.0,
+  "deficit_grid_mm": -182.5,
+  "deficit_baqu_mm": -351.0,
+  "m3_per_mm_per_mu": 0.667,
+  "irr_full_baqu_mm": 351.0,
+  "irr_full_baqu_m3_mu": 234.1,
+  "effective_k": 0.75,
+  "irr_eff_baqu_mm": 572.5,
+  "irr_eff_baqu_m3_mu": 381.9,
+  "monthly": {
+   "1": {
+    "pr": 16.2,
+    "et0": 75.8,
+    "deficit": -59.6
+   },
+   "2": {
+    "pr": 12.0,
+    "et0": 90.6,
+    "deficit": -78.6
+   },
+   "3": {
+    "pr": 17.0,
+    "et0": 125.5,
+    "deficit": -108.5
+   },
+   "4": {
+    "pr": 31.1,
+    "et0": 136.6,
+    "deficit": -105.5
+   },
+   "5": {
+    "pr": 91.6,
+    "et0": 135.8,
+    "deficit": -44.2
+   },
+   "6": {
+    "pr": 162.3,
+    "et0": 115.2,
+    "deficit": 47.2
+   },
+   "7": {
+    "pr": 231.7,
+    "et0": 101.0,
+    "deficit": 130.6
+   },
+   "8": {
+    "pr": 221.4,
+    "et0": 101.0,
+    "deficit": 120.4
+   },
+   "9": {
+    "pr": 160.0,
+    "et0": 89.2,
+    "deficit": 70.8
+   },
+   "10": {
+    "pr": 79.1,
+    "et0": 81.8,
+    "deficit": -2.6
+   },
+   "11": {
+    "pr": 22.6,
+    "et0": 72.7,
+    "deficit": -50.0
+   },
+   "12": {
+    "pr": 9.4,
+    "et0": 67.9,
+    "deficit": -58.5
+   }
+  },
+  "wet_season_share": 0.8972609884465238,
+  "rain_days_jul": 23.208602150537633,
+  "rain_days_aug": 23.698924731182792,
+  "pr_p10": 758.68,
+  "pr_p90": 1426.5800000000002,
+  "pr_max_day": 84.8,
+  "pr_max_day_date": "2014-06-07",
+  "max_consec_wet_days_mean": 19.8,
+  "max_consec_wet_days_max": 55
+ },
+ "slope": {
+  "share_pct": {
+   "lt5": 17.5,
+   "5_15": 26.9,
+   "15_25": 30.0,
+   "25_35": 19.6,
+   "gt35": 6.0
+  },
+  "valid_cells": 4986246,
+  "note": "DEM 8.6 m 栅格中心差分；坡度分级阈值为农地利用规范常用分界，非本地实测"
+ },
+ "boundary": {
+  "coffee": {
+   "need": "年均温 ≥20 ℃、基本无霜；GDD10 需求高（暖温—亚热带）",
+   "local": {
+    "T_baqu": 18.6,
+    "f2_baqu": 0.1,
+    "gdd_baqu": 3163.0
+   },
+   "verdict": "不能（坝区）",
+   "block": "卡在年均温：坝区 18.6 ℃，低于 20 ℃ 门槛 1.4 ℃；霜日虽仅 0.1 天，热量不足是主因"
+  },
+  "mango": {
+   "need": "年均温 22—27 ℃、≥10 ℃ 年积温 ≥5000 ℃·d；<10 ℃ 即有冷害风险",
+   "local": {
+    "T_baqu": 18.6,
+    "gdd_baqu": 3163.0,
+    "h30_baqu": 24.3
+   },
+   "verdict": "不能",
+   "block": "卡在积温与年均温：坝区 GDD10 3163、年均 18.6 ℃，距 5000 ℃·d 与 22 ℃ 差距明显；冬季偶发 ≤2 ℃ 天气构成冷害"
+  },
+  "danggui": {
+   "need": "当归/木香类：年均温 8—12 ℃、凉爽湿润、怕热怕积水；无霜期宜 150 天以上",
+   "local": {
+    "T_wulong": 11.7,
+    "gdd_wulong": 1067.0,
+    "f2_wulong": 77.7,
+    "g10_wulong": 237.0
+   },
+   "verdict": "乌龙坝一带可试，坝区不能",
+   "block": "坝区年均 18.6 ℃ 偏热；乌龙坝年均 11.7 ℃、生长季 237 天，温度带匹配，但需另验土壤排水与越夏高温"
+  }
+ },
+ "livestock": {
+  "pig": {
+   "heat": "育肥猪适宜 15—25 ℃；≥30 ℃ 日坝区 24.3 天/年，需遮荫通风",
+   "humidity": "7—8 月相对湿度 84%，高湿叠加高温易中暑与呼吸道病",
+   "rain": "雨季 5—10 月占降水 89.7%，圈舍防潮",
+   "frost": "坝区霜日 0.1 天，仔猪保温压力小；乌龙坝 77.7 天需防寒",
+   "forage": "坝区全年可青饲，高山生长季 237 天",
+   "h30_baqu": 24.3,
+   "f2_wulong": 77.7
+  },
+  "cattle": {
+   "heat": "适宜 10—20 ℃；≥30 ℃ 日坝区 24.3 天，热应激降低采食量",
+   "humidity": "雨季湿度 83—84%，注意蹄病与腐蹄",
+   "rain": "雨季坡地放牧需避雨防滑",
+   "frost": "冬晨坝区最低均 6.6 ℃，成年牛可耐；高山霜期长",
+   "forage": "半山—高山可放牧，坝区以舍饲 + 青贮为主",
+   "h30_baqu": 24.3
+  },
+  "sheep": {
+   "heat": "耐寒怕热，坝区 ≥30 ℃ 24.3 天偏热，宜半山以上",
+   "humidity": "高湿环境易患皮肤病与寄生虫",
+   "rain": "连阴雨期不宜野外放牧",
+   "frost": "高山霜日 77.7 天，羊毛覆盖可御寒，羔羊需棚圈",
+   "forage": "乌龙坝生长季 237 天，夏秋放牧、冬春补饲",
+   "g10_wulong": 237.0
+  },
+  "chicken": {
+   "heat": "蛋鸡适宜 13—24 ℃；≥30 ℃ 日 24.3 天影响产蛋率",
+   "humidity": "7—8 月湿度 84%，垫料易霉，需通风除潮",
+   "rain": "雨季球虫病风险随湿度上升",
+   "frost": "坝区基本无霜，雏鸡仍需保温",
+   "forage": "—",
+   "h30_baqu": 24.3
+  }
+ },
+ "crop_gdd_literature": {
+  "rice": {
+   "name": "水稻（一季中稻）",
+   "gdd_need": "2500—3000",
+   "gdd_need_min": 2500,
+   "gdd_need_max": 3000
+  },
+  "corn": {
+   "name": "玉米",
+   "gdd_need": "2200—2800",
+   "gdd_need_min": 2200,
+   "gdd_need_max": 2800
+  },
+  "tobacco": {
+   "name": "烤烟",
+   "gdd_need": "2600—3000",
+   "gdd_need_min": 2600,
+   "gdd_need_max": 3000
+  },
+  "garlic": {
+   "name": "大蒜（秋播越冬）",
+   "gdd_need": "1200—1800",
+   "gdd_need_min": 1200,
+   "gdd_need_max": 1800
+  },
+  "grape": {
+   "name": "葡萄（中熟）",
+   "gdd_need": "2800—3200",
+   "gdd_need_min": 2800,
+   "gdd_need_max": 3200
+  },
+  "citrus": {
+   "name": "柑橘",
+   "gdd_need": "年≥10 ℃ 积温 ≥5000（08 册口径）",
+   "gdd_need_min": 5000,
+   "gdd_need_max": null
+  },
+  "leafleg": {
+   "name": "叶菜/豆类",
+   "gdd_need": "1200—2200",
+   "gdd_need_min": 1200,
+   "gdd_need_max": 2200
+  },
+  "walnut": {
+   "name": "核桃",
+   "gdd_need": "年均 8—15 ℃、无霜期 ≥150 天",
+   "gdd_need_min": null,
+   "gdd_need_max": null
+  }
+ },
+ "hard_facts": {
+  "town_area_km2": 158.23,
+  "town_mean_elev": 1540,
+  "communities": "2 社区 + 6 村委会 + 60 自然村",
+  "county_fruit_wanmu": 42.77,
+  "county_grape_wanmu": 22.12,
+  "county_citrus_wanmu": 13.81,
+  "county_veg_wanmu": 20.23,
+  "county_garlic_wanmu": 4.89,
+  "county_scallion_wanmu": 3.46,
+  "town_fruit_wanmu": 3.52,
+  "town_veg_wanmu": 5.12,
+  "delayed_grape_elev": "1500—1700 m",
+  "band_banshan_range": "1626—1690 m",
+  "tmin_abs": 0.05,
+  "tmin_abs_date": "2013-12-17",
+  "rain_days_jul_r": 23.2,
+  "rain_days_aug_r": 23.7,
+  "pr_p10_r": 758.7,
+  "pr_p90_r": 1426.6,
+  "slope_gt15_pct": 55.6,
+  "effective_pr_baqu": 664.5,
+  "lapse_per_100m": 0.65
+ },
+ "village_ref": [
+  {
+   "id": "binju-gov",
+   "name": "镇政府",
+   "z": 1535,
+   "T": 18.6,
+   "P": 886,
+   "f2": 0.1,
+   "f0": 0.0,
+   "h30": 24.3,
+   "g10": 360,
+   "twarm": 23.3,
+   "tcold": 12.0
+  },
+  {
+   "id": "yuexi",
+   "name": "越析广场",
+   "z": 1531,
+   "T": 18.7,
+   "P": 885,
+   "f2": 0.1,
+   "f0": 0.0,
+   "h30": 24.3,
+   "g10": 360,
+   "twarm": 23.3,
+   "tcold": 12.0
+  },
+  {
+   "id": "binju-hosp",
+   "name": "镇卫生院",
+   "z": 1545,
+   "T": 18.6,
+   "P": 887,
+   "f2": 0.1,
+   "f0": 0.0,
+   "h30": 22.7,
+   "g10": 359,
+   "twarm": 23.2,
+   "tcold": 11.9
+  },
+  {
+   "id": "binju-police",
+   "name": "派出所",
+   "z": 1532,
+   "T": 18.7,
+   "P": 885,
+   "f2": 0.1,
+   "f0": 0.0,
+   "h30": 24.3,
+   "g10": 360,
+   "twarm": 23.3,
+   "tcold": 12.0
+  },
+  {
+   "id": "binju-shequ",
+   "name": "宾居社区",
+   "z": 1533,
+   "T": 18.7,
+   "P": 886,
+   "f2": 0.1,
+   "f0": 0.0,
+   "h30": 24.3,
+   "g10": 360,
+   "twarm": 23.3,
+   "tcold": 12.0
+  },
+  {
+   "id": "qinghe",
+   "name": "清河社区",
+   "z": 1515,
+   "T": 18.8,
+   "P": 884,
+   "f2": 0.1,
+   "f0": 0.0,
+   "h30": 25.6,
+   "g10": 360,
+   "twarm": 23.4,
+   "tcold": 12.1
+  },
+  {
+   "id": "picun",
+   "name": "毗村完小",
+   "z": 1632,
+   "T": 18.0,
+   "P": 896,
+   "f2": 0.4,
+   "f0": 0.1,
+   "h30": 16.6,
+   "g10": 355,
+   "twarm": 22.7,
+   "tcold": 11.3
+  },
+  {
+   "id": "longkou",
+   "name": "龙口村委会",
+   "z": 1626,
+   "T": 18.0,
+   "P": 895,
+   "f2": 0.4,
+   "f0": 0.1,
+   "h30": 16.6,
+   "g10": 355,
+   "twarm": 22.7,
+   "tcold": 11.4
+  },
+  {
+   "id": "longquan",
+   "name": "龙泉村委会",
+   "z": 1519,
+   "T": 18.7,
+   "P": 884,
+   "f2": 0.1,
+   "f0": 0.0,
+   "h30": 25.6,
+   "g10": 360,
+   "twarm": 23.4,
+   "tcold": 12.1
+  },
+  {
+   "id": "yangguan",
+   "name": "杨官村委会",
+   "z": 1538,
+   "T": 18.6,
+   "P": 886,
+   "f2": 0.1,
+   "f0": 0.0,
+   "h30": 24.3,
+   "g10": 360,
+   "twarm": 23.3,
+   "tcold": 12.0
+  },
+  {
+   "id": "shimai",
+   "name": "石马村委会",
+   "z": 1515,
+   "T": 18.8,
+   "P": 884,
+   "f2": 0.1,
+   "f0": 0.0,
+   "h30": 25.6,
+   "g10": 360,
+   "twarm": 23.4,
+   "tcold": 12.1
+  },
+  {
+   "id": "wulongba",
+   "name": "乌龙坝村委会",
+   "z": 2599,
+   "T": 11.7,
+   "P": 993,
+   "f2": 77.7,
+   "f0": 36.8,
+   "h30": 0.0,
+   "g10": 237,
+   "twarm": 16.4,
+   "tcold": 5.1
+  },
+  {
+   "id": "shazhong",
+   "name": "沙中村",
+   "z": 1667,
+   "T": 17.8,
+   "P": 899,
+   "f2": 0.6,
+   "f0": 0.1,
+   "h30": 13.6,
+   "g10": 351,
+   "twarm": 22.4,
+   "tcold": 11.1
+  },
+  {
+   "id": "gahaizi",
+   "name": "干海子",
+   "z": 1689,
+   "T": 17.6,
+   "P": 901,
+   "f2": 0.6,
+   "f0": 0.1,
+   "h30": 12.4,
+   "g10": 350,
+   "twarm": 22.3,
+   "tcold": 11.0
+  }
+ ]
+}

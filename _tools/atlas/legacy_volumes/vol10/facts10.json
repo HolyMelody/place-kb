@@ -1,0 +1,583 @@
+{
+ "meta": {
+  "lat": 25.6908,
+  "lon": 100.5208,
+  "town_px": [
+   153,
+   314
+  ],
+  "town_z": 1533.3,
+  "cs40": 43.062703895847754,
+  "shape": [
+   460,
+   433
+  ],
+  "k_radiation": 0.793,
+  "f_hour": 0.7193,
+  "PR": 0.8,
+  "eta": 0.2,
+  "source": "vol4/rad_cal.npy, rad_sky.npy, sunrise_block.npy, horizon.npz, stats4.json, spots.json; climate.json; figs4.py 口径"
+ },
+ "flat": {
+  "sky_annual": 2242.1,
+  "cal_annual": 1778.0,
+  "sky_winter": 421.9,
+  "cal_winter": 334.6,
+  "sky_summer": 677.6,
+  "cal_summer": 537.3,
+  "hours_annual_sky": 4168.5,
+  "hours_annual_cal": 2998.4,
+  "hours_winter_sky": 929.5,
+  "hours_winter_cal": 668.6,
+  "hours_summer_sky": 1119.0,
+  "hours_summer_cal": 804.9
+ },
+ "facets": {
+  "N": {
+   "az_phys": 0,
+   "sky_annual": 558.3,
+   "cal_annual": 442.7,
+   "sky_winter": 103.7,
+   "cal_winter": 82.2,
+   "sky_summer": 188.6,
+   "cal_summer": 149.6,
+   "ratio_winter_summer": 0.55,
+   "hours_annual_sky": 948.0,
+   "hours_annual_cal": 681.9,
+   "hours_winter_sky": 0.0,
+   "hours_winter_cal": 0.0,
+   "hours_summer_sky": 626.5,
+   "hours_summer_cal": 450.6
+  },
+  "NE": {
+   "az_phys": 45,
+   "sky_annual": 844.1,
+   "cal_annual": 669.4,
+   "sky_winter": 124.5,
+   "cal_winter": 98.7,
+   "sky_summer": 300.6,
+   "cal_summer": 238.4,
+   "ratio_winter_summer": 0.41,
+   "hours_annual_sky": 1538.0,
+   "hours_annual_cal": 1106.3,
+   "hours_winter_sky": 223.5,
+   "hours_winter_cal": 160.8,
+   "hours_summer_sky": 551.5,
+   "hours_summer_cal": 396.7
+  },
+  "E": {
+   "az_phys": 90,
+   "sky_annual": 1233.6,
+   "cal_annual": 978.2,
+   "sky_winter": 246.5,
+   "cal_winter": 195.5,
+   "sky_summer": 354.8,
+   "cal_summer": 281.4,
+   "ratio_winter_summer": 0.69,
+   "hours_annual_sky": 2098.5,
+   "hours_annual_cal": 1509.5,
+   "hours_winter_sky": 464.0,
+   "hours_winter_cal": 333.8,
+   "hours_summer_sky": 567.0,
+   "hours_summer_cal": 407.8
+  },
+  "SE": {
+   "az_phys": 135,
+   "sky_annual": 1361.4,
+   "cal_annual": 1079.6,
+   "sky_winter": 376.1,
+   "cal_winter": 298.2,
+   "sky_summer": 284.8,
+   "cal_summer": 225.8,
+   "ratio_winter_summer": 1.32,
+   "hours_annual_sky": 2676.5,
+   "hours_annual_cal": 1925.2,
+   "hours_winter_sky": 706.0,
+   "hours_winter_cal": 507.8,
+   "hours_summer_sky": 613.5,
+   "hours_summer_cal": 441.3
+  },
+  "S": {
+   "az_phys": 180,
+   "sky_annual": 1295.1,
+   "cal_annual": 1027.0,
+   "sky_winter": 460.0,
+   "cal_winter": 364.8,
+   "sky_summer": 169.9,
+   "cal_summer": 134.7,
+   "ratio_winter_summer": 2.71,
+   "hours_annual_sky": 3220.5,
+   "hours_annual_cal": 2316.5,
+   "hours_winter_sky": 929.5,
+   "hours_winter_cal": 668.6,
+   "hours_summer_sky": 492.5,
+   "hours_summer_cal": 354.3
+  },
+  "SW": {
+   "az_phys": 225,
+   "sky_annual": 1357.6,
+   "cal_annual": 1076.6,
+   "sky_winter": 376.7,
+   "cal_winter": 298.7,
+   "sky_summer": 280.3,
+   "cal_summer": 222.3,
+   "ratio_winter_summer": 1.34,
+   "hours_annual_sky": 2630.5,
+   "hours_annual_cal": 1892.1,
+   "hours_winter_sky": 706.0,
+   "hours_winter_cal": 507.8,
+   "hours_summer_sky": 567.5,
+   "hours_summer_cal": 408.2
+  },
+  "W": {
+   "az_phys": 270,
+   "sky_annual": 1223.1,
+   "cal_annual": 969.9,
+   "sky_winter": 247.0,
+   "cal_winter": 195.9,
+   "sky_summer": 344.8,
+   "cal_summer": 273.4,
+   "ratio_winter_summer": 0.72,
+   "hours_annual_sky": 2070.0,
+   "hours_annual_cal": 1489.0,
+   "hours_winter_sky": 465.5,
+   "hours_winter_cal": 334.8,
+   "hours_summer_sky": 552.0,
+   "hours_summer_cal": 397.1
+  },
+  "NW": {
+   "az_phys": 315,
+   "sky_annual": 833.0,
+   "cal_annual": 660.6,
+   "sky_winter": 124.6,
+   "cal_winter": 98.8,
+   "sky_summer": 291.0,
+   "cal_summer": 230.8,
+   "ratio_winter_summer": 0.43,
+   "hours_annual_sky": 1492.0,
+   "hours_annual_cal": 1073.2,
+   "hours_winter_sky": 223.5,
+   "hours_winter_cal": 160.8,
+   "hours_summer_sky": 505.5,
+   "hours_summer_cal": 363.6
+  }
+ },
+ "order_check": {
+  "rank": [
+   "SE",
+   "SW",
+   "S",
+   "E",
+   "W",
+   "NE",
+   "NW",
+   "N"
+  ],
+  "S_top": true,
+  "N_bottom": true,
+  "S_gt_N_pct": 132.0
+ },
+ "roof": [
+  {
+   "name": "最佳倾角 23° · 朝南",
+   "tilt_deg": 23.0,
+   "az_phys": 180,
+   "sky_annual": 2391.0,
+   "cal_annual": 1896.1
+  },
+  {
+   "name": "平屋面（倾角 0°）",
+   "tilt_deg": 0.0,
+   "az_phys": 180,
+   "sky_annual": 2242.1,
+   "cal_annual": 1778.0
+  },
+  {
+   "name": "15° · 朝南（缓坡屋面）",
+   "tilt_deg": 15.0,
+   "az_phys": 180,
+   "sky_annual": 2373.0,
+   "cal_annual": 1881.8
+  },
+  {
+   "name": "23° · 朝东",
+   "tilt_deg": 23.0,
+   "az_phys": 90,
+   "sky_annual": 2135.5,
+   "cal_annual": 1693.5
+  },
+  {
+   "name": "23° · 朝西",
+   "tilt_deg": 23.0,
+   "az_phys": 270,
+   "sky_annual": 2130.1,
+   "cal_annual": 1689.2
+  },
+  {
+   "name": "23° · 朝北",
+   "tilt_deg": 23.0,
+   "az_phys": 0,
+   "sky_annual": 1818.2,
+   "cal_annual": 1441.8
+  }
+ ],
+ "sun_ref": {
+  "winter_solstice": {
+   "alt": 40.87,
+   "az": 180.0,
+   "decl": -23.44
+  },
+  "summer_solstice": {
+   "alt": 87.75,
+   "az": 180.0,
+   "decl": 23.44
+  },
+  "equinox": {
+   "alt": 63.91,
+   "az": 180.0,
+   "decl": -0.4
+  }
+ },
+ "overhang": [
+  {
+   "wall": "S",
+   "date_n": 172,
+   "hour": "noon",
+   "alt": 87.7,
+   "az": 180.0,
+   "cosi": 0.039,
+   "front_facing": true,
+   "overhang_ratio_d_over_h": 0.039
+  },
+  {
+   "wall": "S",
+   "date_n": 355,
+   "hour": "noon",
+   "alt": 40.9,
+   "az": 180.0,
+   "cosi": 0.756,
+   "front_facing": true,
+   "overhang_ratio_d_over_h": 1.156
+  },
+  {
+   "wall": "S",
+   "date_n": 80,
+   "hour": "noon",
+   "alt": 63.9,
+   "az": 180.0,
+   "cosi": 0.44,
+   "front_facing": true,
+   "overhang_ratio_d_over_h": 0.49
+  },
+  {
+   "wall": "S",
+   "date_n": 172,
+   "hour": 10.0,
+   "alt": 44.9,
+   "az": 81.7,
+   "cosi": -0.102,
+   "front_facing": false,
+   "overhang_ratio_d_over_h": null
+  },
+  {
+   "wall": "S",
+   "date_n": 172,
+   "hour": 14.0,
+   "alt": 80.5,
+   "az": 258.5,
+   "cosi": 0.033,
+   "front_facing": true,
+   "overhang_ratio_d_over_h": 0.167
+  },
+  {
+   "wall": "E",
+   "date_n": 172,
+   "hour": 9.0,
+   "alt": 31.6,
+   "az": 77.2,
+   "cosi": 0.83,
+   "front_facing": true,
+   "overhang_ratio_d_over_h": 1.626
+  },
+  {
+   "wall": "E",
+   "date_n": 355,
+   "hour": 9.0,
+   "alt": 10.9,
+   "az": 122.8,
+   "cosi": 0.826,
+   "front_facing": true,
+   "overhang_ratio_d_over_h": 5.217
+  },
+  {
+   "wall": "W",
+   "date_n": 172,
+   "hour": 15.0,
+   "alt": 67.0,
+   "az": 269.8,
+   "cosi": 0.39,
+   "front_facing": true,
+   "overhang_ratio_d_over_h": 0.424
+  },
+  {
+   "wall": "W",
+   "date_n": 355,
+   "hour": 15.0,
+   "alt": 34.9,
+   "az": 209.2,
+   "cosi": 0.4,
+   "front_facing": true,
+   "overhang_ratio_d_over_h": 1.436
+  },
+  {
+   "wall": "N",
+   "date_n": 172,
+   "hour": 9.0,
+   "alt": 31.6,
+   "az": 77.2,
+   "cosi": 0.189,
+   "front_facing": true,
+   "overhang_ratio_d_over_h": 1.626
+  },
+  {
+   "wall": "N",
+   "date_n": 172,
+   "hour": 15.0,
+   "alt": 67.0,
+   "az": 269.8,
+   "cosi": -0.002,
+   "front_facing": false,
+   "overhang_ratio_d_over_h": null
+  }
+ ],
+ "overhang_design": {
+  "S_ratio_d_over_h": 0.039,
+  "S_summer_noon_alt": 87.7,
+  "S_winter_noon_alt": 40.9,
+  "S_winter_shadow_frac_of_window": 0.034,
+  "note": "d/h = cot α；阴影垂深 = d·tan α。冬至正午窗上阴影占比 < 1 表示冬季阳光可进入窗口。"
+ },
+ "drying": [
+  {
+   "month": 1,
+   "sw_mj_m2": 470.6,
+   "et0_mm": 75.8,
+   "rh_pct": 61.3,
+   "pr_mm": 16.2,
+   "tmax": 18.1,
+   "dry_days": 79.2,
+   "index": 34.0,
+   "t_clothes_rel": 1.91,
+   "t_corn_rel": 4.96,
+   "difficulty_band": "难干，需通风/除湿辅助"
+  },
+  {
+   "month": 2,
+   "sw_mj_m2": 512.2,
+   "et0_mm": 90.6,
+   "rh_pct": 54.6,
+   "pr_mm": 12.0,
+   "tmax": 20.7,
+   "dry_days": 78.5,
+   "index": 43.9,
+   "t_clothes_rel": 1.48,
+   "t_corn_rel": 3.84,
+   "difficulty_band": "难干，需通风/除湿辅助"
+  },
+  {
+   "month": 3,
+   "sw_mj_m2": 651.4,
+   "et0_mm": 125.5,
+   "rh_pct": 50.6,
+   "pr_mm": 17.0,
+   "tmax": 24.1,
+   "dry_days": 68.1,
+   "index": 61.6,
+   "t_clothes_rel": 1.05,
+   "t_corn_rel": 2.74,
+   "difficulty_band": "易干"
+  },
+  {
+   "month": 4,
+   "sw_mj_m2": 678.7,
+   "et0_mm": 136.6,
+   "rh_pct": 54.2,
+   "pr_mm": 31.1,
+   "tmax": 26.8,
+   "dry_days": 53.7,
+   "index": 64.9,
+   "t_clothes_rel": 1.0,
+   "t_corn_rel": 2.6,
+   "difficulty_band": "易干"
+  },
+  {
+   "month": 5,
+   "sw_mj_m2": 661.2,
+   "et0_mm": 135.8,
+   "rh_pct": 63.1,
+   "pr_mm": 91.6,
+   "tmax": 28.1,
+   "dry_days": 41.9,
+   "index": 57.4,
+   "t_clothes_rel": 1.13,
+   "t_corn_rel": 2.94,
+   "difficulty_band": "可晒，需翻面/延长"
+  },
+  {
+   "month": 6,
+   "sw_mj_m2": 579.5,
+   "et0_mm": 115.2,
+   "rh_pct": 76.0,
+   "pr_mm": 162.3,
+   "tmax": 28.2,
+   "dry_days": 16.6,
+   "index": 39.7,
+   "t_clothes_rel": 1.63,
+   "t_corn_rel": 4.25,
+   "difficulty_band": "难干，需通风/除湿辅助"
+  },
+  {
+   "month": 7,
+   "sw_mj_m2": 524.4,
+   "et0_mm": 101.0,
+   "rh_pct": 83.7,
+   "pr_mm": 231.7,
+   "tmax": 27.0,
+   "dry_days": 6.5,
+   "index": 25.6,
+   "t_clothes_rel": 2.54,
+   "t_corn_rel": 6.59,
+   "difficulty_band": "干得慢，宜摊薄并加强通风"
+  },
+  {
+   "month": 8,
+   "sw_mj_m2": 532.0,
+   "et0_mm": 101.0,
+   "rh_pct": 84.2,
+   "pr_mm": 221.4,
+   "tmax": 26.8,
+   "dry_days": 5.5,
+   "index": 26.3,
+   "t_clothes_rel": 2.47,
+   "t_corn_rel": 6.42,
+   "difficulty_band": "干得慢，宜摊薄并加强通风"
+  },
+  {
+   "month": 9,
+   "sw_mj_m2": 480.3,
+   "et0_mm": 89.2,
+   "rh_pct": 82.7,
+   "pr_mm": 160.0,
+   "tmax": 25.7,
+   "dry_days": 10.2,
+   "index": 25.2,
+   "t_clothes_rel": 2.58,
+   "t_corn_rel": 6.7,
+   "difficulty_band": "干得慢，宜摊薄并加强通风"
+  },
+  {
+   "month": 10,
+   "sw_mj_m2": 457.7,
+   "et0_mm": 81.8,
+   "rh_pct": 79.0,
+   "pr_mm": 79.1,
+   "tmax": 23.8,
+   "dry_days": 32.0,
+   "index": 27.8,
+   "t_clothes_rel": 2.33,
+   "t_corn_rel": 6.07,
+   "difficulty_band": "干得慢，宜摊薄并加强通风"
+  },
+  {
+   "month": 11,
+   "sw_mj_m2": 429.0,
+   "et0_mm": 72.7,
+   "rh_pct": 70.5,
+   "pr_mm": 22.6,
+   "tmax": 21.0,
+   "dry_days": 73.1,
+   "index": 29.5,
+   "t_clothes_rel": 2.2,
+   "t_corn_rel": 5.72,
+   "difficulty_band": "干得慢，宜摊薄并加强通风"
+  },
+  {
+   "month": 12,
+   "sw_mj_m2": 421.3,
+   "et0_mm": 67.9,
+   "rh_pct": 66.5,
+   "pr_mm": 9.4,
+   "tmax": 18.5,
+   "dry_days": 82.2,
+   "index": 28.7,
+   "t_clothes_rel": 2.26,
+   "t_corn_rel": 5.88,
+   "difficulty_band": "干得慢，宜摊薄并加强通风"
+  }
+ ],
+ "derived": {
+  "roof_minus_flat_sky": 148.9,
+  "roof_minus_15_sky": 18.0,
+  "winter_shadow_frac_pct": 3.4,
+  "dry_days_jul": 5.2,
+  "dry_days_aug": 4.6,
+  "block_town": 14.7,
+  "block_W": 189.5,
+  "aspect_S_sky": 2310.7,
+  "aspect_SE_sky": 2312.0,
+  "dry_days_year": 220.0,
+  "horizon_steps": 71,
+  "grid_size_m": 40,
+  "grid_note": "40 m 网格",
+  "window_h_m": 1.5,
+  "overhang_example_cm": 5.9
+ },
+ "drying_weights": {
+  "W_R": 0.3,
+  "W_E": 0.3,
+  "W_T": 0.15,
+  "W_H": 0.2,
+  "W_P": 0.15,
+  "corn_mult": 2.6,
+  "clothes_mult": 1.0
+ },
+ "pv": {
+  "poa_cal_mean": 1713.7,
+  "poa_cal_town": 1774.8,
+  "eta": 0.2,
+  "pr": 0.8,
+  "area_per_kwp_m2": 5.0,
+  "kwh_per_m2_mean": 274.2,
+  "kwh_per_m2_town": 284.0,
+  "kwh_per_kwp_mean": 1371.0,
+  "kwh_per_kwp_town": 1420.0,
+  "anchors": {
+   "yield_town_south": 1516.0,
+   "yield_2000_south": 1373.9,
+   "loss_EW_pct": 10.8,
+   "tilt_opt": 23.0
+  },
+  "derating_cases": [
+   {
+    "case": "地面光伏 · 朝南 23°（第四部口径锚点）",
+    "factor": 1.0,
+    "kwh_kwp": 1516.0
+   },
+   {
+    "case": "屋面朝南 · 通风/温升折减 0.95",
+    "factor": 0.95,
+    "kwh_kwp": 1440.2
+   },
+   {
+    "case": "BIPV 一体化 · 温升/遮挡/匹配折减 0.90",
+    "factor": 0.9,
+    "kwh_kwp": 1364.4
+   },
+   {
+    "case": "屋面东西向布置 · 朝向损失 10.8%",
+    "factor": 0.892,
+    "kwh_kwp": 1352.3
+   }
+  ]
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "meta": {
+  "lat": 25.6908,
+  "lon": 100.5208,
+  "sill": 0.9,
+  "head": 2.4,
+  "room": 4.0,
+  "eave": 0.6,
+  "f_cal": 0.7193,
+  "step_min": 10,
+  "note": "南窗（方位 180°）、无玻璃、无室内遮挡的几何上限；晴空与校准两套；不计玻璃与勒克斯"
+ },
+ "months": {
+  "1": {
+   "no_eave_sky": 155.0,
+   "no_eave_cal": 111.5,
+   "eave06_sky": 155.0,
+   "eave06_cal": 111.5
+  },
+  "2": {
+   "no_eave_sky": 168.0,
+   "no_eave_cal": 120.8,
+   "eave06_sky": 168.0,
+   "eave06_cal": 120.8
+  },
+  "3": {
+   "no_eave_sky": 222.2,
+   "no_eave_cal": 159.8,
+   "eave06_sky": 222.2,
+   "eave06_cal": 159.8
+  },
+  "4": {
+   "no_eave_sky": 240.0,
+   "no_eave_cal": 172.6,
+   "eave06_sky": 180.0,
+   "eave06_cal": 129.5
+  },
+  "5": {
+   "no_eave_sky": 186.0,
+   "no_eave_cal": 133.8,
+   "eave06_sky": 93.0,
+   "eave06_cal": 66.9
+  },
+  "6": {
+   "no_eave_sky": 105.0,
+   "no_eave_cal": 75.5,
+   "eave06_sky": 10.0,
+   "eave06_cal": 7.2
+  },
+  "7": {
+   "no_eave_sky": 144.7,
+   "no_eave_cal": 104.1,
+   "eave06_sky": 51.7,
+   "eave06_cal": 37.2
+  },
+  "8": {
+   "no_eave_sky": 242.8,
+   "no_eave_cal": 174.7,
+   "eave06_sky": 160.2,
+   "eave06_cal": 115.2
+  },
+  "9": {
+   "no_eave_sky": 230.0,
+   "no_eave_cal": 165.4,
+   "eave06_sky": 230.0,
+   "eave06_cal": 165.4
+  },
+  "10": {
+   "no_eave_sky": 206.7,
+   "no_eave_cal": 148.7,
+   "eave06_sky": 206.7,
+   "eave06_cal": 148.7
+  },
+  "11": {
+   "no_eave_sky": 160.0,
+   "no_eave_cal": 115.1,
+   "eave06_sky": 160.0,
+   "eave06_cal": 115.1
+  },
+  "12": {
+   "no_eave_sky": 139.5,
+   "no_eave_cal": 100.3,
+   "eave06_sky": 139.5,
+   "eave06_cal": 100.3
+  }
+ },
+ "annual": {
+  "no_eave_sky": 2199.8,
+  "no_eave_cal": 1582.3,
+  "eave06_sky": 1776.2,
+  "eave06_cal": 1277.6,
+  "eave_loss_pct": 19.3
+ }
+}
