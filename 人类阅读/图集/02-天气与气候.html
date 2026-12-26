@@ -35,6 +35,12 @@ li{margin:5px 0}
 .toc{border:1px solid var(--rule);background:#fffdf9;border-radius:4px;padding:16px 20px;font-size:15px;line-height:1.9}
 .toc a{color:var(--ink);text-decoration:none;border-bottom:1px dotted #cdb9a5}
 .big{font-size:20px;color:var(--accent)}
+.wx{border:1px solid var(--rule);background:#fffdf9;border-radius:4px;padding:14px 16px;margin:18px 0;font-size:15px;line-height:1.85}
+.wx-h{font-size:12.5px;letter-spacing:.14em;color:var(--dim);margin-bottom:8px}
+.wx-t{float:right;letter-spacing:0;font-size:11.5px}
+.wx-b b{font-size:20px;color:var(--accent)}
+.wx-f{margin-top:10px;padding-top:10px;border-top:1px dotted var(--rule);font-size:13.5px;color:#3a2f26}
+.wx-n{font-family:Consolas,monospace;font-size:13px}
 </style>
 </head>
 <body>
@@ -42,6 +48,26 @@ li{margin:5px 0}
 <div class="kicker">宾居 · 地形图集 · 第二部</div>
 <h1>天气与气候：一年怎么过，地怎么种</h1>
 <p class="lede">第一部讲地是什么形状，这一部讲这块地上空一年发生什么：热到几度、雨下在哪几个月、风从哪边来、什么时候会冷。十张图，全部由同一份 1996—2025 年的逐日记录算出来，参数写在每张图下面。</p>
+<div class="wx" id="wx">
+<div class="wx-h">此刻 · 宾居　<span class="wx-t" id="wx-up">读取中…</span></div>
+<div class="wx-b" id="wx-body">正在读取实况…</div>
+<div class="wx-f" id="wx-f" style="display:none"></div>
+</div>
+<script>
+(function(){var WC={0:"晴",1:"晴间多云",2:"多云",3:"阴",45:"雾",48:"雾凇",51:"小毛雨",53:"毛雨",55:"大毛雨",56:"冻毛雨",57:"强冻毛雨",61:"小雨",63:"中雨",65:"大雨",66:"冻雨",67:"强冻雨",71:"小雪",73:"中雪",75:"大雪",77:"米雪",80:"阵雨",81:"强阵雨",82:"暴阵雨",85:"阵雪",86:"强阵雪",95:"雷阵雨",96:"雷阵雨伴冰雹",99:"强雷暴冰雹"};
+function DIR(d){var n=["北","北东北","东北","东东北","东","东东南","东南","南东南","南","南西南","西南","西西南","西","西西北","西北","北西北"];return n[Math.round(d/22.5)%16];}
+fetch("_wx/now.json",{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
+ var c=d.current;
+ document.getElementById("wx-body").innerHTML="<b>"+c.temperature_2m.toFixed(1)+" ℃</b>　"+(WC[c.weather_code]||"—")+
+  "　<span class='wx-n'>体感 "+c.apparent_temperature.toFixed(1)+" ℃　湿度 "+c.relative_humidity_2m+"%　"+
+  DIR(c.wind_direction_10m)+"风 "+c.wind_speed_10m.toFixed(1)+" km/h（阵风 "+c.wind_gusts_10m.toFixed(0)+"）　云 "+c.cloud_cover+"%</span>";
+ var F=d.daily.slice(0,3).map(function(x){return x.d.slice(5)+"　"+x.tmin.toFixed(0)+"–"+x.tmax.toFixed(0)+" ℃　雨 "+x.p.toFixed(1)+" mm（"+x.pp+"%）";}).join("<br>");
+ var el=document.getElementById("wx-f");el.style.display="block";el.innerHTML="<b>未来三天</b><br>"+F;
+ var U=document.getElementById("wx-up");U.textContent=d.updated.slice(5,16)+" 更新 · 非实测";U.title=d.source;
+}).catch(function(){document.getElementById("wx-body").textContent="实况读不到（离线或数据未更新）。历史统计见第二部与附册。";});
+})();
+</script>
+
 
 <div class="toc">
 <b>这一部的顺序</b><br>
