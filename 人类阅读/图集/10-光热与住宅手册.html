@@ -206,6 +206,33 @@ dd{margin:4px 0 0 0;color:#3a2f26}
 <b>这些是室外平面受光时数，不是室内照度。</b>上表统计墙面或水平面上有多少小时太阳在前方且未被山体挡住，不含玻璃透射、窗玻璃反射、楼层遮挡与室内反射；不能换算成室内勒克斯，也不能直接当作采光系数。室内照度与采光达标属于本册 NOT RUN 范围。
 </div>
 
+<h3>室内：直射进到屋里的时数</h3>
+
+<p>把窗口当洞口算：南向窗台 0.90 m、窗顶 2.40 m、房间进深 4.00 m；太阳在正前方、且光线越过窗顶后能落到室内地面（水平进入 2.40/tanα ≤ 4.00 m）时，计一小时。另加 0.60 m 挑檐作对照：阴影垂深一旦盖过 1.50 m 窗高，该时不计。</p>
+
+<table>
+<tr><th>月</th><th>无檐 · 晴空 h</th><th>无檐 · 校准 h</th><th>檐 0.6 m · 晴空 h</th><th>檐 0.6 m · 校准 h</th></tr>
+<tr><td>1</td><td class="n">155.0</td><td class="n">111.5</td><td class="n">155.0</td><td class="n">111.5</td></tr>
+<tr><td>2</td><td class="n">168.0</td><td class="n">120.8</td><td class="n">168.0</td><td class="n">120.8</td></tr>
+<tr><td>3</td><td class="n">222.2</td><td class="n">159.8</td><td class="n">222.2</td><td class="n">159.8</td></tr>
+<tr><td>4</td><td class="n">240.0</td><td class="n">172.6</td><td class="n">180.0</td><td class="n">129.5</td></tr>
+<tr><td>5</td><td class="n">186.0</td><td class="n">133.8</td><td class="n">93.0</td><td class="n">66.9</td></tr>
+<tr><td>6</td><td class="n">105.0</td><td class="n">75.5</td><td class="n">10.0</td><td class="n">7.2</td></tr>
+<tr><td>7</td><td class="n">144.7</td><td class="n">104.1</td><td class="n">51.7</td><td class="n">37.2</td></tr>
+<tr><td>8</td><td class="n">242.8</td><td class="n">174.7</td><td class="n">160.2</td><td class="n">115.2</td></tr>
+<tr><td>9</td><td class="n">230.0</td><td class="n">165.4</td><td class="n">230.0</td><td class="n">165.4</td></tr>
+<tr><td>10</td><td class="n">206.7</td><td class="n">148.7</td><td class="n">206.7</td><td class="n">148.7</td></tr>
+<tr><td>11</td><td class="n">160.0</td><td class="n">115.1</td><td class="n">160.0</td><td class="n">115.1</td></tr>
+<tr><td>12</td><td class="n">139.5</td><td class="n">100.3</td><td class="n">139.5</td><td class="n">100.3</td></tr>
+<tr><td><b>全年</b></td><td class="n"><b>2199.8</b></td><td class="n"><b>1582.3</b></td><td class="n"><b>1776.2</b></td><td class="n"><b>1277.6</b></td></tr>
+</table>
+
+<p>三段读数。<b>①</b> 全年 2199.8 h（晴空）／1582.3 h（校准），加挑檐降到 1776.2／1277.6，少 19.3%。<b>②</b> 挑檐不碰冬天：11—3 月与无檐一模一样，4 月起才开始削；砍的是夏天——6 月 105.0 → 10.0 h、7 月 144.7 → 51.7 h，正是"夏遮冬晒"。<b>③</b> 南向 0.6 m 已够省：几何临界只要 d/h=0.039，取大是为了挡 14:00 那束偏西光。</p>
+
+<div class="warn">
+<b>这是几何上限，不是照度。</b>不含玻璃透射比、室内反射、家具遮挡与阴天。它答"一年有多少小时太阳能直射进屋"，不答"屋里多少勒克斯"；采光系数与照度达标仍在 NOT RUN。
+</div>
+
 <h2 id="s6">六 · 晾晒干燥能力</h2>
 
 <figure>
@@ -289,6 +316,7 @@ R = 月辐射 ÷ 年内最大月辐射；E = 月 ET0 ÷ 年内最大月 ET0；T 
 <tr><td>墙面/坡面辐射</td><td class="n">镇址像素 (153, 314)；12 个代表日、半小时步长、按当月天数加权；直射按太阳几何余弦投影，散射各向同性，地面反射 0.20</td><td>未含气溶胶、水汽与季节反照率变化；各向同性散射低估晴天前向散射；地块级判断需回到高分辨率地形</td></tr>
 <tr><td>校准折减 k</td><td class="n">k=0.793（ERA5 年短波 ÷ 模型镇址水平开阔年值）；校准值 = 晴空值 × k</td><td>ERA5 为 9 km 格点面平均，含云平滑；逐月 k 在 0.63—0.95，全年套 0.793 会误差月尺度结果</td></tr>
 <tr><td>受光时数</td><td class="n">晴空时数由几何计数（太阳在地平线以上、未被地形遮挡、位于墙面前方）；校准时数 = 晴空 × 0.7193</td><td>0.7193 为官方县站 2719 h 与模型均值 3780 h 的比值，非本地实测日照序列；不含云遮时数</td></tr>
+<tr><td>室内直射时数</td><td class="n">窗台 0.90 / 窗顶 2.40 / 进深 4.00 m、出檐 0.60 m；晴空几何计数，校准 = ×0.7193</td><td>不含玻璃透射、室内反射与家具遮挡；是"直射进屋"的几何上限，不是照度</td></tr>
 <tr><td>挑檐比值</td><td class="n">d/h = cot α，阴影垂深 = d·tan α；角度由太阳几何计算</td><td>临界几何值，未计窗深、窗台高度、构件厚度与风压；实际构件需结合详图复核</td></tr>
 <tr><td>干燥指数</td><td class="n">辐射、ET0、气温正向加权，湿度、降水反向加权；权重 0.30/0.30/0.15/0.20/0.15，玉米倍数 2.6</td><td>经验合成指数，非实测蒸发或脱水模型；不含物料初始含水率、铺放厚度与风速</td></tr>
 <tr><td>光伏发电</td><td class="n">年辐射 × η=0.20 × PR=0.80；1 kWp 对应 5.0 m² 组件；屋面/BIPV 折减 0.95/0.90 为经验假设</td><td>未计组件衰减、清洗、遮挡返工与逆变分级；实际以并网计量为准</td></tr>
@@ -336,7 +364,7 @@ R = 月辐射 ÷ 年内最大月辐射；E = 月 ET0 ÷ 年内最大月 ET0；T 
 
 <div class="foot">
 数据：Open-Meteo Archive（ERA5/ERA5-Land，1996—2025 逐日短波、降水、湿度、气温、ET0）；地形晴空模型自写（太阳位置、DEM 地平线、墙面/坡面接收）；高程底图 terrarium z14；地名与水系来自 OpenStreetMap，ODbL 协议<br>
-复算：脚本 <code>C:\tmp\geo\vol10_calc.py</code>，结果 <code>C:\tmp\geo\vol10\facts10.json</code>（Python 3.13 + numpy），2026-12-26 生成；引用的网格与缓存只读取自 <code>C:\tmp\geo\vol4\</code><br>
+复算：脚本 <code>C:\tmp\geo\vol10_calc.py</code>，结果 <code>C:\tmp\geo\vol10\facts10.json</code>（Python 3.13 + numpy）；室内直射时数另用 <code>C:\tmp\geo\vol10_light.py</code>，结果 <code>C:\tmp\geo\vol10\light10.json</code>；2026-12-26 生成；引用的网格与缓存只读取自 <code>C:\tmp\geo\vol4\</code><br>
 第四部《光与热》：<a href="04-光与热.html">04-光与热.html</a>　｜　附册《气候手册》：<a href="08-气候手册.html">08-气候手册.html</a>　｜　总目录：<a href="index.html">index.html</a>
 </div>
 </div>
