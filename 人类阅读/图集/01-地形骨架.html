@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>地形图集 · 宾居｜一章一图一读法</title>
+<style>
+:root{--bg:#faf8f4;--ink:#2b231d;--dim:#6d5c4a;--rule:#e3dccf;--accent:#8a5a3b;--warn:#9c4a2f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font-family:"Noto Serif SC","Songti SC",Georgia,"Microsoft YaHei",serif;
+ font-size:17px;line-height:1.95;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:56px 24px 96px}
+.kicker{font-size:12.5px;letter-spacing:.22em;color:var(--dim);margin-bottom:18px}
+h1{font-size:31px;line-height:1.4;margin:0 0 14px;font-weight:700}
+.lede{color:var(--dim);font-size:16px;margin:0 0 34px}
+h2{font-size:21px;margin:52px 0 10px;padding-top:22px;border-top:1px solid var(--rule)}
+h3{font-size:17px;margin:26px 0 8px}
+p{margin:0 0 16px}
+ul,ol{margin:0 0 18px;padding-left:22px}
+li{margin:6px 0}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid #d9c6b4}
+.toc{border:1px solid var(--rule);border-radius:4px;padding:18px 22px;margin:0 0 40px;background:#fffdf9}
+.toc b{display:block;font-size:13px;letter-spacing:.12em;color:var(--dim);margin-bottom:10px}
+.toc ol{margin:0;padding-left:20px}
+.toc li{margin:4px 0}
+.card{border:1px solid var(--rule);border-radius:4px;background:#fffdf9;padding:18px 20px;margin:22px 0}
+.card h3{margin-top:0}
+figure{margin:26px 0 30px}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:3px;background:#fff}
+figcaption{font-size:13.5px;color:var(--dim);line-height:1.8;margin-top:9px}
+.num{font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:15px}
+th,td{border-bottom:1px solid var(--rule);padding:9px 6px;text-align:left;vertical-align:top}
+th{width:38%;font-weight:600;color:var(--dim)}
+.warn{border-left:3px solid var(--warn);padding:4px 0 4px 16px;color:#5b3a2c;background:#fdf6f2}
+.foot{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="kicker">宾居 · 地形图集 · 第一部</div>
+<h1>地形图集：把一块地拆成十张图来读</h1>
+<p class="lede">这一部不讲道理，只给图和读法。每张图都能追到同一份高程数据、同一套参数；每个数字都能用一条命令重算。先看骨架，再看水、光、路、天气——顺序不能倒。</p>
+
+<div class="toc">
+<b>第一部 · 地形骨架（已出）</b>
+<ol>
+<li><a href="01-地形骨架.html">地形骨架：高程、起伏、粗糙、曲率、脊谷、坡度、坡向、山影、天际线、立体块</a>（10 图）</li>
+</ol>
+<b style="margin-top:16px">后续各部（在建，按图数计）</b>
+<ol start="2">
+<li>水与流域：汇流、沟谷、洼地、内涝、坡面流向（约 8 图）</li>
+<li>光与热：年辐射、可照时数、日出被山挡住的分钟数、阴阳坡、霜冻（约 8 图）</li>
+<li>路与视野：步行等时圈、通达度、视域、剖面十二条（约 10 图）</li>
+<li>天气与气候：实况、风玫瑰、降水、气温随高度、空气（约 10 图）</li>
+<li>地质与震动：断裂带、历史地震、烈度（约 6 图）</li>
+<li>把图连起来读：十张图对同一块地的四种读法（约 6 图）</li>
+</ol>
+</div>
+
+<h2>为什么先看骨架</h2>
+<p>一块地的所有事——水往哪儿走、霜落在哪儿、路为什么绕、柑橘为什么甜、村子为什么长在那个坡上——最后都压在同一层东西上：地面的高低。地图上看到的道路、田块、房屋是"结果"，高程是"原因"。先把原因看清，后面的图才不会互相打架。</p>
+<p>这一部一共十张图，全部来自同一份高程栅格：覆盖东经 100.386°–100.572°、北纬 25.572°–25.750°，约 <span class="num">18.7 × 19.7 km</span>、<span class="num">367 km²</span>，栅格 <span class="num">8.6 m</span>，<span class="num">2301 × 2167</span> 个格子。这比镇域界线（161.7 km²）大一圈，是为了把镇子周围的靠山一起框进来——山不在镇里，但山决定了镇里的水和光。</p>
+
+<div class="card">
+<h3>先说清楚这份数据的底细</h3>
+<ul>
+<li>来源是公开的全球高程瓦片（terrarium 编码，z14），本质上是 SRTM 一类雷达高程的再加工产品，不是实测地形图，也不是无人机测绘成果。</li>
+<li>绝对高程的误差在米级，个别陡崖处会有十几米的偏差；但<strong>相对的形状</strong>（哪里是脊、哪里是沟、坡朝哪边）是可信的，这一部所有判断都只用形状，不用绝对高程。</li>
+<li>八个村（社区）的轮廓、道路、水系这些矢量，仍以站内《地图》页那一套为准；这里的图只讲地形，不叠加行政界线，避免把"图幅边"误读成"镇界"。</li>
+</ul>
+</div>
+
+<h2>十张图</h2>
+<p>下面每张图都按同一个格式给：图、这张图在说什么、怎么读、别读错。十张连起来，是一个从"有多大落差"到"站在镇上看出去是什么样"的递进。</p>
+
+<figure>
+<img src="img/01-gaocheng.webp" alt="宾居一带高程分层设色图，橙褐越高，浅绿越低">
+<figcaption>图 1　高程：分层设色 + 多方位晕渲，细线为 100 m 等高线，粗线为 500 m。<span class="num">1464.6–3106.9 m</span>。</figcaption>
+</figure>
+
+<h2>图一 · 高程：三级台阶</h2>
+<p>这张图第一眼看到的是<strong>一大片浅绿</strong>和<strong>三面褐色</strong>。浅绿是坝子，褐色是山。中间没有过渡带，几乎是硬接上的——这正是云南"坝子"的典型样子：一块平的，被山围住，边界清楚得像刀切的。</p>
+<p>数字上：全域最低 <span class="num">1464.6 m</span>，最高 <span class="num">3106.9 m</span>，落差 <span class="num">1642 m</span>；均值 <span class="num">2141 m</span>。但均值在这里没有意义——因为分布是两峰，不是一个峰。分位数能看出来：5% 分位 1517 m、25% 分位 1749 m，这两个数挨得近，说明有四分之一的面积挤在很窄的高程带里（就是坝子）；中位数却一下跳到 2156 m，说明过半面积已经在山上。</p>
+<p>把等高线读出来，是三级台阶：</p>
+<ul>
+<li><strong>第一级 1500–1600 m</strong>：坝区。图右侧与下方那块浅绿，等高线稀到几乎看不见。这一级是集镇、主要农田、也是所有"平"的东西所在。</li>
+<li><strong>第二级 1800–2300 m</strong>：半山与山间缓坡。图上表现为等高线开始变密、但仍有大块同色斑块的区域。沙中、乌龙坝方向的村子多落在这级。</li>
+<li><strong>第三级 2300 m 以上</strong>：山脊与高峰。等高线挤成一片深褐，500 m 粗线（2500 m、3000 m）圈出几个独立的高点。这一级基本无人居住，是水源涵养与放牧的边界。</li>
+</ul>
+<p>为什么这个台阶结构重要？因为它决定了另外三件事：<strong>冷空气往哪儿沉</strong>（沉到第一级，所以坝区反而更容易霜）、<strong>水从哪儿来</strong>（第三级是集水区，第一级是受水区）、<strong>路为什么这么走</strong>（只能沿着两级之间的缓坡找缺口）。这三件事分别是后面第三、二、四部的主线。</p>
+<p class="warn"><b>别读错</b>：这张图上的"绿"不代表植被，只代表低。任何把分层设色当成土地利用图来读的做法，都会得出"坝区全是草地"这种荒唐结论。</p>
+
+<figure>
+<img src="img/02-qifu.webp" alt="局部起伏度分级图">
+<figcaption>图 2　局部起伏度：95 m 窗口内的最大高差，五级。</figcaption>
+</figure>
+
+<h2>图二 · 局部起伏度：地形有多"皱"</h2>
+<p>高程图告诉你"多高"，起伏度告诉你"多皱"。算法很直白：在每个格子上开一个 <span class="num">11 × 11</span> 的窗口（约 <span class="num">95 m</span> 见方），取窗口内的最高点减最低点，就是这一格的局部起伏度。</p>
+<p>结果分五级：<span class="num">&lt;20 m 占 28.9%</span>、<span class="num">20–50 m 占 47.4%</span>、<span class="num">50–100 m 占 23.5%</span>、<span class="num">100–200 m 只占 0.28%</span>、<span class="num">&gt;200 m 一格都没有</span>。</p>
+<p>这组数字说明一件容易被忽略的事：<strong>这块地没有"绝壁"级别的局部落差</strong>。95 m 见方内最大高差超过 100 m 的地方只有千分之三，也就是说，这里的地形是"连续起伏"而不是"断崖加平台"。对一个以农业为主的坝子来说，这是好消息：地块可以顺着坡修，不用到处做挡墙。</p>
+<p>但"没有绝壁"不等于"平"。47.4% 的面积落在 20–50 m 这一档，意味着随便走 95 m，脚下可能就有二三十米的落差——这在实地是很陡的感觉（95 m 水平距离抬 30 m，约 17°）。所以图上大片"中间色"看着温和，实走是要喘的。</p>
+<p class="warn"><b>别读错</b>：起伏度依赖窗口大小。换成 300 m 窗口，数字会整体上抬；换成 30 m 窗口，会整体下降。这一部统一用 95 m，是为了和"一个地块""一个小流域"的尺度对齐。任何引用这张图数字的地方，都必须同时说窗口多大。</p>
+
+<figure>
+<img src="img/03-cucao.webp" alt="地表粗糙度分级图">
+<figcaption>图 3　地表粗糙度：7 × 7 窗口内高程的标准差，五级。</figcaption>
+</figure>
+
+<h2>图三 · 粗糙度：起伏的"碎"与"整"</h2>
+<p>起伏度是极差（最高减最低），粗糙度是标准差。两个数一起看，才能分清"一整面陡坡"和"一堆碎坎"。</p>
+<ul>
+<li>极差大、标准差也大：又陡又碎，典型是沟谷密集的山坡。</li>
+<li>极差大、标准差小：一整面均匀的陡坡，典型是断层崖或大滑坡面。</li>
+<li>极差小、标准差小：平，典型是坝区田块。</li>
+</ul>
+<p>实测：<span class="num">&lt;1 m 占 12.3%</span>、<span class="num">1–3 m 占 16.3%</span>、<span class="num">3–6 m 占 28.7%</span>、<span class="num">6–12 m 占 38.2%</span>、<span class="num">&gt;12 m 占 4.5%</span>。众数落在 6–12 m，说明大部分山地是"中等破碎"——不是刀劈的，也不是平板，是被流水切了千万年之后的常态。</p>
+<p>粗糙度对实际事情有用：<strong>机械能不能下地</strong>。手扶拖拉机在 3 m 以内的标准差上能干活，超过 6 m 基本只能人背马驮。图 3 里颜色最深的那一圈，就是"机械到不了"的地方。</p>
+
+<figure>
+<img src="img/04-quv.webp" alt="曲率图，蓝为凹（谷），红为凸（脊）">
+<figcaption>图 4　曲率：拉普拉斯近似。蓝＝凹（汇水），红＝凸（分水）。</figcaption>
+</figure>
+
+<h2>图四 · 曲率：水是聚还是散</h2>
+<p>曲率不看高低，只看"弯向哪边"。凹的地方（蓝）像碗，水往中间聚；凸的地方（红）像扣着的碗，水往两边散。这张图是把高程做一次二阶差分得到的，正负号就是脊和谷的胚胎。</p>
+<p>读法只有一句：<strong>蓝线连着蓝线，就会连成沟；红线连着红线，就会连成脊。</strong>图 4 上那些细长的蓝色脉络，和图 5 的沟谷是同一件事的两种画法——一个是逐格算的弯，一个是多尺度比出来的相对高低。两张图互相印证，说明提取出来的谷线不是算法噪声。</p>
+<p>用处：找<strong>汇水线</strong>。要在山上修蓄水池、拦砂坝、或者判断雨水会从哪条路冲下来，看这张图比看等高线快。等高线要人眼去"猜"谷底在哪，曲率图直接把谷底涂成了蓝色。</p>
+
+<figure>
+<img src="img/05-jigu.webp" alt="山脊与沟谷图，褐色为脊，蓝灰为谷，底图为浅色晕渲">
+<figcaption>图 5　山脊与沟谷：四个尺度（5/11/21/41 格）地形位指数平均后取阈值 ±8 m。</figcaption>
+</figure>
+
+<h2>图五 · 山脊与沟谷：这块地有多"碎"</h2>
+<p>做法是把每个格子跟它周围 5、11、21、41 格范围内的平均值比，四个尺度的差加起来取平均。比周围高就是脊，比周围低就是谷。四个尺度一起用，是为了避免"小尺度上到处是脊、大尺度上到处是谷"的自相矛盾。</p>
+<p>结果：<strong>脊占 32.5%，谷占 33.9%</strong>，两者加起来 66.4%，中间过渡只占三分之一。这个比例很说明问题——通常平缓地区脊谷占比会低于 30%，这里超过 66%，说明<strong>地形被切得很彻底</strong>，几乎没有大块"不脊不谷"的平缓面。</p>
+<p>这条结论往下推一步，就是土地利用的样子：脊上种不了需水的作物，谷里才有稳定的土和水，所以人、田、路全都挤在谷线上，脊线只能做林地或放牧。图 5 的蓝灰脉络，其实和后面要出的"村子分布图"高度重合——不是巧合，是同一个原因。</p>
+
+<figure>
+<img src="img/06-podu.webp" alt="坡度五级图">
+<figcaption>图 6　坡度五级：Horn 3×3 算子，与 <code>gdaldem slope</code> 同法。</figcaption>
+</figure>
+
+<h2>图六 · 坡度：把"陡"变成可比的数</h2>
+<p>坡度是最容易被口头化的一项——"这里陡""那里缓"，说了等于没说。这张图把它分成五级，阈值沿用《水土保持法》的二十五度口径，方便和站内《自然条件》页对照。</p>
+<table>
+<tr><th>0–5°（平缓）</th><td><span class="num">17.5%</span></td></tr>
+<tr><th>5–15°（缓坡）</th><td><span class="num">26.9%</span></td></tr>
+<tr><th>15–25°（斜坡）</th><td><span class="num">30.1%</span></td></tr>
+<tr><th>25–35°（陡坡）</th><td><span class="num">19.6%</span></td></tr>
+<tr><th>&gt;35°（急坡）</th><td><span class="num">5.8%</span></td></tr>
+</table>
+<p>坡度中位 <span class="num">16.8°</span>，均值 <span class="num">17.2°</span>，95% 分位 <span class="num">35.8°</span>。</p>
+<p class="warn"><b>必须说清楚的口径差</b>：这组数字和图幅范围绑定（367 km²，含大片高山），和《自然条件》页上那组（镇界内 161.7 km²，25° 以上占 18.6%）<strong>不能直接比</strong>。同一份数据、同一个算子，只因为统计范围不同，25° 以上的占比就从 18.6% 变成 25.4%。谁把两个数放在一张表里比较，谁就在制造假结论。要看镇域口径，去看《自然条件》页；要看"这一带山地有多陡"，看这里。</p>
+<p>坡度还决定一件实际的事：<strong>能不能机耕、要不要退耕</strong>。25° 以上占 25.4%，意味着大约四分之一的地面在政策口径里属于"应当逐步退耕"的范围——但这只是地形判断，具体哪块地退、退多少，要看土地利用现状和县级规划，图不能替政策下结论。</p>
+
+<figure>
+<img src="img/07-poxiang.webp" alt="坡向八向图">
+<figcaption>图 7　坡向：八向离散配色，按方位角每 45° 一档。</figcaption>
+</figure>
+
+<h2>图七 · 坡向：阳坡少，阴坡多</h2>
+<p>坡向分布：北 <span class="num">14.7%</span>、东北 <span class="num">15.7%</span>、东 <span class="num">15.2%</span>、东南 <span class="num">13.7%</span>、南 <span class="num">11.5%</span>、西南 <span class="num">9.3%</span>、西 <span class="num">8.9%</span>、西北 <span class="num">10.9%</span>。</p>
+<p>偏北的三个方向（北、东北、西北）加起来 <span class="num">41.3%</span>，偏南的三个方向（南、西南、东南）加起来 <span class="num">34.5%</span>。也就是说，<strong>阴坡比阳坡多出近七个百分点</strong>。</p>
+<p>这不是随机数。它反映的是这一带的脊线走向：主脊大体呈西北—东南走向，脊线两侧的坡面就自然偏向东北和西南。方向一旦定了，很多事跟着定：</p>
+<ul>
+<li><strong>日照</strong>：阴坡冬天见太阳晚、收工早，同一海拔上日照时长能差一到两小时。</li>
+<li><strong>霜</strong>：阳坡白天晒得热，夜里辐射冷却也快，霜反而可能更重；阴坡气温低但变化缓。这条要在第三部"光与热"里用真实辐射数据验，现在只是提醒别想当然。</li>
+<li><strong>果树</strong>：宾川以柑橘、葡萄出名，同一品种在阳坡糖高、阴坡酸低但产量稳。这是产业上的实际问题，不是审美问题。</li>
+</ul>
+<p class="warn"><b>别读错</b>：坡向是"坡面朝向"，不是"风来的方向"。图上东南坡多，不说明东南风多——风要看第五部的风玫瑰。</p>
+
+<figure>
+<img src="img/08-shanying.webp" alt="多方位光照混合晕渲图">
+<figcaption>图 8　山影：315°/45°/200° 三个方位加权混合，垂直夸张 2 倍，只用于显示。</figcaption>
+</figure>
+
+<h2>图八 · 山影：让形状自己浮起来</h2>
+<p>晕渲的原理很朴素：假装有一束光从左上方斜照下来，算出每个格子朝光还是背光，把朝向变成明暗。它不增加任何信息，只把已经在数字里的形状翻译成人眼擅长读的东西。</p>
+<p>这张图用了三个方位的光混合（315°、45°、200°），原因是单一光源会造成"假谷"——顺着光的方向，真实的山脊会被照成一片平白。三个方位加权之后，脊背和沟底在两个方向上都留下阴影，形状更可靠。</p>
+<p>垂直夸张取 2 倍，是显示需要：真实比例下这块地太平，看不出褶皱。所以<strong>这张图不能量坡度</strong>，能量坡度的只有图 6。这是一个常见错误：拿晕渲图目测"这个坡大概 40 度"，实际可能只有 20 度。</p>
+
+<figure>
+<img src="img/09-tianjixian.webp" alt="从集镇向四周看的天际线仰角曲线">
+<figcaption>图 9　天际线：站在集镇（约 1533 m）向 360° 看，每个方向挡在眼前的山脊有多高、有多远。</figcaption>
+</figure>
+
+<h2>图九 · 天际线：站在镇上看出去</h2>
+<p>换一个视角：不看地图，改成"站在集镇上抬头"。沿 360 个方向，各画一条射线，找这条射线上仰角最大的那个点——那就是你看到的山脊线。</p>
+<p>结果：平均仰角 <span class="num">4.97°</span>，最低 <span class="num">1.30°</span>，最高 <span class="num">10.38°</span>，出现在 <span class="num">216°</span>（西南方向），那道脊在 <span class="num">22.4 km</span> 之外。</p>
+<p>这张图信息量比看上去大：</p>
+<ul>
+<li><strong>东北方向最开</strong>（仰角只有 1–2°，且持续很长一段方位）：这是坝子的出水口方向，也是冷空气进出的通道。地形上"开"的地方，风和霜的规律跟"闭"的地方完全不同。</li>
+<li><strong>西南方向最高</strong>：10.4° 的仰角意味着太阳要到相当高度才能翻过那道脊。按太阳每小时升 15° 粗算，日出会被推迟二十来分钟——这是第三部要用真实天文算法精确算的一件事。</li>
+<li><strong>平均 5° 的"碗"</strong>：四周都比自己高，说明集镇处在一个典型的盆地底部。盆地底部的气候特征（夜冷、易积雾、风小）就是从这个几何形状里长出来的。</li>
+</ul>
+<p class="warn"><b>别读错</b>：天际线只算地形遮挡，不算树、房子、雾。实地的地平线会比这条线更高（树高 10 m 在 1 km 外就抬 0.6°）。把它当成"山的轮廓"可以，当成"实际看到的地平线"不行。</p>
+
+<figure>
+<img src="img/10-liti.webp" alt="三维立体地形块">
+<figcaption>图 10　立体块：40 m 网格，垂直方向放大约 2 倍，从南偏东 52° 俯视。</figcaption>
+</figure>
+
+<h2>图十 · 立体块：把九张图合成一个直觉</h2>
+<p>前九张都是"俯视图"，读久了会失去高低的直觉。立体块把同一份高程竖起来，让人一眼看到那块平台是被三面山围住的，东北角有一个缺口——这就是前九张图合起来的形状。</p>
+<p>它能回答一个俯视图答不了的问题：<strong>这块平地的"碗沿"有多高</strong>。图上可以看到，西侧和南侧的碗沿明显比东侧厚，东北角几乎敞着。碗沿的厚薄，直接决定了冷空气往哪边流、水往哪边出、云从哪边进来。</p>
+
+<h2>十张图连起来，能读出什么</h2>
+<p>单独一张图只能回答一个问题，十张图叠在一起，能回答一类问题。这里给三条已经站得住的判断，和两条还不能下的判断。</p>
+<h3>站得住的</h3>
+<ol>
+<li><strong>这是一个被三面山围住、向东北开口的盆地底部。</strong>高程三级台阶（图 1）、平均 5° 的碗形天际线（图 9）、东北方向 1.3° 的最低仰角（图 9）、立体块的缺口（图 10），四张图相互独立地指向同一个结论。</li>
+<li><strong>地形碎，但没有绝壁。</strong>脊谷合计 66.4%（图 5），但 95 m 窗口内高差超过 100 m 的只有 0.28%（图 2）。意思是：坡多、坡长、坡连续，适合修梯田，不适合修大坝。</li>
+<li><strong>阴坡多于阳坡。</strong>偏北三向 41.3%，偏南三向 34.5%（图 7）。这对作物布局有直接影响，也是这个镇和"典型南向坝子"最大的不同。</li>
+</ol>
+<h3>还不能下的</h3>
+<ol>
+<li><strong>"坡度陡所以水土流失重"。</strong>坡度只是必要条件。没有降雨强度、没有植被覆盖、没有土壤可蚀性，就不能下这个结论。这三样要等第二部（水）和第五部（天气）补齐。</li>
+<li><strong>"阴坡多所以霜冻轻"。</strong>方向不对：霜主要取决于夜间辐射冷却和冷空气沉积，取决于谷底还是坡面，不取决于坡朝哪边。这一条必须在第三部用真实辐射和最低气温数据验过再说。</li>
+</ol>
+
+<div class="card">
+<h3>口径（复算用）</h3>
+<table>
+<tr><th>高程来源</th><td>公开全球高程瓦片（terrarium，z14），合成后裁到 100.386–100.572°E、25.572–25.750°N</td></tr>
+<tr><th>栅格</th><td>8.6 m（横向）× 8.55 m（纵向），2301 × 2167 格，约 367 km²</td></tr>
+<tr><th>坡度 / 坡向</th><td>Horn 3×3，与 <code>gdaldem slope</code> 同法；坡向以正北为 0°、顺时针</td></tr>
+<tr><th>起伏度</th><td>11 × 11 窗口极差（≈95 m）</td></tr>
+<tr><th>粗糙度</th><td>7 × 7 窗口标准差</td></tr>
+<tr><th>曲率</th><td>高斯平滑 σ=1.2 后取拉普拉斯，正=凸、负=凹，单位任意</td></tr>
+<tr><th>脊谷</th><td>5/11/21/41 格四个尺度地形位平均，阈值 ±8 m（40 m 网格）</td></tr>
+<tr><th>天际线</th><td>40 m 网格，自集镇（1533 m）向 360° 每 2° 一条射线，取仰角最大点</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>反驳位</h3>
+<table>
+<tr><th>"8.6 m 栅格能算坡度？"</th><td>能算，但这是"栅格坡度"，不是"地块坡度"。同一块 20 m 宽的梯田，在 8.6 m 栅格上会被平均成一个坡度，田坎的陡被抹平。要谈具体地块，必须用实测或无人机。</td></tr>
+<tr><th>"公开高程能代表实际地面？"</th><td>不能。SRTM 类数据在植被密集处测的是冠层顶部附近，在建筑区会被平滑。这一部的所有结论都限定在"地形骨架"层面，不涉及地面细节。</td></tr>
+<tr><th>"天际线算得准吗？"</th><td>只算了地形，没算树和建筑；40 m 网格会削掉小尖峰。仰角误差量级在 0.3° 以内，用来判断"哪个方向开、哪个方向闭"足够，用来算精确日出时间不够。</td></tr>
+<tr><th>"为什么坡度分布和《自然条件》页不一样？"</th><td>统计范围不同（367 km² 图幅 vs 161.7 km² 镇界），不是数据或算法不一致。这是全篇最容易被误读的一处，已在正文标红。</td></tr>
+</table>
+</div>
+
+<h2>下一部</h2>
+<p>骨架有了，下一步看<strong>水</strong>：水从哪条沟下来、在哪片洼地积、哪条路会被冲。那需要把这份高程按水文的方法重新算一遍（填洼、流向、汇流累积），并且必须扩到更大的范围——因为水不认镇界，也不认图幅边。</p>
+
+<div class="foot">
+图幅 18.7 × 19.7 km｜栅格 8.6 m｜等高距 100 m（粗线 500 m）｜晕渲方位 315°/45°/200°，垂直夸张 2 倍｜制图 2026-12-26<br>
+本页所有图均由同一份高程数据用脚本生成，参数见上表；改任一参数（窗口、阈值、网格）都会改变数字，引用时必须连同参数一起引。
+</div>
+</div>
+</body>
+</html>

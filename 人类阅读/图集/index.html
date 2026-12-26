@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>地形图集 · 宾居</title>
+<style>
+:root{--bg:#faf8f4;--ink:#2b231d;--dim:#6d5c4a;--rule:#e3dccf;--accent:#8a5a3b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font-family:"Noto Serif SC","Songti SC",Georgia,"Microsoft YaHei",serif;
+ font-size:17px;line-height:1.95}
+.wrap{max-width:820px;margin:0 auto;padding:56px 24px 96px}
+.kicker{font-size:12.5px;letter-spacing:.22em;color:var(--dim);margin-bottom:18px}
+h1{font-size:30px;margin:0 0 14px;line-height:1.4}
+.lede{color:var(--dim);margin:0 0 36px}
+h2{font-size:19px;margin:48px 0 12px;padding-top:20px;border-top:1px solid var(--rule)}
+.item{display:block;border:1px solid var(--rule);border-radius:4px;background:#fffdf9;padding:18px 20px;margin:14px 0;text-decoration:none;color:inherit}
+.item:hover{border-color:#cdb9a5}
+.item b{font-size:17.5px}
+.item span{display:block;color:var(--dim);font-size:14.5px;margin-top:6px;line-height:1.8}
+.tag{display:inline-block;font-size:12px;letter-spacing:.1em;color:#8a5a3b;border:1px solid #e0cdbc;border-radius:99px;padding:1px 9px;margin-left:8px;vertical-align:2px}
+.dim{color:var(--dim)}
+ul{padding-left:22px}
+.foot{margin-top:56px;padding-top:18px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="kicker">宾居 · 地形图集</div>
+<h1>一座镇，六十张图，一套读法</h1>
+<p class="lede">这里放的不是"好看的地图"，是能拿来判断的图：每张都带参数、带数字、带"怎么看错"的说明。一部一部往下出。</p>
+
+<h2>第一部 · 地形骨架 <span class="tag">10 图 · 已出</span></h2>
+<a class="item" href="01-地形骨架.html">
+<b>地形骨架：从高程到天际线的十张图</b>
+<span>高程三级台阶、局部起伏度、粗糙度、曲率、脊谷、坡度五级、坡向八向、山影、站在镇上看出去的天际线、立体块。附口径表与反驳位。</span>
+</a>
+
+<h2>后续各部（在建）</h2>
+<a class="item" href="#"><b>第二部 · 水与流域</b><span>填洼、流向、汇流累积、沟谷等级、洼地与内涝、坡面流路（约 8 图）<br><span class="dim">需要把范围扩到整个流域，水不认镇界。</span></span></a>
+<a class="item" href="#"><b>第三部 · 光与热</b><span>年太阳辐射、地形可照时数、日出被山挡住的分钟数、阴阳坡、霜冻带（约 8 图）</span></a>
+<a class="item" href="#"><b>第四部 · 路与视野</b><span>步行等时圈、通达度、从镇政府看出去的视野、十二条剖面（约 10 图）</span></a>
+<a class="item" href="#"><b>第五部 · 天气与气候</b><span>实况、风玫瑰、降水、气温随高度、云量与空气（约 10 图）</span></a>
+<a class="item" href="#"><b>第六部 · 地质与震动</b><span>断裂带走向、历史地震分布、烈度与场地（约 6 图）</span></a>
+<a class="item" href="#"><b>第七部 · 把图连起来读</b><span>同一块地的四种读法、常见误读、一页结论（约 6 图）</span></a>
+
+<h2>怎么用这个图集</h2>
+<ul>
+<li><strong>别从第一张读到最后一张。</strong>先想清楚你要判断什么，再去目录里挑对应的图。</li>
+<li><strong>每张图先看它的"别读错"。</strong>那一段是为了防止拿着图说错话写的。</li>
+<li><strong>引用数字必须连同参数。</strong>同一个坡度，窗口、网格、范围一动，数字就变。</li>
+</ul>
+
+<div class="foot">
+数据：公开全球高程瓦片（terrarium z14）｜制图：2026-12-26｜全部图由脚本生成，可复算<br>
+同系列另有《自然条件》《地图》《产业底子》等页，可从站点首页进入。
+</div>
+</div>
+</body>
+</html>
