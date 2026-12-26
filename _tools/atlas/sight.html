@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>从沙中往西看 · 山后还有山</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ed;color:#183c36;font:18px/1.85 "Microsoft YaHei",sans-serif}
+main{max-width:1100px;margin:auto;padding:32px 4% 80px}nav,.between{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+a{color:#175d53;text-underline-offset:4px}nav,small,.note,details{font-size:15px;color:#456058}
+h1,h2,h3{font-family:Georgia,"Songti SC",serif;line-height:1.4}h1{font-size:clamp(31px,5.2vw,54px);margin:24px 0 8px}h2{font-size:26px;margin:32px 0 12px}
+p{margin:8px 0 16px}.lead{max-width:840px}section{background:#fffef8;border:1px solid #c4d1c7;border-radius:15px;margin:16px 0;overflow:hidden}
+.pad{padding:16px 22px}button,select{background:#fffdf6;color:#183c36;font:inherit;font-size:16px;padding:6px 12px;border:1px solid #a9bdb2;border-radius:8px;cursor:pointer}
+button[aria-pressed=true],button:hover{background:#1a534b;color:white}button:focus-visible,input:focus-visible{outline:3px solid #b55327}
+#pan{display:block;width:100%;height:clamp(260px,35vw,355px);background:linear-gradient(#d4e6ea,#fbf1d6);touch-action:pan-y;cursor:crosshair}
+#cut{display:block;width:100%;height:clamp(265px,33vw,350px)}
+svg text{font:15px "Microsoft YaHei",sans-serif;fill:#183c36}svg .light{fill:#fffef7;font-weight:bold}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.keys{font-size:15px;gap:16px}.keys i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+input{accent-color:#215c55;width:100%;margin:12px 0;cursor:pointer}output,strong{color:#984520;font-weight:bold}
+article{max-width:800px;margin:auto}#answer{padding:16px 20px;background:#edf3ea;border-top:1px solid #d2dece}#answer p:last-child,.pad p:last-child{margin-bottom:0}
+summary{cursor:pointer;font-weight:bold}details{border-top:1px solid #c3cfc5;margin-top:18px;padding-top:14px}
+#field{display:block;border:1px solid #9bb4a7;border-radius:8px;padding:14px;text-align:center;background:#e7f0e4;text-decoration:none;font-weight:bold}
+@media(max-width:590px){main{padding:16px 10px 50px}article,.lead{padding:0 5px}.pad,#answer{padding:12px}nav{font-size:14px}button,select{font-size:15px;padding:7px 9px}.keys{font-size:14px;gap:10px}svg text{font-size:13px}h2{font-size:23px}#pan{height:265px}}
+</style>
+<main><nav><a href="沙中周围的山.html">← 沙中周围的山</a><a href="沙中认山记录.html">带张记录表去认山 ↗</a></nav>
+<h1>从沙中往西看，山后还有山</h1>
+<p class="lead">站在村里朝西望，眼前那道山梁有多远？沿着西边马鞍山的方向，地图把山头标在约 3.6 公里外。可从沙中村代表点望过去，约 2 公里外的一道山梁就已经抬得更高，遮住了那个标注点。</p>
+<section>
+<div class="pad between"><b>西边六十度 · 地形轮廓</b><span class="note">固定在村庄代表点，向右转向西北</span></div>
+<svg id="pan" role="img" aria-label="西侧山梁在三个距离范围内的最高仰角，左边西南偏西，右边西北偏西"></svg>
+<div class="pad">
+<div class="row keys"><span><i style="background:#20574f"></i>近处 0.1–2.5 km</span><span><i style="background:#629081"></i>中间 2.5–4.5 km</span><span><i style="background:#93abb0"></i>远处 4.5–6.8 km</span></div>
+<input id="azi" type="range" min="240" max="300" step=".1" value="264.2" aria-label="观察方位角，正西为270度">
+<div class="between"><output id="direction" for="azi"></output><div class="row"><button data-az="264.2">马鞍山方向</button><button data-az="269.5">庙高山方向</button><button data-az="270">正西</button></div></div>
+<p id="ridge"></p>
+<p class="note">点图或拖动滑块转向。面对正西，左手是南，右手是北。图上只画 100 米至 6.8 公里内的山体上缘，角度纵向放大。更远的山、房屋和树木都可能改变眼前的轮廓。</p>
+</div></section>
+<article><h2>为什么海拔更高，还是可能被挡住？</h2>
+<p>把手指竖在眼前，就能遮住远山。近处的山梁也一样。关键是你看它时得抬头多少。看西边马鞍山的标注点，只需抬头约 7°，而看前面山梁的上缘，要抬头接近 12°。</p>
+<p>下面把山从侧面切开。虚线从眼睛连到地图标注点，棕色填充表示地面高出这条线的部分。试试换到庙高山，再把站的位置向东北移 50 米。</p></article>
+<section>
+<div class="pad">
+<div class="between"><div class="row"><button id="ma">西侧马鞍山</button><button id="miao">庙高山</button></div>
+<label>站在哪里 <select id="pos" aria-label="观察位置"></select></label></div>
+<div class="between"><span id="which" class="note"></span><div class="row"><button id="full">看山体</button><button id="delta">看高出多少</button></div></div></div>
+<svg id="cut" role="img" aria-label="从人眼到山名标注点的地形与视线对照"></svg>
+<div id="answer" aria-live="polite"></div>
+</section>
+<article>
+<h2>地图上差五度，现场差多少？</h2>
+<p>西边马鞍山在 264° 左右，庙高山在 269° 左右。面向正西，庙高山的标注方向在另一处稍靠右。朝向差得很少，遮挡却不一样。</p>
+<p><b>西侧马鞍山。</b>以村庄代表点为圆心，在半径 50 米内按 5 米间距取了 317 个位置。每个位置都能找到高出视线的中段地形。标注点被挡住，仍可能看得见村里人也叫“马鞍山”的坡或山梁。</p>
+<p><b>庙高山。</b>同样 317 个位置，有 282 个在中段遇到遮挡。这些是电脑排出的格点，不能换算成看见山的概率。把最后一百米也算进去，山头旁一米多的小起伏就能左右答案。现有数据分不清这么细。</p>
+<p>在村里认山，最好找两个不同的开阔位置，记下道路或沟口这些公共参照。先听家里人怎么叫，再打开图对照。能把“那条梁”和“梁后面的山”分开，就是一次有用的记录。</p>
+<a id="field" href="沙中认山记录.html">打开认山记录表 · 可打印或存成文字</a>
+<details><summary>这两张图怎样算，有哪些误差？</summary>
+<p>上图每 0.1° 扫一次，每条线每 5 米取样。下图用两个地名点的精确方向，独立沿线插值。上图只用村庄代表点，下面的换位只影响剖面。两图采样不同，数值会有细微差别。</p>
+<p>中段指两头各去掉 100 米的部分，方便单看山梁。最大仰角和最大超高可能出现在不同地方。“看高出多少”以视线为零，放大近线的高差，超出图框的深谷在图底截断。</p>
+<p>眼高取 1.6 米。村点为东经 100.457622°、北纬 25.710283°，未经实地测量。高程取自 <a href="https://registry.opendata.aws/terrain-tiles/">AWS Terrain Tiles</a> 第 14 级瓦片，像素间距约 8.6 米。节点脚下取双线性插值，与认山页的邻域中位数略有差异。没有独立测量树高、建筑、地球曲率和折射影响。以地球半径 6371 公里单独试算曲率，庙高山中段有遮挡的位置变为 296 个，更说明结论对假设敏感。</p>
+<p>地名据 <a href="https://www.openstreetmap.org/copyright">OpenStreetMap 贡献者（ODbL）</a> 的<a href="https://www.openstreetmap.org/node/10831375766">马鞍山</a>、<a href="https://www.openstreetmap.org/node/10831375768">庙高山</a>节点，待当地指认。计算脚本为 _tools/atlas/sight.py。</p>
+</details>
+<p><a href="沙中村.html">立体地形</a>　·　<a href="index.html">宾居图集</a></p></article>
+</main>
+<script>
+const {sky,peaks}=__SIGHT__, $=id=>document.getElementById(id), azi=$('azi');
+let mountain=0,relative=false;
+const colors=['#20574f','#629081','#93abb0'];
+const positions=['村庄代表点','向北 50 米','向东北 50 米','向东 50 米','向东南 50 米','向南 50 米','向西南 50 米','向西 50 米','向西北 50 米'];
+positions.forEach((s,i)=>$('pos').add(new Option(s,i)));
+const label=(x,y,t,anchor='middle',cl='')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" class="'+cl+'">'+t+'</text>';
+const path=(d,color,width=1,dash='')=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
+const dot=(x,y,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#b54a20" stroke="#fffef7" stroke-width="2"/>';
+const area=(d,fill)=>'<path d="'+d+'" fill="'+fill+'"/>';
+const km=d=>(d/1000).toFixed(2);
+function dims(el){
+ let w=el.clientWidth,h=el.clientHeight;
+ el.setAttribute('viewBox',[0,0,w,h].join(' '));
+ return [w,h]
+}
+function panorama(){
+ const el=$('pan'),[w,h]=dims(el),x=i=>12+(w-24)*i/600,y=a=>h-31-(h-58)*a/14;
+ let s='';
+ for(let a of [4,8,12])s+=path('M0 '+y(a)+'H'+w,'#b1c8c6',1,'4 5');
+ for(let i=2;i>=0;i--){
+  let d='M0 '+(h-29)+' L0 '+y(sky[0][i][0])+sky.map((b,j)=>' L'+x(j)+' '+y(b[i][0])).join('')+' L'+w+' '+y(sky.at(-1)[i][0])+' V'+(h-29)+'Z';
+  s+=area(d,colors[i])
+ }
+ s+=label(10,h-8,'240°','start')+label(w/2,h-8,'正西 270°')+label(w-10,h-8,'300°','end');
+ for(let a of [4,8,12])s+=label(8,y(a)-4,a+'°','start',a<12?'light':'');
+ let j=Math.round((Number(azi.value)-240)*10),b=sky[j],top=b.reduce((a,c)=>a[0]>c[0]?a:c);
+ s+=path('M'+x(j)+' 0V'+(h-30),'#fff4d3',2,'5 3')+dot(x(j),y(top[0]),6);
+ el.innerHTML=s;
+ $('direction').textContent=Number(azi.value).toFixed(1)+'° · 抬头约 '+top[0].toFixed(1)+'°';
+ $('ridge').textContent='这个方向上，轮廓最高处距村点约 '+km(top[1])+' 公里。'+(top[1]===6800?'这里已经到达计算边缘，远处还要继续核对。':'沿这条线再往后的山，有一部分藏在它背后。');
+}
+function move(e){
+ const r=$('pan').getBoundingClientRect();
+ azi.value=240+60*(e.clientX-r.left-12)/(r.width-24);panorama()
+}
+$('pan').onpointerdown=e=>{$('pan').setPointerCapture(e.pointerId);move(e)};
+$('pan').onpointermove=e=>{if(e.buttons)move(e)};
+azi.oninput=panorama;
+document.querySelectorAll('[data-az]').forEach(b=>b.onclick=()=>{azi.value=b.dataset.az;panorama()});
+function section(){
+ const p=peaks[mountain],r=p.views[Number($('pos').value)],el=$('cut'),[w,h]=dims(el);
+ const x=d=>51+(w-66)*d/r.length, line=d=>r.eye+(r.goal-r.eye)*d/r.length;
+ const ticks=relative?(mountain?[-40,-20,0,20,40]:[-100,0,100,200]):(mountain?[1500,1800,2100,2400,2700]:[1500,1700,1900,2100,2300]);
+ const y=t=>h-37-(h-70)*(Math.max(ticks[0],t)-ticks[0])/(ticks.at(-1)-ticks[0]);
+ const point=(d,z)=>x(d)+' '+y(relative?z-line(d):z);
+ const mark=d=>point(d,line(d));
+ let s=label(9,16,relative?'相对视线（米）':'模型海拔（米）','start');
+ for(let t of ticks)s+=label(43,y(t)+5,t,'end')+path('M51 '+y(t)+'H'+(w-15),'#c3cfc5',1,'5 4');
+ const curve=r.profile.map(([d,z])=>point(d,z)).join('L');
+ s+=area('M51 '+(h-37)+'L'+curve+'V'+(h-37)+'Z','#bcd3bc');
+ const above=r.profile.map(([d,z])=>point(d,Math.max(z,line(d)))).join('L');
+ s+=area('M'+above+'L'+mark(r.length)+'L'+mark(0)+'Z','#cc8250');
+ s+=path('M'+curve,'#24574b',2)+path('M'+mark(0)+'L'+mark(r.length),'#81321e',2,'6 4');
+ s+=dot(x(0),y(relative?0:r.eye))+dot(x(r.length),y(relative?0:r.goal));
+ let q=x(r.gapAt),v=y(relative?r.gap:line(r.gapAt)+r.gap);
+ s+=dot(q,v,5)+label(Math.min(w-67,Math.max(q,94)),Math.max(23,v-14),'中段'+(r.gap>0?'高 ':'低 ')+Math.abs(r.gap).toFixed(1)+' m');
+ s+=label(51,h-12,'眼睛','start')+label(x(r.length/2),h-12,km(r.length/2)+' km')+label(w-13,h-12,km(r.length)+' km','end');
+ el.innerHTML=s;
+ $('which').textContent='朝向 '+r.bearing.toFixed(1)+'° · 目标仰角 '+r.angle.toFixed(1)+'°';
+ let a=r.gap>0?'中段地面最高超出视线约 '+r.gap.toFixed(1)+' 米':'中段没有挡住，最近处仍低约 '+(-r.gap).toFixed(1)+' 米';
+ $('answer').innerHTML='<b>'+positions[$('pos').selectedIndex]+' → '+p.name+'</b><p><strong>'+a+'。</strong>这个位置距观察点约 '+km(r.gapAt)+' 公里。'+(r.endGap>0?'再看靠近目标的最后 100 米，模型里还有一处高出约 '+r.endGap.toFixed(1)+' 米。这个差值太小，不能确定实地能不能看见。':'这条线指向地图上的一个点，旁边的山坡可能仍在视野里。')+'</p><p class="note">中段去掉了起点和终点各 100 米。山梁仰角最大处约在 '+km(r.at)+' 公里，抬头约 '+r.foreground.toFixed(1)+'°。仰角最大处和超出视线最多处可能不同。</p>';
+ for(let [id,on] of [['ma',!mountain],['miao',!!mountain],['full',!relative],['delta',relative]])$(id).setAttribute('aria-pressed',on)
+}
+$('ma').onclick=()=>{mountain=0;section()};
+$('miao').onclick=()=>{mountain=1;section()};
+$('full').onclick=()=>{relative=false;section()};
+$('delta').onclick=()=>{relative=true;section()};
+$('pos').onchange=section;
+function draw(){panorama();section()}
+window.onresize=draw;draw()
+</script></html>
