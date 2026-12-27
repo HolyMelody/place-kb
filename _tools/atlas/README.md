@@ -8,8 +8,8 @@
 
 ## 全镇图集
 
-站点：`http://192.168.2.251:8099/kb/place/人类阅读/图集/`，源文件在 `D:\Place\人类阅读\图集\`。
-本目录只放**能复算的脚本**，不放数据、不放中间图。所有数字都能从本目录的脚本重新跑出来。
+局域网入口为[宾居镇图集](http://192.168.2.251:8099/kb/place/人类阅读/图集/index.html)。请保留链接中的 `index.html`。源文件在 `D:\Place\人类阅读\图集\`。
+本目录保留计算、生成、发布和测试脚本。全镇重建仍需要库外中间数据。旧计算快照的适用范围见 [legacy_volumes/README.md](legacy_volumes/README.md)。
 
 ## 跑一遍的顺序
 
@@ -42,14 +42,22 @@ python figs6.py   # 第六部 地质与震动
 python figs7.py   # 第七部 综合读法
 ```
 
-发布与自检：
+在仓库根目录自检并发布。Windows 使用 `py -3`，部分出图依赖已安装在 `C:\tmp\geo\atlas-venv`。只有本地验证通过的提交才进入发布。
 
 ```
-bash deploy_atlas.sh      # scp 9 个页面 + 60 张图，逐页 curl 200 抽检
-python qa_atlas.py        # 页面里的图片引用是否都能在本地找到、尺寸是否合规
+py -3 _tools/atlas/qa_atlas.py
+py -3 _tools/atlas/check_village.py
+py -3 _tools/atlas/check_reader_routes.py
+py -3 _tools/atlas/check_field_handbooks.py
+py -3 _tools/atlas/check_walking_forms.py
+py -3 _tools/atlas/check_weather.py
+py -3 _tools/atlas/publish_atlas.py <现行线上提交>
+py -3 _tools/atlas/publish_atlas.py <待发布提交> --publish-from <现行线上提交>
 ```
 
 ## 依赖
+
+发布工具先核对现行版本，再按 Git 中的内容发布差异，最后逐一核查线上文件。动态天气 `_wx/now.json` 由服务器定时任务更新，静态发布不会覆盖。浏览器自检使用 Python Playwright 与 Microsoft Edge。可用 `check_reader_routes.py --base URL` 复测线上导航。
 
 Python 3 + numpy / matplotlib / Pillow。中文字体用系统自带 Microsoft YaHei（`mapkit.py` 里设）。
 工作目录默认 `C:\tmp\geo`（脚本里写死 `G = r"C:\tmp\geo"`），换机器时改这一行。
