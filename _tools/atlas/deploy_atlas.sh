@@ -8,9 +8,13 @@ L="/d/Place/人类阅读/图集"
 ssh $H "mkdir -p $D/img"
 shopt -s nullglob
 PAGES=("$L"/*.html)
-scp "${PAGES[@]}" "$H:$D/" >/dev/null
+# 公共天气小组件由页面共同引用，随页面一起发布。动态 _wx/now.json 保留服务器端生成的版本。
+scp "$L/atlas-weather.js" "$H:$D/" >/dev/null
 scp "$L"/img/*.webp "$H:$D/img/" >/dev/null
+scp "${PAGES[@]}" "$H:$D/" >/dev/null
 echo "上传完成：页面 ${#PAGES[@]} 个，图片 $(ls "$L/img" | wc -l) 张，本地合计 $(du -sh "$L" | cut -f1)"
+printf '%-28s -> ' 'atlas-weather.js'
+ssh $H "curl -fsS -o /dev/null -w '%{http_code} %{size_download}\n' 'http://127.0.0.1:8099/kb/place/人类阅读/图集/atlas-weather.js'"
 fail=0
 for f in "${PAGES[@]}"; do
   u="/kb/place/人类阅读/图集/$(basename "$f")"

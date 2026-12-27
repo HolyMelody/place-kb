@@ -44,9 +44,13 @@
         || !range(c.wind_direction_10m, 0, 360) || !range(c.wind_speed_10m, 0, 500)
         || !range(c.wind_gusts_10m, 0, 500)) throw Error("当前字段");
 
-      const rows = Array.isArray(data.daily) ? data.daily.slice(0, 4).filter(x => x?.d >= dayOf(now)).slice(0, 3) : [];
-      if (rows.length !== 3 || !rows.every((x, i) =>
-        x.d === dayOf(now + i * 86400000) && range(x.tmin, -100, 70)
+      const today = dayOf(now);
+      const yesterday = dayOf(now - 86400000);
+      const daily = Array.isArray(data.daily) ? data.daily.slice(0, 4) : [];
+      const rows = (daily[0]?.d === yesterday ? daily.slice(1) : daily).slice(0, 3);
+      const spansMidnight = dayOf(updated) === yesterday && daily[0]?.d === yesterday && rows.length === 2;
+      if ((rows.length !== 3 && !spansMidnight) || !rows.every((x, i) =>
+        x?.d === (i === 0 ? today : dayOf(now + i * 86400000)) && range(x.tmin, -100, 70)
         && range(x.tmax, x.tmin, 70) && range(x.p, 0, 3000) && range(x.pp, 0, 100))) {
         throw Error("逐日字段");
       }
@@ -56,13 +60,17 @@
         textContent: `体感 ${c.apparent_temperature.toFixed(1)} ℃　湿度 ${c.relative_humidity_2m}%　${direction}风 ${c.wind_speed_10m.toFixed(1)} km/h（阵风 ${c.wind_gusts_10m.toFixed(0)} km/h）　云量 ${c.cloud_cover}%`
       });
       body.replaceChildren(strong(`${c.temperature_2m.toFixed(1)} ℃`), `　${codes[c.weather_code]}　`, details);
-      forecast.replaceChildren(strong("今起三天 · 模型预报"));
+      forecast.replaceChildren(strong(`今起${rows.length === 3 ? "三" : "两"}天 · 模型预报`));
       for (const x of rows) {
         forecast.append(document.createElement("br"),
           `${x.d.slice(5)}　${x.tmin.toFixed(0)}～${x.tmax.toFixed(0)} ℃　降雨 ${x.p.toFixed(1)} mm（概率 ${x.pp}%）`);
       }
+      forecast.append(Object.assign(document.createElement("div"), {
+        className: "wx-n",
+        textContent: `Open-Meteo · 当前模型时刻 ${c.time.slice(5, 16).replace("T", " ")}（北京时间）`
+      }));
       forecast.hidden = false;
-      status.textContent = `${data.updated.slice(5, 16)} 更新（北京时间）`;
+      status.textContent = `${data.updated.slice(5, 16).replace("T", " ")} 更新（北京时间）`;
     } catch {
       status.textContent = "暂不可用";
       body.textContent = "天气数据无法读取、格式不完整或已超过时效。出门、下地和避险前请查当地气象预报与预警。";
