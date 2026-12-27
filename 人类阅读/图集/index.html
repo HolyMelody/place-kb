@@ -29,32 +29,56 @@ ul{padding-left:22px}
 .wx-b b{font-size:20px;color:var(--accent)}
 .wx-f{margin-top:10px;padding-top:10px;border-top:1px dotted var(--rule);font-size:13.5px;color:#3a2f26}
 .wx-n{font-family:Consolas,monospace;font-size:13px}
+.wx-t{float:none;display:block}
+.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.route{border:1px solid var(--rule);background:#fffdf9;border-radius:4px;padding:15px}
+.route h3{font-size:17px;margin:0 0 6px}
+.route p,.route ul{font-size:14.5px;line-height:1.75;margin:0 0 8px}
+.route a,.foot a{color:#75462a;text-underline-offset:.2em}
+a:focus-visible{outline:2px solid #75462a;outline-offset:3px}
+@media(max-width:640px){.wrap{padding:32px 16px 72px}.routes{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <div class="kicker">宾居 · 地形图集</div>
-<h1>一座镇，六十张图，一套读法</h1>
-<p class="lede">这里放的不是"好看的地图"，是能拿来判断的图：每张都带参数、带数字、带"怎么看错"的说明。七部已经出齐，从地形骨架一路读到综合判断。</p>
-<div class="wx" id="wx">
-<div class="wx-h">此刻 · 宾居　<span class="wx-t" id="wx-up">读取中…</span></div>
-<div class="wx-b" id="wx-body">正在读取实况…</div>
-<div class="wx-f" id="wx-f" style="display:none"></div>
+<h1>宾居镇图集</h1>
+<p class="lede">从龙口村委会沙中村出发，看看群山、坝子、沟渠和田地怎么连在一起。图集保留七部正册和六册手册，也提供带去村里核对的表。</p>
+
+<nav aria-labelledby="routes-title">
+<h2 id="routes-title">从你想知道的事开始</h2>
+<div class="routes">
+<section class="route"><h3>第一次来宾居</h3><p>先在沙中认方向，再看看镇子为什么长成这样。</p><ul>
+<li><a href="沙中到宾居.html#road">从沙中到集镇，认路和办事</a></li>
+<li><a href="沙中周围的山.html">围着沙中看八个方向</a></li>
+<li><a href="沙中看山.html">往西看山背后的山</a></li>
+<li><a href="沙中认山记录.html">带一张认山记录去问</a></li>
+<li><a href="01-地形骨架.html">读全镇的地形骨架</a></li>
+</ul></section>
+<section class="route"><h3>回乡生活，想做点事</h3><p>先看地、路和水。再问清交易怎么做，遇到损耗和变更怎么算。</p><ul>
+<li><a href="沙中到宾居.html#return">从地块走到装车点</a></li>
+<li><a href="07-把图连起来读.html">把地形、路和日照放在一起看</a></li>
+<li><a href="09-水与流域手册.html">查沟谷、河道和水账</a></li>
+<li><a href="12-农业手册.html">查作物、农时和用水边界</a></li>
+<li><a href="沙中走访手册.html#trade">带交易问题去走访</a></li>
+</ul></section>
+<section class="route"><h3>在村里种地过日子</h3><p>看看这两天的天气，再核对自家的沟、地和路。</p><ul>
+<li><a href="沙中到宾居.html#water">查沙中道路和灌溉的公开线索</a></li>
+<li><a href="02-天气与气候.html">看低温、降雨和风</a></li>
+<li><a href="09-水与流域手册.html">找下雨时水往哪走</a></li>
+<li><a href="12-农业手册.html#h7">找农事速查</a></li>
+<li><a href="沙中走访手册.html">记通水、积水和地块低温</a></li>
+<li><a href="13-灾害与应急.html#h9">打印一张家用应急卡</a></li>
+</ul></section>
 </div>
-<script>
-(function(){var WC={0:"晴",1:"晴间多云",2:"多云",3:"阴",45:"雾",48:"雾凇",51:"小毛雨",53:"毛雨",55:"大毛雨",56:"冻毛雨",57:"强冻毛雨",61:"小雨",63:"中雨",65:"大雨",66:"冻雨",67:"强冻雨",71:"小雪",73:"中雪",75:"大雪",77:"米雪",80:"阵雨",81:"强阵雨",82:"暴阵雨",85:"阵雪",86:"强阵雪",95:"雷阵雨",96:"雷阵雨伴冰雹",99:"强雷暴冰雹"};
-function DIR(d){var n=["北","北东北","东北","东东北","东","东东南","东南","南东南","南","南西南","西南","西西南","西","西西北","西北","北西北"];return n[Math.round(d/22.5)%16];}
-fetch("_wx/now.json",{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
- var c=d.current;
- document.getElementById("wx-body").innerHTML="<b>"+c.temperature_2m.toFixed(1)+" ℃</b>　"+(WC[c.weather_code]||"—")+
-  "　<span class='wx-n'>体感 "+c.apparent_temperature.toFixed(1)+" ℃　湿度 "+c.relative_humidity_2m+"%　"+
-  DIR(c.wind_direction_10m)+"风 "+c.wind_speed_10m.toFixed(1)+" km/h（阵风 "+c.wind_gusts_10m.toFixed(0)+"）　云 "+c.cloud_cover+"%</span>";
- var F=d.daily.slice(0,3).map(function(x){return x.d.slice(5)+"　"+x.tmin.toFixed(0)+"–"+x.tmax.toFixed(0)+" ℃　雨 "+x.p.toFixed(1)+" mm（"+x.pp+"%）";}).join("<br>");
- var el=document.getElementById("wx-f");el.style.display="block";el.innerHTML="<b>未来三天</b><br>"+F;
- var U=document.getElementById("wx-up");U.textContent=d.updated.slice(5,16)+" 更新 · 非实测";U.title=d.source;
-}).catch(function(){document.getElementById("wx-body").textContent="实况读不到（离线或数据未更新）。历史统计见第二部与附册。";});
-})();
-</script>
+</nav>
+
+<div class="wx" id="wx" aria-live="polite">
+<div class="wx-h">宾居天气 · 格点模型<span class="wx-t" id="wx-up">离线时不显示天气</span></div>
+<div class="wx-b" id="wx-body">天气仅在站点联网且数据有效时显示。出门、下地和避险前请查当地气象预报与预警。</div>
+<div class="wx-f" id="wx-f" hidden></div>
+</div>
+<script src="atlas-weather.js" defer></script>
 
 
 <h2>从村里出发 <span class="tag">交互地形</span></h2>
@@ -125,22 +149,22 @@ fetch("_wx/now.json",{cache:"no-store"}).then(function(r){return r.json();}).the
 <span>八个朝向垂直面的年辐射与冬夏比（南墙 1027.0、冬/夏 2.71）、屋面各倾角年接收（最佳 23°）、挑檐按太阳高度角给出的出檐／窗高比值（南墙夏至正午 0.039、东西墙 1.626—5.217 挑檐无解）、墙面受光时数与晾晒干燥指数、屋顶光伏 1371.0—1420.0 kWh/kWp·年、被动式六条结论。几何计算／经验系数／完全没算三分列。</span>
 </a>
 
-<h2>附册 · 在这里生活 <span class="tag">5,260 字 · 已出</span></h2>
+<h2>附册 · 在这里生活 <span class="tag">居住与出行</span></h2>
 <a class="item" href="11-在这里生活.html">
 <b>在这里生活：一年里的身体、房子、路上和账</b>
-<span>拆四个外来人的直觉（四季如春／干季舒服／雨季天天下／海拔不高不用管太阳）、十二个月的身体与居家对照表、朝向·潮霉·晒的三条结论、雨水收集与屋顶光伏两笔能自己算的账、住哪儿等于住多远的取舍、菜园与存粮、六个真实的身体麻烦、十问速查。全篇标口径与 NOT RUN。</span>
+<span>按月份看气候对日常生活的影响，再看住宅朝向、潮湿、晾晒、雨水收集和屋顶光伏。涉及到镇上办事和看病，先查集镇指南，出门前核对当天安排。</span>
 </a>
 
-<h2>附册 · 农业手册 <span class="tag">5,804 字 · 已出</span></h2>
+<h2>附册 · 农业手册 <span class="tag">农时与田间观察</span></h2>
 <a class="item" href="12-农业手册.html">
-<b>农业手册：这块地能种什么、什么时候种、亏多少水</b>
+<b>农业手册：下地前怎么核对温度、农时和供水</b>
 <span>四个海拔带的热量与水分、八种作物的农时参考与霜冻高温风险、逐月农事总表、轮作间套和畜牧。附历史起止日期的局限。灌水情景和作物适应性均需当地验证。</span>
 </a>
 
-<h2>附册 · 灾害与应急 <span class="tag">4,406 字 · 已出</span></h2>
+<h2>附册 · 灾害与应急 <span class="tag">家庭应急卡</span></h2>
 <a class="item" href="13-灾害与应急.html">
-<b>灾害与应急：六种会真发生的事，和它们各自的时间尺度</b>
-<span>地震（8 度 / 0.20g / 50 年超越 M6.5 概率 0.721 / 三类房子的加固最小动作）、崩滑（分位分级不是概率、五个征兆）、洪涝（≥50 mm 0.47 次/年、内涝与山洪的区别）、火（3—5 月窗口）、霜冻（按高度带给霜日）、干旱（净亏 182 mm）；附灾害链、三种情景推演、一张可打印应急卡。</span>
+<b>灾害与应急：识别征兆，提前做家庭准备</b>
+<span>从地震、崩滑、洪涝、火险、低温和干旱讲到家里平时怎么准备。附情景练习和可打印应急卡。地形与气候数据用于了解背景，遇险时以官方预警和现场指挥为准。</span>
 </a>
 
 <h2>怎么用这个图集</h2>

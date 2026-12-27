@@ -1,0 +1,66 @@
+"""Test reader entrances and initial rendering in Edge, locally or over HTTP."""
+
+import argparse
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+from playwright.sync_api import sync_playwright
+
+
+ATLAS = Path(__file__).resolve().parents[2] / '人类阅读/图集'
+ROUTES = {
+    '第一次来宾居': (
+        '沙中到宾居.html#road', '沙中周围的山.html', '沙中看山.html',
+        '沙中认山记录.html', '01-地形骨架.html',
+    ),
+    '回乡生活，想做点事': (
+        '沙中到宾居.html#return', '07-把图连起来读.html', '09-水与流域手册.html',
+        '12-农业手册.html', '沙中走访手册.html#trade',
+    ),
+    '在村里种地过日子': (
+        '沙中到宾居.html#water', '02-天气与气候.html', '09-水与流域手册.html',
+        '12-农业手册.html#h7', '沙中走访手册.html', '13-灾害与应急.html#h9',
+    ),
+}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--base', default=ATLAS.as_uri())
+    args = parser.parse_args()
+    base = args.base.rstrip('/') + '/'
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(channel='msedge')
+        for width in (390, 1200):
+            page = browser.new_page(viewport={'width': width, 'height': 900})
+            errors = []
+            page.on('pageerror', lambda error: errors.append(str(error)))
+            for title, links in ROUTES.items():
+                for link in links:
+                    response = page.goto(base + 'index.html')
+                    assert response and response.ok, response
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                    section = page.locator('.route').filter(has=page.get_by_role('heading', name=title, exact=True))
+                    assert section.get_by_role('link').count() == len(links), title
+                    with page.expect_navigation() as navigation:
+                        section.locator(f'a[href="{link}"]').click()
+                    assert navigation.value and navigation.value.ok, (link, navigation.value)
+                    dest = urlsplit(page.url)
+                    path, _, fragment = link.partition('#')
+                    assert unquote(dest.path).endswith('/' + path) and unquote(dest.fragment) == fragment
+                    if fragment:
+                        assert page.locator('#' + fragment).is_visible(), link
+                    if path == '沙中到宾居.html':
+                        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+            for name in ('03-水与流域.html', '09-水与流域手册.html'):
+                response = page.goto(base + name)
+                assert response and response.ok, (name, response)
+                assert page.evaluate('Promise.all([...document.images].map(img => img.decode())).then(() => true)'), name
+            assert not errors, errors
+            print(f'{width}px: three reader entrances, {sum(map(len, ROUTES.values()))} links and both water pages passed')
+            page.close()
+        browser.close()
+
+
+if __name__ == '__main__':
+    main()
