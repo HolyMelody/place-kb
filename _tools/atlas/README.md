@@ -70,6 +70,8 @@ py -3 _tools/atlas/publish_atlas.py <待发布提交> --publish-from <现行线�
 
 `check_river.py` 支持 `--base URL`，以 Edge 验证首页、两册到专题的入口、手机和桌面版布局、CSS、SVG 及清单与 JSON 的对应。静态发布白名单包含图集根目录 CSS 和 img 下的 SVG。数据来源见 [年度水量](../../02-自然/地形水系/宾川县_年度用水证据.md)、[工程来水](../../02-自然/地形水系/宾居河_工程来水证据.md)。
 
+村边桥位筛查使用 [固定的 OSM 道路与水道快照](../../02-自然/地形水系/宾居河_村边图上核查.md)。用带 Shapely 的 Python 运行 `& C:/tmp/geo/atlas-venv/Scripts/python.exe _tools/atlas/river_crossings.py --out _tmp/river_crossings_rebuild.json`，再用 `Get-FileHash` 比较重建文件和仓库里的 `02-自然/地形水系/宾居河_村边图上核查.json`。脚本校验快照指纹。结果用于筛查图上交会，桥涵位置、连接关系和实际水向仍须用工程图或现场记录确认。
+
 ## 依赖
 
 发布工具先核对现行版本，再按 Git 中的内容发布差异，最后逐一核查线上文件。动态天气 `_wx/now.json` 由服务器定时任务更新，静态发布不会覆盖。浏览器自检使用 Python Playwright 与 Microsoft Edge。`check_reader_routes.py`、`check_map_volumes.py`、`check_village.py` 均可用 `--base URL` 测线上导航、册页图件及沙中地图交互。
