@@ -1,0 +1,59 @@
+"""Verify the opportunity page's links, examples and script-free layout."""
+
+import argparse
+from decimal import Decimal as D
+from pathlib import Path
+from urllib.parse import unquote
+
+from playwright.sync_api import sync_playwright
+
+ATLAS = Path(__file__).resolve().parents[2] / '人类阅读/图集'
+PAGE = '宾居种植与卖货机会.html'
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--base', default=ATLAS.as_uri())
+    base = parser.parse_args().base.rstrip('/') + '/'
+    margin = D('0.38') - D('0.08')
+    fixed, return_fee = D(180), D(70)
+    grade_net = D('0.80') * D('4.80') + D('0.15') * D('2.50') - D('0.40')
+    expected = {
+        'pool-even': f'{fixed / margin:.0f} 公斤',
+        'pool-return': f'亏 {return_fee + fixed - D(800) * margin:.0f} 元',
+        'grade-net': f'{grade_net:.3f} 元/公斤',
+        'grade-gain': f'{grade_net - D("3.80"):.3f} 元/公斤',
+    }
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(channel='msedge')
+        for width in (320, 390, 1200):
+            page = browser.new_page(viewport={'width': width, 'height': 850}, java_script_enabled=False)
+            assert page.goto(base + PAGE).ok
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+            for section in ('known', 'crops', 'routes', 'verify'):
+                page.locator(f'.localnav a[href="#{section}"]').click()
+                assert page.url.endswith('#' + section) and page.locator('#' + section).is_visible()
+            for candidate in ('okra', 'fig', 'pool', 'grading'):
+                assert '何时停' in page.locator('#' + candidate).inner_text()
+            assert '仍缺记录' in page.locator('header .note').inner_text()
+            assert '假设' in page.locator('#verify .note').inner_text()
+            for element_id, value in expected.items():
+                assert page.locator('#' + element_id).inner_text() == value, element_id
+            print(f'{width}px: four sections, four candidates and four values passed without scripts')
+            page.close()
+        page = browser.new_page(java_script_enabled=False)
+        for origin, target in [
+            ('12-农业手册.html', PAGE + '#crops'), ('沙中到宾居.html#trade', PAGE + '#routes'),
+            (PAGE, '宾川病虫草害.html#record'), (PAGE, '沙中田间用水.html'),
+            (PAGE, '沙中卖货问价.html'), (PAGE, '卖菜算账.html'),
+        ]:
+            assert page.goto(base + origin).ok
+            with page.expect_navigation() as navigation:
+                page.locator(f'a[href="{target}"]').first.click()
+            assert navigation.value.ok and unquote(page.url).endswith('/' + target), target
+        browser.close()
+        print('Handbook, market, plant health, irrigation and trading links passed')
+
+
+if __name__ == '__main__':
+    main()
