@@ -51,6 +51,11 @@ py -3 _tools/atlas/check_reader_routes.py
 py -3 _tools/atlas/check_field_handbooks.py
 py -3 _tools/atlas/check_walking_forms.py
 py -3 _tools/atlas/check_weather.py
+py -3 _tools/atlas/verify_climate.py
+py -3 _tools/atlas/check_climate_handbook.py
+py -3 _tools/atlas/verify_residential_sun.py
+py -3 _tools/atlas/check_plot_water.py
+py -3 _tools/atlas/check_sale.py
 py -3 _tools/atlas/publish_atlas.py <现行线上提交>
 py -3 _tools/atlas/publish_atlas.py <待发布提交> --publish-from <现行线上提交>
 ```
@@ -58,6 +63,10 @@ py -3 _tools/atlas/publish_atlas.py <待发布提交> --publish-from <现行线�
 ## 依赖
 
 发布工具先核对现行版本，再按 Git 中的内容发布差异，最后逐一核查线上文件。动态天气 `_wx/now.json` 由服务器定时任务更新，静态发布不会覆盖。浏览器自检使用 Python Playwright 与 Microsoft Edge。可用 `check_reader_routes.py --base URL` 复测线上导航。
+
+`URL` 用图集目录地址。用 `check_weather.py --local-with-live-feed URL` 将服务器当前的天气数据交给本地页面验证，再用 `check_weather.py --live-base URL` 验证已发布的页面。服务器天气生成脚本备份为 `wx_now_server.py`。服务器每 20 分钟更新一次，本地只查数据不运行生成脚本。
+
+`verify_climate.py` 从现有缓存复算，默认生成 `C:\tmp\geo\climate_verified.json`。主格点有 1996—2025 年逐日资料和 2023—2025 年逐时风资料。正文引用的 5—10 月降水占比为 89.7%。气候手册校验使用同一套缓存。住宅日照校验从镇址太阳几何和月辐射参考数据复算。田间用水、卖菜算账各自是一份自包含 HTML，保存后可以离线打开。
 
 Python 3 + numpy / matplotlib / Pillow。中文字体用系统自带 Microsoft YaHei（`mapkit.py` 里设）。
 工作目录默认 `C:\tmp\geo`（脚本里写死 `G = r"C:\tmp\geo"`），换机器时改这一行。
