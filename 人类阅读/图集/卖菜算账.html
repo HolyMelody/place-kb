@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>卖菜算账 · 宾居图集</title>
+<style>
+:root{color-scheme:light;--ink:#29221b;--muted:#624f40;--rule:#e5dccc;--paper:#faf8f4;--card:#fffdf9;--link:#794827;--warn:#923424}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 "Noto Serif SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(100%,900px);margin:auto;padding:30px 24px 60px}h1{font-size:clamp(1.85rem,5vw,2.5rem);line-height:1.3;margin:.35em 0}h2{font-size:1.25rem;margin:1.5em 0 .45em}p{margin:.5em 0 .85em}a{color:var(--link);text-underline-offset:.2em}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px}input,select,button{font:inherit;color:inherit}input,select{width:100%;min-height:44px;background:white;border:1px solid #aa9784;border-radius:4px;padding:5px 8px}button{min-height:44px;padding:6px 13px;border:1px solid var(--link);border-radius:4px;background:var(--card);color:var(--link);cursor:pointer}button:disabled,fieldset:disabled{opacity:.68}button:hover:enabled{background:#f2e7d8}label{display:block;color:var(--muted);font-size:.92em}input[aria-invalid=true]{border:2px solid var(--warn)}small{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.card,.note{background:var(--card);border:1px solid var(--rule);border-radius:5px;padding:12px 15px}.card{min-inline-size:0;margin:0}.card legend{font-weight:bold;font-size:1.12em;padding:0 6px}.note{border-inline-start:4px solid var(--link)}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.basis{max-width:435px}.grade{border-top:1px solid var(--rule);margin-top:12px;padding-top:8px}.grade h3{margin:0 0 4px;font-size:1em}.costs{margin-top:12px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.primary{background:var(--link);color:white}.primary:hover:enabled{background:#633919}.error{color:var(--warn);font-weight:bold}.results{min-height:2em;margin-top:12px;border-top:1px solid var(--rule);padding-top:8px}.results dl{margin:6px 0 0}.results dl div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.results dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}.results .net{font-weight:bold}.print-values{display:none}footer{margin-top:26px;border-top:1px solid var(--rule);padding-top:12px}
+@media(max-width:680px){main{padding:18px 14px 42px}.cards{grid-template-columns:1fr}}
+#live-result{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media print{
+@page{size:A4 portrait;margin:13mm}
+body{background:white;color:black;font-size:10pt}main{width:100%;padding:0}nav,.actions,footer,#steps,#live-result,[hidden]{display:none!important}.card,.note{background:white}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:4mm}.card{break-inside:avoid;padding:2mm 3mm}.pair{gap:2mm}h2{margin:.65em 0 .3em}h3{margin:0}p{margin:.25em 0 .45em}input,select{display:none}.print-values{display:block;color:black;border-bottom:1px solid #8e8477;font-size:10pt;font-weight:bold}.grade{margin-top:2mm;padding-top:1mm}.costs{margin-top:2mm}.results{margin-top:2mm;padding-top:1mm}.results dl{margin:0}
+}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="图集导航"><a href="index.html">返图集首页</a> · <a href="沙中到宾居.html#trade">回到交易指南</a></nav>
+<h1>同一车菜，两家怎么算账</h1>
+<p>填同一批货的出发净重，再填两家各自愿意按什么重量和单价结算。算出全款结清能剩多少，以及今天手里实际能剩多少。</p>
+<p id="steps" class="note">斤和公斤都能填。每家可记三档，重量和单价用该家的结算单位。费用填这一车自己承担的总额，欠款填货款里今天还没付的部分。留空的费用或欠款按零元算。</p>
+<noscript><p class="error">自动计算需要启用 JavaScript。先换算成相同重量单位，每档结算重量乘对应单价，再合计减费用和欠款。</p></noscript>
+<section aria-labelledby="basis-title">
+<h2 id="basis-title">出发时，这批货有多重</h2>
+<div class="pair basis">
+<label for="start-weight">出发净重 <small>去掉筐、袋的重量</small><input type="text" inputmode="decimal" id="start-weight" maxlength="13" autocomplete="off"></label>
+<label for="start-unit">出发重量单位<select id="start-unit"><option value="kg">公斤</option><option value="jin">斤</option></select></label>
+</div>
+<p id="basis-error" class="error" hidden></p>
+</section>
+<div class="actions">
+<button type="button" class="primary" id="calculate" disabled>算一算</button>
+<button type="button" id="example" disabled>填一组假设数</button>
+<button type="button" id="clear" disabled>清空</button>
+<button type="button" id="print" disabled>打印或存 PDF</button>
+</div>
+<p id="example-note" class="note" hidden></p>
+<h2 id="offers">两家的报价</h2>
+<div id="buyers" class="cards" role="group" aria-labelledby="offers"></div>
+<p id="live-result" role="status" aria-atomic="true"></p>
+<section aria-labelledby="summary-title">
+<h2 id="summary-title">两家放在一起比</h2>
+<p id="comparison">两家各填一档结算重量和单价后，就能比较。</p>
+<p><small>各档货值保留原精度，合计四舍五入到分。未结算的货可能是退回、扣重或其他差额，需问清原因再判断是否还能卖。应收、费用和扣减以磅单及收款约定核对。</small></p>
+</section>
+<footer><small>页面内计算，已经打开或把这一页存成 HTML 文件后可离线使用。输入不上传，页面不保存填写内容，需要留底请手动打印或存 PDF。</small></footer>
+</main>
+<template id="buyer-template">
+<fieldset class="card">
+<legend></legend>
+<label data-label="unit">这家的结算单位<select data-field="unit"><option value="kg">公斤 · 元/公斤</option><option value="jin">斤 · 元/斤</option></select></label>
+<div class="grades"></div>
+<div class="pair costs">
+<label data-label="fee">我承担的费用（元）<input type="text" inputmode="decimal" data-field="fee" maxlength="13" autocomplete="off"></label>
+<label data-label="due">今天还没付（元）<input type="text" inputmode="decimal" data-field="due" maxlength="13" autocomplete="off"></label>
+</div>
+<div class="results" aria-label="该家结算结果"></div>
+</fieldset>
+</template>
+<template id="grade-template">
+<div class="grade">
+<h3></h3>
+<div class="pair">
+<label data-label="weight"><span>结算重量</span><input type="text" inputmode="decimal" data-field="weight" maxlength="13" autocomplete="off"></label>
+<label data-label="price"><span>单价</span><input type="text" inputmode="decimal" data-field="price" maxlength="13" autocomplete="off"></label>
+</div>
+</div>
+</template>
+<script>
+(() => {
+  "use strict";
+  const el = (id) => document.getElementById(id);
+  const start = el("start-weight"), startUnit = el("start-unit");
+  const venueNames = ["甲家", "乙家"];
+  const cards = venueNames.map((name, buyer) => {
+    const card = el("buyer-template").content.firstElementChild.cloneNode(true);
+    card.querySelector("legend").textContent = name;
+    for (let grade = 1; grade <= 3; grade++) {
+      const row = el("grade-template").content.firstElementChild.cloneNode(true);
+      row.querySelector("h3").textContent = "第 " + grade + " 档";
+      for (const field of row.querySelectorAll("[data-field]")) field.dataset.field += grade;
+      card.querySelector(".grades").append(row);
+    }
+    for (const field of card.querySelectorAll("[data-field]")) {
+      field.id = "buyer-" + (buyer + 1) + "-" + field.dataset.field;
+      field.closest("label").htmlFor = field.id;
+      if (/^(weight|price)/.test(field.dataset.field)) {
+        field.closest("label").querySelector("span").id = field.id + "-label";
+        const row = field.closest(".grade").querySelector("h3");
+        row.id = "buyer-" + (buyer + 1) + "-grade-" + field.dataset.field.at(-1);
+        field.setAttribute("aria-labelledby", row.id + " " + field.id + "-label");
+      }
+    }
+    el("buyers").append(card);
+    return {
+      name, card, output: card.querySelector(".results"),
+      fields: Object.fromEntries([...card.querySelectorAll("[data-field]")].map((e) => [e.dataset.field, e])),
+    };
+  });
+  const inputs = [...document.querySelectorAll("main input, main select")];
+  for (const field of inputs) {
+    const span = document.createElement("span");
+    span.className = "print-values";
+    span.setAttribute("aria-hidden", "true");
+    field.after(span);
+  }
+  const weightPlaces = 3;
+  const moneyPlaces = 2;
+  const zero = 0n;
+
+  // Decimal input becomes whole thousandths of the listed weight unit or whole cents.
+  function number(field, places) {
+    const raw = field.value.trim();
+    if (!raw) return null;
+    const normalized = /^\.\d+$/.test(raw) ? "0" + raw : raw;
+    const match = /^(\d{1,9})(?:\.(\d{0,3}))?$/.exec(normalized);
+    if (!match || (match[2] ?? "").length > places) return undefined;
+    return BigInt(match[1]) * 10n ** BigInt(places) + BigInt((match[2] ?? "").padEnd(places, "0"));
+  }
+  function compact(value, places, fixed = false) {
+    const sign = value < zero ? "−" : "";
+    const absolute = (value < zero ? -value : value).toString().padStart(places + 1, "0");
+    const digits = absolute.slice(0, -places).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    const fraction = fixed ? absolute.slice(-places) : absolute.slice(-places).replace(/0+$/, "");
+    return sign + digits + (fraction ? "." + fraction : "");
+  }
+  function rounded(numerator, divisor) {
+    return numerator < zero ? -rounded(-numerator, divisor) : (numerator + divisor / 2n) / divisor;
+  }
+  // A thousandth of a jin is half a gram. Store weights in half-grams for exact conversion.
+  const halfGrams = (weight, unit) => weight * (unit === "kg" ? 2n : 1n);
+  const kilos = (weight) => compact(weight * 5n, 4) + " 公斤";
+  const yuan = (cents) => compact(cents, moneyPlaces, true) + " 元";
+  const perKilo = (cents, total) => yuan(rounded(cents * 2000n, total)) + "/公斤";
+  const note = (node, message) => {
+    node.textContent = message;
+    node.hidden = !message;
+  };
+  const error = (field) => field.setAttribute("aria-invalid", "true");
+
+  function showResult(target, weight, gross, cash, net, remaining, total, due) {
+    target.replaceChildren();
+    const rows = [
+      ["结算净重", kilos(weight), "weight"],
+      ["未结算重量", kilos(remaining), "remaining"],
+      ["总货款", yuan(gross), "gross"],
+      ["今天到手货款", yuan(gross - due), "received"],
+      ["全款结清后净额", yuan(net), "net"],
+      ["扣费用后今日净额", yuan(cash), "cash"],
+      ["结清后每公斤净额", perKilo(net, total), "per-kg"],
+    ];
+    const dl = document.createElement("dl");
+    for (const [label, value, key] of rows) {
+      const line = document.createElement("div");
+      line.className = key;
+      const term = document.createElement("dt"), result = document.createElement("dd");
+      term.textContent = label;
+      result.textContent = value;
+      result.dataset.result = key;
+      line.append(term, result);
+      dl.append(line);
+    }
+    target.append(dl);
+  }
+
+  function readCard(buyer, total) {
+    const {fields: f, output} = buyer;
+    const massUnit = f.unit.value === "kg" ? "公斤" : "斤";
+    const issues = [];
+    let grossThousandths = zero, weight = zero, active = 0;
+    for (let grade = 1; grade <= 3; grade++) {
+      const weightField = f["weight" + grade], priceField = f["price" + grade];
+      weightField.closest("label").querySelector("span").textContent = "结算重量（" + massUnit + "）";
+      priceField.closest("label").querySelector("span").textContent = "单价（元/" + massUnit + "）";
+      const w = number(weightField, weightPlaces), p = number(priceField, moneyPlaces);
+      if (w === null && p === null) continue;
+      active++;
+      if (w === null || w === undefined || w <= zero) {
+        issues.push("第 " + grade + " 档填写大于零的重量，最多三位小数。");
+        error(weightField);
+      }
+      if (p === null || p === undefined) {
+        issues.push("第 " + grade + " 档填写零或正数单价，最多两位小数。");
+        error(priceField);
+      }
+      if (w > zero && (typeof p === "bigint")) {
+        grossThousandths += w * p;
+        weight += halfGrams(w, f.unit.value);
+      }
+    }
+    const fee = number(f.fee, moneyPlaces), due = number(f.due, moneyPlaces);
+    for (const [value, field, label] of [[fee, f.fee, "费用"], [due, f.due, "欠款"]]) {
+      if (value === undefined) {
+        error(field);
+        issues.push(label + "填写零或正数，最多两位小数。");
+      }
+    }
+    const gross = rounded(grossThousandths, 1000n);
+    if (active && typeof total === "bigint" && weight > total) {
+      issues.push("结算重量合计 " + kilos(weight) + "，超过出发净重 " + kilos(total) + "，请核对重量单位或磅单。");
+    }
+    if (active && !issues.length && typeof due === "bigint" && due > gross) {
+      issues.push("欠款超过总货款 " + yuan(gross) + "，请核对。");
+      error(f.due);
+    }
+    if (issues.length) {
+      output.textContent = issues.join(" ");
+      output.className = "results error";
+      return null;
+    }
+    output.className = "results";
+    if (!active || total === null || total === undefined) {
+      output.textContent = !active ? "至少填一档结算重量和单价。" : "先填写有效的出发净重。";
+      return null;
+    }
+    const net = gross - (fee ?? zero), cash = net - (due ?? zero);
+    showResult(output, weight, gross, cash, net, total - weight, total, due ?? zero);
+    return {net, cash};
+  }
+
+  function update(announce = false) {
+    for (const field of inputs) {
+      field.removeAttribute("aria-invalid");
+      field.nextElementSibling.textContent = field instanceof HTMLSelectElement
+        ? field.selectedOptions[0].textContent : field.value.trim() || "—";
+    }
+    const value = number(start, weightPlaces);
+    const invalid = value === undefined || value === zero || (announce && value === null);
+    if (invalid) error(start);
+    note(el("basis-error"), invalid ? "出发净重填写大于零的重量，最多三位小数。" : "");
+    const total = typeof value === "bigint" && value > zero ? halfGrams(value, startUnit.value) : null;
+    const [a, b] = cards.map((buyer) => readCard(buyer, total));
+    const summary = el("comparison");
+    if (a && b) {
+      const compare = (metric, label) => {
+        const d = a[metric] - b[metric];
+        return d === zero ? label + "两家相同。" : label + venueNames[d > zero ? 0 : 1] + "多 " + yuan(d > zero ? d : -d) + "。";
+      };
+      summary.textContent = compare("net", "全款结清后，") + compare("cash", "今天扣除费用后，");
+    } else {
+      summary.textContent = "两家的重量、单价和出发净重填好后，就能比较。";
+    }
+    if (announce) {
+      el("live-result").textContent = a && b ? summary.textContent
+        : a || b ? (a ? "甲家" : "乙家") + "的账已算出。另一家的账还未算出，请检查输入。"
+        : "账还未算出，请检查重量、单价和扣款。";
+    } else el("live-result").textContent = "";
+  }
+
+  function clear() {
+    for (const field of inputs) {
+      if (field instanceof HTMLSelectElement) field.selectedIndex = 0;
+      else field.value = "";
+    }
+    note(el("example-note"), "");
+    update();
+  }
+
+  for (const field of inputs) field.addEventListener("input", () => update());
+  el("calculate").addEventListener("click", () => update(true));
+  el("clear").addEventListener("click", () => { clear(); start.focus(); });
+  el("example").addEventListener("click", () => {
+    clear();
+    start.value = "100";
+    const example = [
+      {unit: "kg", weight1: "80", price1: "3.20", weight2: "15", price2: "1.20", fee: "24", due: "80"},
+      {unit: "jin", weight1: "176", price1: "1.50", weight2: "14", price2: "0.80", fee: "20", due: "35"},
+    ];
+    cards.forEach((card, i) => {
+      for (const [key, value] of Object.entries(example[i])) card.fields[key].value = value;
+    });
+    note(el("example-note"), "假设算例。以下重量、单价和费用仅用来演示算法，不能当作本地报价。清空后可以记自己的账。");
+    update(true);
+  });
+  el("print").addEventListener("click", () => window.print());
+  for (const id of ["calculate", "example", "clear", "print"]) el(id).disabled = false;
+  update();
+})();
+</script>
+</body>
+</html>
