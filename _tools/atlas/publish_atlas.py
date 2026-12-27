@@ -32,8 +32,8 @@ def files(rev):
             continue
         name = path.removeprefix(ATLAS)
         parts = PurePosixPath(name).parts
-        if len(parts) == 1 and name.endswith(('.html', '.js')) or (
-            len(parts) == 2 and parts[0] == 'img' and name.endswith('.webp')
+        if len(parts) == 1 and name.endswith(('.html', '.js', '.css')) or (
+            len(parts) == 2 and parts[0] == 'img' and name.endswith(('.webp', '.svg'))
         ):
             result[name] = git('show', f'{rev}:{path}')
     if 'index.html' not in result:
