@@ -12,7 +12,8 @@ COUNTY = '宾川的水.html'
 RIVER = '沙中村旁的河.html'
 
 
-def verify(page, base, width, branches, access):
+def verify(page, base, width, model, access):
+    branches = model['tributaries']
     def open_page(name):
         response = page.goto(base + name)
         assert response and response.ok, (name, response)
@@ -72,6 +73,12 @@ def verify(page, base, width, branches, access):
     for name in ('overview', 'local'):
         open_page('img/river-' + name + '.svg')
         assert page.locator('svg').is_visible()
+        outline = page.locator('path.catchment')
+        expected = model['catchment_display_outline']['geometry']['coordinates'] if name == 'overview' else []
+        assert outline.count() == len(expected)
+        for shape, rings in zip(outline.all(), expected):
+            assert shape.get_attribute('fill-rule') == 'evenodd'
+            assert shape.get_attribute('d').count(' Z') == len(rings)
 
 
 def main():
@@ -86,7 +93,7 @@ def main():
             page = browser.new_page(viewport={'width': width, 'height': 900})
             errors = []
             page.on('pageerror', lambda error: errors.append(str(error)))
-            verify(page, base, width, data['model']['tributaries'], access)
+            verify(page, base, width, data['model'], access)
             assert not errors, errors
             page.close()
             print(f'{width}px passed: water routes, layout, CSS, maps and 12 model entries')

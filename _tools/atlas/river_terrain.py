@@ -6,7 +6,8 @@ import math
 from pathlib import Path
 
 import numpy as np
-from shapely.geometry import LineString, Point
+from shapely.geometry import LineString, Point, box
+from shapely.ops import unary_union
 
 
 OUTPUT = Path(__file__).resolve().parents[2] / "02-自然/地形水系/宾居河_汇水复核.json"
@@ -40,6 +41,41 @@ def d8(w, sx, sy):
         down[source][take] = index[target][take]
         best[source][take] = drop[take]
     return down.ravel()
+
+
+def outline(upstream, nx, meta, west_cols, cell_size_m):
+    """Union row runs in grid coordinates, then simplify for the overview map."""
+    rectangles = []
+    for row, used in enumerate(upstream.reshape(-1, nx)):
+        if not used.any():
+            continue
+        edges = np.flatnonzero(np.diff(np.r_[False, used, False]))
+        for start, stop in zip(edges[::2], edges[1::2]):
+            rectangles.append(box(start - .5, row - .5, stop - .5, row + .5))
+    exact = unary_union(rectangles)
+    if not exact.is_valid or exact.area != int(upstream.sum()):
+        raise ValueError("Catchment outline differs from raster count")
+    simplified = exact.simplify(2, preserve_topology=True)
+    change = abs(simplified.area - exact.area) / exact.area
+    if not simplified.is_valid or change > .01:
+        raise ValueError("Catchment outline simplification changed the area")
+    dlon = (meta["lon1"] - meta["lon0"]) / (meta["nx"] - 1)
+    dlat = (meta["lat1"] - meta["lat0"]) / (meta["ny"] - 1)
+
+    def ring(coords):
+        return [[round(meta["lon0"] + (col - west_cols) * dlon, 7),
+                 round(meta["lat1"] - row * dlat, 7)] for col, row in coords]
+
+    polygons = simplified.geoms if simplified.geom_type == "MultiPolygon" else [simplified]
+    return {
+        "display_simplification_grid_cells": 2,
+        "approx_display_simplification_m": round(2 * max(cell_size_m)),
+        "area_difference_percent": round(change * 100, 4),
+        "geometry": {"type": "MultiPolygon", "coordinates": [
+            [ring(p.exterior.coords)] + [ring(hole.coords) for hole in p.interiors]
+            for p in sorted(polygons, key=lambda p: (-p.area, p.bounds))
+        ]},
+    }
 
 
 def extend_west(cache, meta, dem, original_w, outlet, sx, sy, tributaries):
@@ -125,7 +161,7 @@ def extend_west(cache, meta, dem, original_w, outlet, sx, sy, tributaries):
         "upstream_cell_count": len(rows),
         "upstream_cells_outside_old_clip": int(np.sum(cols < x)),
         "extended_catchment_km2": round(len(rows) * sx * sy / 1e6, 5),
-    }
+    }, outline(upstream, nx, meta, x, (sx, sy))
 
 
 def analyze(cache):
@@ -260,7 +296,7 @@ def analyze(cache):
                 "distance_to_named_osm_way_m": round(offset),
                 "coordinates": ll(branch.simplify(55, preserve_topology=False).coords),
             })
-    extended = extend_west(cache, meta, dem.reshape(w.shape), w, outlet, sx, sy, tributaries)
+    extended, basin_outline = extend_west(cache, meta, dem.reshape(w.shape), w, outlet, sx, sy, tributaries)
     return {
         "version": 1,
         "coordinate_order": "WGS84 longitude, latitude",
@@ -282,6 +318,7 @@ def analyze(cache):
             "outlet_before_osm_confluence": node(outlet),
             "next_cell_with_sangyuan_inflow": node(joined),
             "extension_check": extended,
+            "catchment_display_outline": basin_outline,
             "outlet_check": {
                 "verified_upstream_cell_count": count,
                 "recomputed_catchment_km2": round(count * cell_area, 5),

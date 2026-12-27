@@ -11,7 +11,7 @@ assert len(branches) == 12
 
 
 def draw(local):
-    left, top, scale, height = (100.450, 25.7148, 17200, 330) if local else (100.284, 25.847, 1990, 550)
+    left, top, scale, height = (100.450, 25.7148, 17200, 330) if local else (100.255, 25.854, 1780, 550)
     def xy(pt):
         return (pt[0]-left)*scale, (top-pt[1])*scale*1.105
     svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="660" height="{height}" viewBox="0 0 660 {height}">',
@@ -26,6 +26,12 @@ def draw(local):
         x,y = xy(pt)
         svg.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" fill="#233831" stroke="white" stroke-width="2"/>')
         label(x+dx,y+dy,name,side)
+    if not local:
+        for polygon in model['catchment_display_outline']['geometry']['coordinates']:
+            path = ' '.join('M' + ' L'.join('%.1f %.1f' % xy(p) for p in ring) + ' Z'
+                            for ring in polygon)
+            svg.append(f'<path class="catchment" d="{path}" fill="#dcead9" stroke="#557c61" '
+                       'stroke-width="1.8" fill-rule="evenodd"/>')
     line(model['main_trace']['coordinates'], '#408479', 3, '7 6')
     for t in branches:
         line(t['coordinates'], '#af6433', 3, '6 6')
@@ -52,9 +58,10 @@ def draw(local):
         mark(osm['confluence'],'入桑园河',-12,-12,'end')
         label(622,147,'桑园河', 'end')
         x,y=xy([100.450,25.7148])
-        svg.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="76" height="38" fill="none" stroke="#254f47" stroke-width="2"/>')
-        label(x+35,y-11,'沙中与龙口')
-        label(370,502,'框内 5 至 11 号见局部图')
+        svg.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="68.3" height="37.7" fill="none" stroke="#254f47" stroke-width="2"/>')
+        label(x+34,y-11,'沙中与龙口')
+        label(400,510,'框内 5 至 11 号见局部图')
+        label(400,471,'浅绿色 · 地形推算的汇水范围',size=20)
     n=500 if local else 5000
     w=n/100300*scale
     svg.append(f'<path d="M21 {height-39}v8h{w:.1f}v-8 M625 76V39l-7 13m7-13 7 13" fill="none" stroke="#253e38" stroke-width="3"/>')
