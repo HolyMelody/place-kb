@@ -27,3 +27,9 @@
 - `1a079cc` 补记金甸、大银甸、河底三座泵站及排营横溪线索。`6da1d10` 更新县域与沙中水专题，县专题区分四个主要流域和按面积选取的五条主要河流。
 - `qa_atlas.py` 查 27 页，0 错误、6 条既有提醒。用 `publish_atlas.py 6da1d10 --publish-from 15fb0aa` 发布两页，前后均为 90/90 HTTP 文件与 Git 字节一致。线上 `check_river.py`、`check_reader_routes.py`、`check_village.py` 通过。
 - 接续时复核 Git 和进程，暂存区为空，未发现仍在运行的发布或回归。下一步查工程招采、村级公开资料与县域分流资料。未跟踪的村名稿、AGENTS.md 和缓存保留原样。
+
+## 2026-12-27 20:33 · 汇水范围与接续核查
+
+- `5a502c3` 在总图标出宾居河汇前汇水区。两轮 river_terrain.py 输出 SHA-256 同为 8FCFC95095CE9CD68C0B6609C3C89114970409D9B5B26D7B05F7610359E995B5。river_crossings.py 的 7 个比对结果未变。qa_atlas.py 为 27 页 0 错误、6 条既有提醒。
+- publish_atlas.py 从 6da1d10 更新 2 个文件，90/90 与 Git 相同。线上 check_river、check_reader_routes、check_village 通过。接续已查暂存区和在跑进程，无发布或地形重建在跑，未追踪项保留。
+- 下一步复核地名点与汇水格的关系，以及县、村用水资料。地形不能确定工程用水或村界。详见[接力记录](接力.md)。
