@@ -38,7 +38,7 @@
 <path d="M422.1 319.7l-21 -31" stroke="#743e25"/><circle cx="401.1" cy="288.7" r="11" fill="#88421f"/><text x="401.1" y="293.7" font-size="13" text-anchor="middle" fill="white">8</text>
 <path d="M436.6 321.1l-3 -55" stroke="#743e25"/><circle cx="433.6" cy="266.1" r="11" fill="#88421f"/><text x="433.6" y="271.1" font-size="13" text-anchor="middle" fill="white">9</text>
 <path d="M440.7 320.4l23 -29" stroke="#743e25"/><circle cx="463.7" cy="291.4" r="11" fill="#88421f"/><text x="463.7" y="296.4" font-size="13" text-anchor="middle" fill="white">10</text>
-<path d="M449.7 323.9l25 26" stroke="#743e25"/><circle cx="474.7" cy="349.9" r="11" fill="#88421f"/><text x="474.7" y="354.9" font-size="13" text-anchor="middle" fill="white">11</text>
+<path d="M449.7 323.9l2 46" stroke="#743e25"/><circle cx="451.7" cy="369.9" r="11" fill="#88421f"/><text x="451.7" y="374.9" font-size="13" text-anchor="middle" fill="white">11</text>
 <path d="M543.6 321.1l0 -23" stroke="#743e25"/><circle cx="543.6" cy="298.1" r="11" fill="#88421f"/><text x="543.6" y="303.1" font-size="13" text-anchor="middle" fill="white">12</text>
 <circle data-place="甸头" cx="190.6" cy="291.4" r="4" fill="#233831" stroke="#fff" stroke-width="1.2"/>
 <text x="175.6" y="308.4" font-size="16" text-anchor="end" stroke="#f6f7ed" stroke-width="5" paint-order="stroke">甸头</text>
@@ -64,6 +64,12 @@
 <path d="M436.5 312.5l24 -100" stroke="#4c6252" stroke-width="1.2" fill="none"/>
 <circle data-place="龙口村委会" cx="436.5" cy="312.5" r="4" fill="#8b4132" stroke="#fff" stroke-width="1.2"/>
 <text x="460.5" y="205.5" font-size="16" text-anchor="middle" stroke="#f6f7ed" stroke-width="5" paint-order="stroke">龙口村委会</text>
+<path d="M362.4 444.2l-16 -17" stroke="#1c617b" fill="none"/><rect data-dam="wulong" x="357.4" y="439.2" width="10" height="10" fill="#1c617b" stroke="white" stroke-width="1.5"/>
+<text x="343.4" y="427.2" font-size="16" text-anchor="end" stroke="#f6f7ed" stroke-width="5" paint-order="stroke">乌龙坝坝址</text>
+<rect data-dam="maocaoping" x="110.0" y="168.4" width="10" height="10" fill="#1c617b" stroke="white" stroke-width="1.5"/>
+<text x="126.0" y="166.4" font-size="16" text-anchor="start" stroke="#f6f7ed" stroke-width="5" paint-order="stroke">茅草坪坝址</text>
+<rect data-dam="renchihu" x="473.5" y="347.3" width="28.5" height="11.7" fill="none" stroke="#1c617b" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="506.9" y="369.1" font-size="16" text-anchor="start" stroke="#f6f7ed" stroke-width="5" paint-order="stroke">人池湖坝址范围</text>
 <text x="26.0" y="32.0" font-size="23" text-anchor="start" stroke="#f6f7ed" stroke-width="5" paint-order="stroke">哪些地方的雨水可能汇进哪条沟</text>
 <path d="M625 85V54l-7 13m7-13 7 13 M26 495v7h100v-7" fill="none" stroke="#253e38" stroke-width="2"/>
 <text x="625.0" y="45.0" font-size="19" text-anchor="middle" stroke="#f6f7ed" stroke-width="5" paint-order="stroke">北</text>

@@ -2,6 +2,7 @@
 import json
 from html import escape
 from pathlib import Path
+from river_wulong import DAM, MAOCAOPING, RENCHIHU
 
 ROOT = Path(__file__).resolve().parents[2]
 ATLAS = ROOT / '人类阅读/图集'
@@ -112,7 +113,7 @@ def draw_zones():
     for key in ('sangyuan_upstream_way','sangyuan_downstream_way'):
         line(osm[key]['coordinates'], '#669fb4', 4)
     offsets = [(-14,12),(0,-22),(12,-18),(10,-20),(-22,32),(-3,52),
-               (10,36),(-21,-31),(-3,-55),(23,-29),(25,26),(0,-23)]
+               (10,36),(-21,-31),(-3,-55),(23,-29),(2,46),(0,-23)]
     for i, (b, (dx,dy)) in enumerate(zip(branches, offsets), 1):
         x, y = xy(b['confluence']['point'])
         svg.append(f'<path d="M{x:.1f} {y:.1f}l{dx} {dy}" stroke="#743e25"/>'
@@ -130,6 +131,19 @@ def draw_zones():
         svg.append(f'<circle data-place="{escape(name)}" cx="{x:.1f}" cy="{y:.1f}" r="4" '
                    f'fill="{color}" stroke="#fff" stroke-width="1.2"/>')
         label(x+dx, y+dy, name, 'middle' if name in ('沙中村','龙口村委会') else 'end' if dx < 0 else 'start', 16)
+    x, y = xy(DAM)
+    svg.append(f'<path d="M{x:.1f} {y:.1f}l-16 -17" stroke="#1c617b" fill="none"/>'
+               f'<rect data-dam="wulong" x="{x-5:.1f}" y="{y-5:.1f}" width="10" height="10" '
+               f'fill="#1c617b" stroke="white" stroke-width="1.5"/>')
+    label(x-19,y-17,'乌龙坝坝址','end',16)
+    x, y = xy(MAOCAOPING)
+    svg.append(f'<rect data-dam="maocaoping" x="{x-5:.1f}" y="{y-5:.1f}" width="10" height="10" '
+               f'fill="#1c617b" stroke="white" stroke-width="1.5"/>')
+    label(x+11,y-7,'茅草坪坝址','start',16)
+    (x, south), (east, y) = map(xy, RENCHIHU)
+    svg.append(f'<rect data-dam="renchihu" x="{x:.1f}" y="{y:.1f}" width="{east-x:.1f}" '
+               f'height="{south-y:.1f}" fill="none" stroke="#1c617b" stroke-width="2" stroke-dasharray="4 3"/>')
+    label(east+5,south+10,'人池湖坝址范围','start',16)
     label(26,32,'哪些地方的雨水可能汇进哪条沟','start',23)
     svg.append('<path d="M625 85V54l-7 13m7-13 7 13 M26 495v7h100v-7" fill="none" stroke="#253e38" stroke-width="2"/>')
     label(625,45,'北')

@@ -5,6 +5,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from playwright.sync_api import sync_playwright
+from river_wulong import DAM, MAOCAOPING, RENCHIHU
 
 ROOT = Path(__file__).resolve().parents[2]
 ATLAS = ROOT / '人类阅读/图集'
@@ -37,6 +38,18 @@ def verify(page, base, width, model, access, places):
     assert page.locator('.metrics dt').count() == 4
     assert page.locator('[data-basin]').evaluate_all(
         '(cards) => cards.map(card => card.dataset.basin)') == ['桑园河', '平川河', '朵背箐', '清水河']
+    page.locator('nav a[href="#town"]').click()
+    assert urlsplit(page.url).fragment == 'town'
+    assert page.locator('[data-water-place]').evaluate_all(
+        '(cards) => cards.map(card => card.dataset.waterPlace)') == ['乌龙坝', '白土坡', '龙泉', '三家村']
+    page.locator('#town a[href="沙中村旁的河.html#wulong"]').click()
+    assert urlsplit(page.url).fragment == 'wulong'
+    page.locator('#wulong a[href="#ref16"]').click()
+    assert urlsplit(page.url).fragment == 'ref16'
+    assert '2026 年 11 月 26 日' in page.locator('#ref16').inner_text()
+    page.locator('#wulong a[href="#tributary-11"]').click()
+    assert urlsplit(page.url).fragment == 'tributary-11'
+    open_page(COUNTY)
     page.locator('nav a[href="#manage"]').click()
     page.locator('#manage summary').click()
     assert '水权交易 379 单' in page.locator('#manage').inner_text()
@@ -105,6 +118,16 @@ def verify(page, base, width, model, access, places):
             expected = '#8b4132' if len(p['group_samples']) > 1 else '#233831'
             assert dot.get_attribute('fill') == expected
     assert page.locator('[data-place]').count() == 11
+    for label, (lon, lat) in [('wulong', DAM), ('maocaoping', MAOCAOPING)]:
+        dam = page.locator(f'[data-dam="{label}"]')
+        assert float(dam.get_attribute('x')) == round((lon - 100.26) * 2010 - 5, 1)
+        assert float(dam.get_attribute('y')) == round((25.85 - lat) * 2010 * 1.105 - 5, 1)
+    bounds = page.locator('[data-dam="renchihu"]')
+    (west, south), (east, north) = RENCHIHU
+    expected = [(west - 100.26) * 2010, (25.85 - north) * 2010 * 1.105,
+                (east - west) * 2010, (north - south) * 2010 * 1.105]
+    for key, value in zip(['x', 'y', 'width', 'height'], expected):
+        assert float(bounds.get_attribute(key)) == round(value, 1)
     for name in ('overview', 'local'):
         open_page('img/river-' + name + '.svg')
         assert page.locator('svg').is_visible()
