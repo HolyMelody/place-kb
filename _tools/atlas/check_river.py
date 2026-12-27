@@ -37,6 +37,19 @@ def verify(page, base, width, model, access, places):
     assert page.locator('.metrics dt').count() == 4
     assert page.locator('[data-basin]').evaluate_all(
         '(cards) => cards.map(card => card.dataset.basin)') == ['桑园河', '平川河', '朵背箐', '清水河']
+    page.locator('nav a[href="#manage"]').click()
+    page.locator('#manage summary').click()
+    assert '水权交易 379 单' in page.locator('#manage').inner_text()
+    page.locator('#manage a[href="沙中田间用水.html#ask"]').click()
+    assert urlsplit(page.url).fragment == 'ask'
+    page.locator('section[aria-labelledby="ask"] summary').click()
+    assert '不能相加' in page.locator('section[aria-labelledby="ask"]').inner_text()
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.locator('a[href="宾川的水.html#manage"]').click()
+    assert urlsplit(page.url).fragment == 'manage'
+    page.locator('a[href="沙中村旁的河.html#places"]').click()
+    assert urlsplit(page.url).fragment == 'places'
+    open_page(COUNTY)
     page.locator('a[href="沙中村旁的河.html#access"]').click()
     assert urlsplit(page.url).fragment == 'access'
     assert page.locator('#access h2').is_visible()
