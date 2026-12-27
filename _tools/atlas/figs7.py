@@ -44,6 +44,8 @@ BLOCK = np.load(os.path.join(V4, "sunrise_block.npy"))
 ISO = np.load(os.path.join(V5, "iso40.npy"))
 ISO_R = np.load(os.path.join(V5, "iso_road40.npy")) if os.path.exists(os.path.join(V5, "iso_road40.npy")) else None
 VIS = np.load(os.path.join(V5, "vis40.npy"))
+with open(os.path.join(V5, "vol5_stats.json"), encoding="utf-8") as file:
+    save_mean_120 = json.load(file)["save_mean_120"]
 SLIDE = np.load(os.path.join(V6, "slide40.npy")).astype(int)
 DFAULT = np.load(os.path.join(V6, "dist_fault40.npy"))
 AMP = np.load(os.path.join(V6, "amp40.npy"))
@@ -157,9 +159,9 @@ json.dump(rows, open(os.path.join(G, "vol7_matrix.json"), "w", encoding="utf-8")
 # ---------- z1 ----------
 COLS = [("高程 m", "elev", "{:.0f}"), ("坡度 °", "slope", "{:.1f}"), ("年均温 ℃", "tmean", "{:.1f}"),
         ("≤2℃\n日/年", "frost2", "{:.0f}"), ("年辐射\nkWh/m²", "rad", "{:.0f}"),
-        ("日出被挡\n分钟/日", "block", "{:.0f}"), ("到集镇\n步行 min", "iso", "{:.0f}"),
-        ("到断裂 km", "fault", "{:.2f}"), ("崩滑级\n1—5", "slide", "{:.0f}"),
-        ("内涝级\n0—3", "wrisk", "{:.0f}")]
+        ("集镇出发\n无路 min", "iso", "{:.0f}"),
+        ("距示意\n断裂 km", "fault", "{:.2f}"), ("崩滑级\n1—5", "slide", "{:.0f}"),
+        ("汇水筛查\n0—3 级", "wrisk", "{:.0f}")]
 fig = plt.figure(figsize=(12.2, 6.0), dpi=200)
 axm = fig.add_axes([0.004, 0.05, 0.355, 0.86]); axm.axis("off")
 axm.imshow(mk.hillshade(DEM, 315, 42, 2.2), cmap="gray", vmin=0, vmax=1,
@@ -251,7 +253,7 @@ for sp in ["top", "right"]:
     ax.spines[sp].set_visible(False)
 cax = fig.add_axes([0.585, 0.115, 0.015, 0.77])
 cb = fig.colorbar(im, cax=cax)
-cb.set_label("占全域面积 %（对数）", fontsize=6.6, color=INK, labelpad=2)
+cb.set_label("占图幅面积 %（对数）", fontsize=6.6, color=INK, labelpad=2)
 cb.ax.tick_params(labelsize=6.2, colors=INK, length=2); cb.outline.set_linewidth(.4)
 ax2 = fig.add_axes([0.715, 0.115, 0.27, 0.77])
 cols_b = ["#4f6b62", "#7f9e74", "#c9b46a", "#d9a05f", "#c9734f"]
@@ -261,7 +263,7 @@ for y0, (nm, n, pc) in zip(yy, res):
     ax2.text(pc + 1.5, y0, f"{pc}%", va="center", fontsize=7, color=INK)
 ax2.set_yticks(yy); ax2.set_yticklabels(["封育", "林牧", "果园·台地", "粮作", "建设/菜地"], fontsize=7.4, color=INK)
 ax2.set_xlim(0, max(r[2] for r in res) * 1.45)
-ax2.set_xlabel("占全域面积 %", fontsize=7.4, color=INK)
+ax2.set_xlabel("假设分类占图幅面积 %", fontsize=7.4, color=INK)
 ax2.tick_params(colors=INK, labelsize=6.6); ax2.grid(axis="x", color="#eee8de", lw=.5)
 for sp in ["top", "right"]:
     ax2.spines[sp].set_visible(False)
@@ -274,14 +276,20 @@ json.dump({"zones": [{"name": r[0], "cells": r[1], "pct": r[2]} for r in res], "
 wr40 = resample30(WRISK30.astype(float))
 h_w = wr40 >= 2
 h_s = (DFAULT <= 2.0) & (AMP >= 0.80)
-h_q = SLIDE == 4  # 高易发（5 级分位分级的最上一档，占 20%，相对排序不是概率）
+h_q = SLIDE == 5  # vol6 的粗网格以 1—5 编码，5 为最高档。
 score = h_w.astype(int) + h_s.astype(int) + h_q.astype(int)
 cell_km2 = (CS40 / 1000.0) ** 2
+n_r = {k: int(np.count_nonzero(score == k)) for k in range(4)}
 pct_r = {k: round(100 * float((score == k).mean()), 1) for k in range(4)}
-km2_r = {k: round(float((score == k).sum()) * cell_km2, 2) for k in range(4)}
+km2_r = {k: round(n * cell_km2, 2) for k, n in n_r.items()}
+h_q_pct = 100 * float(h_q.mean())
+pair_masks = {"water_shaking": h_w & h_s & (score == 2),
+              "water_slide": h_w & h_q & (score == 2),
+              "shaking_slide": h_s & h_q & (score == 2)}
+pair_cells = {name: int(mask.sum()) for name, mask in pair_masks.items()}
 print("叠加占比", pct_r, "面积", km2_r,
       "| 水", round(100 * float(h_w.mean()), 1), "震", round(100 * float(h_s.mean()), 1),
-      "滑", round(100 * float(h_q.mean()), 1))
+      "滑", round(h_q_pct, 1), "| 两项组合", pair_cells)
 
 lab2, n2 = ndimage.label(score >= 2)
 sizes = ndimage.sum(np.ones_like(score, dtype=float), lab2, range(1, n2 + 1)) if n2 else np.array([])
@@ -295,13 +303,15 @@ if n2:
         lon = LON0 + c0 / (W40 - 1) * dlon; lat = LAT1 - r0 / (H40 - 1) * dlat
         nm, dd = nearest_place(lon, lat)
         clusters.append({"lon": round(lon, 4), "lat": round(lat, 4), "km2": round(float(sizes[i]) * cell_km2, 2),
-                         "max_score": int(score[rr, cc].max()), "near": nm, "near_km": dd})
+                         "max_score": int(score[rr, cc].max()), "near": nm, "near_km": dd,
+                         "paired_cells": {name: int(mask[rr, cc].sum()) for name, mask in pair_masks.items()},
+                         "three_cells": int((score[rr, cc] == 3).sum())})
 print("簇数", len(clusters))
 for c_ in clusters[:8]:
     print("  ", c_)
-json.dump({"pct": {str(k): v for k, v in pct_r.items()}, "km2": {str(k): v for k, v in km2_r.items()},
+json.dump({"cells": n_r, "pct": pct_r, "km2": km2_r, "paired_cells": pair_cells,
            "h_w_pct": round(100 * float(h_w.mean()), 1), "h_s_pct": round(100 * float(h_s.mean()), 1),
-           "h_q_pct": round(100 * float(h_q.mean()), 1), "cell_km2": round(cell_km2, 5),
+           "h_q_pct": round(h_q_pct, 1), "cell_km2": round(cell_km2, 5),
            "clusters": clusters}, open(os.path.join(G, "vol7_risk.json"), "w", encoding="utf-8"),
           ensure_ascii=False, indent=1)
 
@@ -328,7 +338,8 @@ ax.text(x + .35, y + .35, "集镇", fontsize=7, color="#7b241c", zorder=9,
         bbox=dict(fc="white", ec="none", alpha=.6, pad=.8))
 mk.ornament(ax)
 hs_ = [Rectangle((0, 0), 1, 1, fc="#d9883f", alpha=.95), Rectangle((0, 0), 1, 1, fc="#9c3b2a", alpha=.95)]
-ax.legend(hs_, ["两项同时成立（1.8%，6.71 km²）", "三项同时成立（0 处）"], loc="lower right", fontsize=7,
+ax.legend(hs_, [f"两项同时成立（{pct_r[2]:.1f}%，{km2_r[2]:.2f} km²）",
+                f"三项同时成立（{n_r[3]} 格）"], loc="lower right", fontsize=7,
           frameon=True, facecolor="white", framealpha=.85, edgecolor="#e0d9cf",
           title="水 · 震 · 滑 叠加", title_fontsize=7)
 mk.save(fig, "z3-sanxian-diejia", maxw=1150, quality=72)
@@ -416,14 +427,14 @@ for d in tbl:
 ax.plot(xb, allmed, "--s", color="#b4573f", ms=3.6, lw=1.1, label="全域（含坡地）：中位")
 ax.axhline(1850, color="#8a5a3b", lw=.8, ls=":")
 ax.text(172, 1858, "1850", fontsize=6.6, color="#8a5a3b", ha="right")
-ax.set_xlabel("到集镇步行时间 min", fontsize=7.6, color=INK)
+ax.set_xlabel("从集镇出发的无路模型时间（分钟）", fontsize=7.6, color=INK)
 ax.set_ylabel("校准后年辐射 kWh/m²", fontsize=7.6, color=INK)
 ax.set_xlim(0, 180); ax.set_ylim(1600, 1980)
 ax.tick_params(colors=INK, labelsize=6.6)
 ax.legend(fontsize=6.4, frameon=False, loc="lower right")
 for sp in ["top", "right"]:
     ax.spines[sp].set_visible(False)
-ax.set_title("走远一点，只换来一点点：时间与辐射的交换率", fontsize=8.4, color=INK, pad=8)
+ax.set_title("不同时间分档的年辐射", fontsize=8.4, color=INK, pad=8)
 
 ax4 = fig.add_axes([0.40, 0.02, 0.59, 0.90]); ax4.axis("off")
 ax4.imshow(mk.hillshade(DEM, 315, 42, 2.4), cmap="gray", vmin=0, vmax=1,
@@ -468,16 +479,19 @@ box(2, 84, 27, 11, "第一问\n水能不能到这块地", "#eef2ea", "#3f7d5c", 
 box(36.5, 84, 27, 11, "第二问\n坡多陡、朝哪边", "#eef2ea", "#3f7d5c", 8.0, True)
 box(71, 84, 27, 11, "第三问\n离路与集镇多远", "#eef2ea", "#3f7d5c", 8.0, True)
 arr(29, 89.5, 36.5, 89.5); arr(63.5, 89.5, 71, 89.5)
-box(2, 63, 27, 15, "灌溉/引洱入宾可达 → 菜地、粮作\n雨养 → 果树、牧草、旱作\n两库（人池湖 158.7 万 m³、\n乌龙坝 327.8 万 m³）覆盖坝区上游", "#fffdf9", "#c9b46a", 7.2)
-box(36.5, 63, 27, 15, "<5° 可机耕 → 粮作、菜地\n5—15° → 台地果园\n15—25° → 梯地 + 水保\n>25° → 林牧；≥35° 或 ≥2800 m → 封育", "#fffdf9", "#c9b46a", 7.2)
-box(71, 63, 27, 15, "≤15 min 步行 → 菜地、晒场\n15—60 min → 果园、放牧\n>60 min 占 87.7% → 林地、封育\n有路可省 37.6 min（120 min 圈内）", "#fffdf9", "#c9b46a", 7.2)
+box(2, 63, 27, 15, "灌溉/引洱入宾可达 → 菜地、粮作\n雨养 → 果树、牧草、旱作\n两库（人池湖 158.7 万 m³、\n乌龙坝 327.8 万 m³）各有用途", "#fffdf9", "#c9b46a", 7.2)
+box(36.5, 63, 27, 15, "按地表坡度、高程初筛\n缓坡看地块边界与机械条件\n坡地查水土保持与作业安全\n再核对用途、土壤及用水", "#fffdf9", "#c9b46a", 7.2)
+box(71, 63, 27, 15, "先查路接到哪里、谁能使用\n在无路模型 120 min 圈内\n"
+    f"有路模型平均省 {save_mean_120:.1f} min\n到现场核实路线与季节差异", "#fffdf9", "#c9b46a", 7.2)
 arr(15.5, 84, 15.5, 78); arr(50, 84, 50, 78); arr(84.5, 84, 84.5, 78)
-box(2, 36, 27, 18, "第四问　风险只做减法\n· 到断裂 ≤2 km 且放大 ≥0.80\n· 崩滑最高档（5 级，占 20%）\n· 内涝 ≥2 级\n两项同时成立仅 6.71 km²，\n三项同时成立 0 处", "#fdf4ee", "#b4573f", 7.0)
-box(36.5, 36, 27, 18, "第五问　日照定用途\n· 坝区平地辐射上限约 1811\n· ≥1850 的 38.8 km² 中位坡度 21°、\n  中位步行 204 min\n· 最佳倾角 23°、朝南\n· 坝区每 kWp 首年约 1516 kWh", "#fffdf9", "#c08a4a", 7.0)
-box(71, 36, 27, 18, "第六问　值不值得修路\n· 集镇视域只覆盖 5.2% 面积\n· 瞭望点覆盖率 10.9%\n· 通行性：徒步 92.5% / 货车 26.6%\n· 雨季高风险段占 50.2%", "#fffdf9", "#8a7a5c", 7.2)
-arr(15.5, 63, 15.5, 54); arr(50, 63, 50, 54); arr(84.5, 63, 84.5, 54)
+box(2, 33, 27, 23, "第四问　风险筛查\n· 距示意断裂 ≤2 km 且代理 ≥0.80\n"
+    f"· 崩滑最高档（5 级，占 {h_q_pct:.1f}%）\n· 汇水邻域筛查 ≥2 级\n"
+    f"两项重叠 {km2_r[2]:.2f} km²，\n三项重叠 {n_r[3]} 格", "#fdf4ee", "#b4573f", 7.0)
+box(36.5, 33, 27, 23, "第五问　日照定用途\n· 平地辐射第 90 百分位约 1811\n· ≥1850 的 38.8 km² 中位坡度 21°、\n  无路模型中位 204 min\n· 最佳倾角 23°、朝南\n· 坝区每 kWp 首年约 1516 kWh", "#fffdf9", "#c08a4a", 7.0)
+box(71, 33, 27, 23, "第六问　值不值得修路\n· 沿拟修路线看路宽、纵坡\n· 查弯道、排水和雨后能否走\n· 估算运输、施工和养护费用\n· 实地核实后再比方案", "#fffdf9", "#8a7a5c", 7.2)
+arr(15.5, 63, 15.5, 56); arr(50, 63, 50, 56); arr(84.5, 63, 84.5, 56)
 box(7, 6, 86, 20, "落笔一页：先定水，再定坡，再定路；风险只做减法，不做加分；日照决定「这块地适合什么」，\n不是「能不能用」。每条判断都要能回到某一张图、某一行数字——回不去，就不写。", "#eef2ea", "#3f7d5c", 8.6, True)
-arr(15.5, 36, 40, 26); arr(50, 36, 52, 26); arr(84.5, 36, 62, 26)
+arr(15.5, 33, 40, 26); arr(50, 33, 52, 26); arr(84.5, 33, 62, 26)
 fig.suptitle("六问六答：把六部图压成一次判断", fontsize=10.6, color=INK, y=0.985)
 mk.save(fig, "z5-panduan-shu", maxw=1400)
 print("done z1-z5")

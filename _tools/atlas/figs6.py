@@ -316,7 +316,7 @@ def pga_cui2006(M, R):
     """崔建文等(2006) 川滇昭通分区水平向 PGA（gal）"""
     return 10 ** (2.5263 + 0.2021 * M - (1.7466 - 0.0524 * M) * math.log10(R + 7))
 
-def mmi_gb18306(M, R):
+def intensity_gb18306(M, R):
     """GB18306-2015 青藏区地震烈度长轴 I"""
     return 6.458 + 1.2746 * M - 4.4709 * math.log10(R + 25)
 
@@ -324,19 +324,19 @@ events = [
     ("1925 大理 M7.0（USGS 6.8）", 7.0, 100.373, 25.756, "文献/USGS"),
     ("1652 弥渡 M7.0", 7.0, 100.60, 25.20, "文献"),
     ("1623 弥渡宾川间 M6.3", 6.3, 100.40, 25.50, "文献"),
-    ("1803 宾川南 6¼ 级", 6.3, 100.50, 25.70, "文献"),
+    ("1803 宾川南（史载 6¼，模型 M6.3）", 6.3, 100.50, 25.70, "文献"),
     ("2001 期纳南 M6.0", 6.0, 100.60, 26.20, "文献"),
-    ("1515 永胜 7¾ 级", 7.4, 100.70, 26.70, "文献"),
+    ("1515 永胜（史载 7¾，模型 M7.4）", 7.4, 100.70, 26.70, "文献"),
 ]
 est_rows = []
 for nm, M, lo, la, src in events:
     R = hav(TOWN[0], TOWN[1], lo, la)
     g1v = pga_gb18306(M, R) / 981.0
     g2v = pga_cui2006(M, R) / 981.0
-    I = mmi_gb18306(M, R)
+    I = intensity_gb18306(M, R)
     est_rows.append(dict(name=nm, M=M, R_km=round(R, 1), pga_gb18306_g=round(g1v, 3),
-                         pga_cui2006_g=round(g2v, 3), mmi=round(I, 1), src=src))
-    print("g5", nm, "R=%.1f km" % R, "PGA1=%.3g g PGA2=%.3g g MMI=%.1f" % (g1v, g2v, I))
+                         pga_cui2006_g=round(g2v, 3), intensity=round(I, 1), src=src))
+    print("g5", nm, "R=%.1f km" % R, "PGA1=%.3g g PGA2=%.3g g 烈度=%.1f" % (g1v, g2v, I))
 
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.4, 4.0), dpi=200)
 Rr = np.linspace(1, 150, 120)
@@ -352,10 +352,10 @@ ax1.tick_params(colors=INK, labelsize=6.8); ax1.grid(color="#eee8de", lw=.6)
 for s in ["top", "right"]: ax1.spines[s].set_visible(False)
 ax1.legend(fontsize=6.2, frameon=False, loc="upper right")
 for M, c in [(5, "#c9d9e8"), (6, "#5d93ad"), (7, "#1d4a63")]:
-    ax2.plot(Rr, [mmi_gb18306(M, r) for r in Rr], color=c, lw=1.6, label="M%.0f" % M)
+    ax2.plot(Rr, [intensity_gb18306(M, r) for r in Rr], color=c, lw=1.6, label="M%.0f" % M)
 for row in est_rows:
-    ax2.scatter([row["R_km"]], [row["mmi"]], s=30, color="#b4573f", zorder=5)
-ax2.set_xlabel("震中距 km", fontsize=8, color=INK); ax2.set_ylabel("估计烈度 MMI（度）", fontsize=8, color=INK)
+    ax2.scatter([row["R_km"]], [row["intensity"]], s=30, color="#b4573f", zorder=5)
+ax2.set_xlabel("震中距 km", fontsize=8, color=INK); ax2.set_ylabel("估计烈度（度）", fontsize=8, color=INK)
 ax2.set_title("烈度衰减（GB18306 青藏区长轴）", fontsize=8.2, color=INK)
 ax2.tick_params(colors=INK, labelsize=6.8); ax2.grid(color="#eee8de", lw=.6)
 for s in ["top", "right"]: ax2.spines[s].set_visible(False)
@@ -380,13 +380,14 @@ for name, m in [("坝区", basin), ("缓坡", gentle), ("山地", mountain)]:
     print("g6", name, amp_stat[name])
 
 fig, ax = mk.canvas(7.2)
+ax.set_position([0, .11, 1, .89])
 cmap6 = LinearSegmentedColormap.from_list("amp", ["#3f6f8c", "#8fb8c9", "#e8e0c2", "#d99a4e", "#b4573f"])
-ax.imshow(AMP, cmap=cmap6, vmin=float(np.percentile(AMP, 5)), vmax=float(np.percentile(AMP, 95)),
-          extent=[0, EXT_X, 0, EXT_Y], origin="upper")
+amp_image = ax.imshow(AMP, cmap=cmap6, vmin=float(np.percentile(AMP, 5)), vmax=float(np.percentile(AMP, 95)),
+                      extent=[0, EXT_X, 0, EXT_Y], origin="upper")
 ax.imshow(hs, cmap="gray", alpha=.2, extent=[0, EXT_X, 0, EXT_Y], origin="upper")
 mk.ornament(ax)
-cax = fig.add_axes([0.40, 0.108, 0.46, 0.014])
-cb = fig.colorbar(plt.cm.ScalarMappable(norm=plt.Normalize(0, 1), cmap=cmap6), cax=cax, orientation="horizontal")
+cax = fig.add_axes([0.20, 0.082, 0.60, 0.018])
+cb = fig.colorbar(amp_image, cax=cax, orientation="horizontal", extend="both")
 cb.set_label("场地放大代理指数（色阶按 5—95 分位拉伸）", fontsize=6.8, color=INK)
 cb.ax.tick_params(labelsize=6.2, colors=INK, length=2)
 save(fig, "g6-changdi", maxw=1100, quality=60)
@@ -395,7 +396,8 @@ save(fig, "g6-changdi", maxw=1100, quality=60)
 rough_n = np.clip(ROUGH / 47.04, 0, 1)
 SCORE = 0.45 * slope_n + 0.25 * rel_n + 0.20 * curv_n + 0.10 * rough_n
 q = np.quantile(SCORE, [0.2, 0.4, 0.6, 0.8])
-cls = np.digitize(SCORE, q)  # 0..4
+# 编码 0—4 用于原生图面，block_mode 写入第七册的 1—5 档缓存。
+cls = np.digitize(SCORE, q)
 cls_name = ["低易发", "较低易发", "中易发", "较高易发", "高易发"]
 cls_col = ["#7fa88a", "#b9cf9a", "#e8d98a", "#e8a86a", "#b4573f"]
 slide_pct = [round(float(100 * (cls == i).mean()), 1) for i in range(5)]
@@ -471,7 +473,7 @@ for sid, nm, lon, lat in SPOTS:
         nearest_fault=nf["name"],
         amp_factor=round(float(AMP[r, c]), 3),
         slide_class=cls_name[cls[r, c]],
-        mmi_est_1925=round(mmi_gb18306(E1925[0], R1925), 1),
+        mmi_est_1925=round(intensity_gb18306(E1925[0], R1925), 1),
     ))
     print("spot", sid, spots[-1])
 

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""第五部《路与视野》：视域、盲区、等时圈、通行性、选址、出镇通道、雨天风险。
+"""第五部《路与视野》：视域、盲区、等时圈、通行性、选址、出镇通道、陡坡与雨日。
 全部数字由本脚本计算并打印；假设见 figcaption 与页面口径表。"""
 import json, os, math, heapq
 import numpy as np
@@ -51,7 +51,7 @@ def rc_lonlat(r, c):
     return lon, lat
 
 def px(lon, lat):
-    return (lon-LON0)/(LON1-LON0)*EXT_X, (LAT1-lat)/(LAT1-LAT0)*EXT_Y
+    return (lon-LON0)/(LON1-LON0)*EXT_X, (lat-LAT0)/(LAT1-LAT0)*EXT_Y
 
 TOWN_LON, TOWN_LAT = 100.5164, 25.6898
 TR, TC = lonlat_rc(TOWN_LON, TOWN_LAT)
@@ -260,7 +260,10 @@ hs = hillshade(DEM, az=315, alt=38, ve=2.2)
 EXTENT = [0, EXT_X, 0, EXT_Y]
 
 def base_map(ax):
-    ax.imshow(hs, cmap="gray", alpha=0.55, extent=EXTENT)
+    ax.imshow(hs, cmap="gray", alpha=0.55, extent=EXTENT, origin="upper")
+    ax.set_xlim(0, EXT_X)
+    ax.set_ylim(0, EXT_Y)
+    ax.axis("off")
     ornament(ax)
 
 def dot(ax, lon, lat, color, s=26, marker="o", zorder=6):
@@ -280,10 +283,9 @@ for ax, v, title, mark in [
     if mark:
         dot(ax, mark[0], mark[1], "#2b2b2b", 40, "^")
     ax.set_title(title, fontsize=9.5, color=INK, pad=8)
-axes[0].text(0.02, 0.04, f"可见 {vis_area:.1f} km²（占图幅 {vis_pct:.1f}%）",
-             transform=axes[0].transAxes, fontsize=8, color=INK)
-axes[1].text(0.02, 0.04, f"可见 {lk_area:.1f} km²（占图幅 {100*vis_look.mean():.1f}%）",
-             transform=axes[1].transAxes, fontsize=8, color=INK)
+for ax, area, pct in [(axes[0], vis_area, vis_pct), (axes[1], lk_area, 100*vis_look.mean())]:
+    ax.text(0.50, -0.025, f"可见 {area:.1f} km²（占图幅 {pct:.1f}%）",
+            transform=ax.transAxes, ha="center", va="top", fontsize=8, color=INK)
 fig.suptitle("图 1　集镇与山脊瞭望点视域对比（40 m 格网，1° 方位采样，逐格最大仰角判据）",
              fontsize=10, color=INK, y=0.99)
 save(fig, "r1-shiyu", quality=78)
@@ -301,8 +303,8 @@ dot(ax, TOWN_LON, TOWN_LAT, "#b4573f", 50, "*")
 leg = [Patch(fc=sec_colors[x["group"]],
              label=f"{x['az']:.0f}° 方向｜距 {x['dist']:.1f} km｜仰角 {x['ang']:.1f}°｜占盲区 {x['share']:.1f}%")
        for x in rows_g if x["share"] >= 1.5]
-ax.legend(handles=leg, fontsize=7.2, loc="lower right", frameon=False, framealpha=0.9)
-ax.set_title("图 2　盲区归因：每片看不见的地方被哪道山脊挡住（按遮挡方位 12 扇区）",
+ax.legend(handles=leg, fontsize=7.2, loc="lower right", framealpha=0.92, facecolor="#faf8f4")
+ax.set_title("图 2　已识别遮挡点的盲区格（按遮挡方位分 12 扇区）",
              fontsize=9.5, color=INK, pad=8)
 save(fig, "r2-mangqu", quality=34)
 
@@ -311,38 +313,44 @@ levels = [15, 30, 60, 120]
 band_cols = ["#dceef0", "#a9d2d8", "#6fb2bd", "#3f8796"]
 fig, ax = canvas(7.4)
 base_map(ax)
-iso_show = np.clip(iso_off, 0, 120)
-ax.contourf(iso_show, levels=[0]+levels, colors=band_cols, extent=EXTENT, alpha=0.75, origin="upper")
-ax.contour(iso_show, levels=levels, colors="#2b5a66", linewidths=0.8, extent=EXTENT, origin="upper")
+ax.contourf(iso_off, levels=[0]+levels, colors=band_cols, extent=EXTENT, alpha=0.75, origin="upper")
+ax.contour(iso_off, levels=levels, colors="#2b5a66", linewidths=0.8, extent=EXTENT, origin="upper")
 dot(ax, TOWN_LON, TOWN_LAT, "#b4573f", 50, "*")
 for x in place_rows:
     if x["off"] is not None and x["off"] <= 120:
         dot(ax, x["lon"], x["lat"], "#2b2b2b", 16)
         x0, y0 = px(x["lon"], x["lat"])
-        ax.text(x0+0.15, y0+0.12, f"{x['name']} {x['off']:.0f}′", fontsize=6.6, color=INK)
-ax.set_title("图 3　步行等时圈（Tobler 速度函数，无路网，16 邻域 Dijkstra；单位分钟）",
+        east = x0 > EXT_X*0.86
+        ax.annotate(f"{x['name']} {x['off']:.0f}′", (x0, y0), xytext=(-4 if east else 4, 3),
+                    textcoords="offset points", ha="right" if east else "left", fontsize=6.6, color=INK)
+band_keys = [Patch(fc=c, label=f"{lo}–{hi} 分") for c, lo, hi in zip(band_cols, [0]+levels, levels)]
+band_keys.append(Patch(fc="#d4d4d4", label=">120 分（底图）"))
+ax.legend(handles=band_keys, loc="lower right", fontsize=6.8, framealpha=.9)
+ax.set_title("图 3　从集镇出发的步行等时圈（无路模型，8 邻域 Dijkstra）",
              fontsize=9.5, color=INK, pad=8)
-save(fig, "r3-dengshiquan")
+save(fig, "r3-dengshiquan", quality=73, maxw=1450)
 
 # ---------- r4 有路网修正等时圈 ----------
-fig, axes = plt.subplots(1, 2, figsize=(11.2, 5.0), dpi=200)
+fig = plt.figure(figsize=(11.2, 5.8), dpi=200)
+axes = [fig.add_axes([x, .14, .475, .81]) for x in (.01, .515)]
 for ax, iso, title in [(axes[0], iso_road, "有路网修正（OSM 分级速度）"),
                        (axes[1], None, "有路节省时间（无路 − 有路，分钟）")]:
     base_map(ax)
     if iso is not None:
-        ax.contourf(np.clip(iso, 0, 120), levels=[0]+levels, colors=band_cols,
+        ax.contourf(iso, levels=[0]+levels, colors=band_cols,
                     extent=EXTENT, alpha=0.75, origin="upper")
-        ax.contour(np.clip(iso, 0, 120), levels=levels, colors="#2b5a66",
+        ax.contour(iso, levels=levels, colors="#2b5a66",
                    linewidths=0.8, extent=EXTENT, origin="upper")
     ax.set_title(title, fontsize=9.5, color=INK, pad=8)
 dot(axes[0], TOWN_LON, TOWN_LAT, "#b4573f", 50, "*")
+axes[0].legend(handles=band_keys, loc="lower right", fontsize=6.8, framealpha=.9)
 diff = iso_off - iso_road
 diff_show = np.clip(diff, 0, 60)
 im = axes[1].imshow(diff_show, cmap="YlOrRd", extent=EXTENT, origin="upper",
                     alpha=0.8, vmin=0, vmax=60)
 dot(axes[1], TOWN_LON, TOWN_LAT, "#b4573f", 50, "*")
-cax = fig.add_axes([0.46, 0.10, 0.40, 0.014])
-cb = fig.colorbar(im, cax=cax, orientation="horizontal")
+cax = fig.add_axes([0.60, 0.095, 0.31, 0.019])
+cb = fig.colorbar(im, cax=cax, orientation="horizontal", extend="max")
 cb.set_label("节省分钟（= 无路步行 − 有路网）", fontsize=7, color=INK)
 cb.ax.tick_params(labelsize=6.4, colors=INK, length=2)
 m120 = np.isfinite(iso_off) & (iso_off <= 120)
@@ -352,7 +360,7 @@ save_ge10 = int((diff[m120] >= 10).sum())
 print("r4 mean saving within 120 min:", round(save_off_mean, 1),
       "cells saved>=10min:", save_ge10)
 
-# ---------- r5 反向通达度 ----------
+# ---------- r5 从集镇出发的全图时间分档 ----------
 buckets = [(0, 10, "#2e7d5b"), (10, 30, "#8fc49a"), (30, 60, "#e4cf8a"), (60, 1e9, "#c97a55")]
 fig, ax = canvas(7.4)
 base_map(ax)
@@ -369,7 +377,7 @@ dot(ax, TOWN_LON, TOWN_LAT, "#b4573f", 50, "*")
 leg = [Patch(fc=c, label=f"{lo}–{hi if hi<1e8 else '∞'} 分钟") for lo, hi, c in buckets]
 ax.legend(handles=leg, fontsize=7.4, loc="lower right", frameon=False)
 over60 = 100*float((np.isfinite(iso_off) & (iso_off > 60)).mean())
-ax.set_title(f"图 5　全域到集镇步行通达度（>60 分钟占 {over60:.1f}%）", fontsize=9.5, color=INK, pad=8)
+ax.set_title(f"图 5　从集镇出发的无路步行模型（>60 分钟占 {over60:.1f}%）", fontsize=9.5, color=INK, pad=8)
 save(fig, "r5-fantongda")
 print("r5 farthest", round(far_lon, 4), round(far_lat, 4), "min", round(far_t, 1),
       "over60 pct", round(over60, 1))
@@ -485,13 +493,15 @@ cl = [("徒步", 30, "#2e7d5b"), ("摩托", 20, "#6ba57f"),
       ("农用三轮", 15, "#d9c07a"), ("小汽车", 12, "#d99a5b"), ("货车", 8, "#b4573f")]
 fig, ax = canvas(7.4)
 base_map(ax)
-pass_class = np.full((H, W), 4, dtype=int)  # 0 徒步上限最宽
+pass_class = np.full((H, W), len(cl), dtype=int)  # ＞30° 单列为灰色
 for i, (name, thr, col) in enumerate(cl):
     m = slope40 <= thr
     pass_class[m] = i
-ax.imshow(pass_class, cmap=LinearSegmentedColormap.from_list(
-    "p", [c for _, _, c in cl]), alpha=0.72, extent=EXTENT, origin="upper",
-    vmin=0, vmax=4)
+over_color = "#77787c"
+slope_colors = [color for _, _, color in cl] + [over_color]
+ax.imshow(pass_class, cmap=ListedColormap(slope_colors),
+          norm=BoundaryNorm(np.arange(-0.5, len(slope_colors) + 0.5), len(slope_colors)),
+          alpha=0.76, extent=EXTENT, origin="upper", interpolation="nearest")
 # 真实 track/path 叠加
 for w in roads:
     hw = w["tags"].get("highway")
@@ -500,9 +510,13 @@ for w in roads:
         ys = [px(p[0], p[1])[1] for p in w["pts"]]
         ax.plot(xs, ys, color="#3a3a3a", lw=0.5, alpha=0.6, zorder=5)
 shares = {name: round(100*float((slope40 <= thr).mean()), 1) for name, thr, _ in cl}
-leg = [Patch(fc=col, label=f"{name} ≤{thr}°（{shares[name]}%）") for name, thr, col in cl]
-ax.legend(handles=leg, fontsize=7.2, loc="lower right", frameon=False)
-ax.set_title("图 7　按坡度的五档通行性（深色=越容易走；黑线为 OSM 土路/步道）",
+lower_thresholds = [thr for _, thr, _ in cl[1:]] + [0]
+leg = [Patch(fc=col, label=f"{low}° < 坡度 ≤ {thr}°（≤ {thr}° 累计 {shares[name]}%）"
+             if low else f"坡度 ≤ {thr}°（累计 {shares[name]}%）")
+       for (name, thr, col), low in zip(cl, lower_thresholds)]
+leg.insert(0, Patch(fc=over_color, label="坡度 > 30°"))
+ax.legend(handles=leg, fontsize=7.0, loc="lower right", frameon=True, facecolor="#faf8f4")
+ax.set_title("图 7　地表坡度分档（黑线：OSM 土路与部分步道）",
              fontsize=9.5, color=INK, pad=8)
 save(fig, "r7-tongxing", quality=34)
 print("r7 shares", shares)
@@ -513,8 +527,10 @@ base_map(ax)
 for i, s in enumerate(top5):
     dot(ax, s["lon"], s["lat"], "#2b2b2b", 70, "s")
     x, y = px(s["lon"], s["lat"])
-    ax.text(x+0.18, y+0.12, f"#{i+1} {s['z']:.0f} m\n覆盖 {100*s['cov']:.1f}%／加权 {100*s['wcov']:.1f}%",
-            fontsize=6.8, color=INK)
+    dx, dy = [(-4, 9), (5, 5), (-4, -9), (5, 5), (5, 5)][i]
+    ax.annotate(f"#{i+1} {s['z']:.0f} m\n覆盖 {100*s['cov']:.1f}%／加权 {100*s['wcov']:.1f}%",
+                (x, y), xytext=(dx, dy), textcoords="offset points",
+                ha="right" if dx < 0 else "left", va="bottom" if dy > 0 else "top", fontsize=6.8, color=INK)
 dot(ax, TOWN_LON, TOWN_LAT, "#b4573f", 50, "*")
 ax.set_title("图 8　视域覆盖率前五选址（视高 10 m，坝区低海拔面积加权）", fontsize=9.5, color=INK, pad=8)
 save(fig, "r8-xuanzhi", quality=60)
@@ -589,12 +605,15 @@ for name in route_targets:
     pys = [list(node.keys())[i][1] for i in path]
     ax.plot(*[ [px(a, b)[0] for a, b in zip(pxs, pys)], [px(a, b)[1] for a, b in zip(pxs, pys)] ],
             color="#b4573f", lw=1.4, zorder=6)
-    dot(ax, p["lon"], p["lat"], "#2b2b2b", 20)
     x, y = px(p["lon"], p["lat"])
-    ax.text(x+0.15, y+0.1, f"{name}", fontsize=6.8, color=INK)
+    if 0 <= x <= EXT_X and 0 <= y <= EXT_Y:
+        dot(ax, p["lon"], p["lat"], "#2b2b2b", 20)
+        east = x > EXT_X*0.86
+        ax.annotate(name, (x, y), xytext=(-4 if east else 4, 3), textcoords="offset points",
+                    ha="right" if east else "left", fontsize=6.8, color=INK)
     route_rows.append({"name": name, "road_km": round(dist[v], 1),
                        "min": round(nd[v], 1), "near_km": round(dd, 2)})
-ax.set_title("图 9　出镇通道：OSM 公路网与集镇到各聚落的路网里程（深色高速为过境段，不经集镇）",
+ax.set_title("图 9　出镇通道：OSM 公路网与集镇到聚落的模型线路（仅显示图幅内路段）",
              fontsize=9.5, color=INK, pad=8)
 leg9 = [Patch(fc="#2b2b2b", label="过境高速（无集镇出入口）"),
         Patch(fc="#8a5a3b", label="primary / 连接线"),
@@ -606,7 +625,7 @@ save(fig, "r9-chuzhen", quality=60)
 for x in route_rows:
     print("route", x)
 
-# ---------- r10 雨天与夜间风险 ----------
+# ---------- r10 陡坡与月均雨日 ----------
 risk = (slope40 > 15) & (road_speed == 0)
 fig = plt.figure(figsize=(11.2, 4.8), dpi=200)
 ax = fig.add_axes([0.06, 0.10, 0.55, 0.80])
@@ -619,7 +638,7 @@ for w in roads:
         ys = [px(p[0], p[1])[1] for p in w["pts"]]
         ax.plot(xs, ys, color="#3a3a3a", lw=0.5, alpha=0.6)
 dot(ax, TOWN_LON, TOWN_LAT, "#b4573f", 50, "*")
-ax.set_title("图 10　雨季高风险段：坡度 >15° 且无硬化假设路段（红）", fontsize=9.5, color=INK, pad=8)
+ax.set_title("图 10　坡度 >15° 且未被模型路网覆盖的格子（红）", fontsize=9.5, color=INK, pad=8)
 ax2 = fig.add_axes([0.68, 0.16, 0.27, 0.62])
 mons = [str(m) for m in range(5, 11)]
 rd = [mon[m]["rain_days"] for m in mons]
@@ -661,7 +680,7 @@ np.save(os.path.join(VOL5, "vis40.npy"), vis_town.astype(np.uint8))
 SPOTS = [("P1", 100.5164, 25.6898), ("P2", 100.4926, 25.6764),
          ("P3", 100.4700, 25.6600), ("P4", 100.4401, 25.6450),
          ("P5", 100.4564, 25.6303)]
-traffic = {0: "徒步", 1: "摩托", 2: "农用三轮", 3: "小汽车", 4: "货车"}
+traffic = {0: "徒步", 1: "摩托", 2: "农用三轮", 3: "小汽车", 4: "货车", 5: "超过全部坡度阈值"}
 spots_out = []
 for sid, lon, lat in SPOTS:
     r, c = lonlat_rc(lon, lat)
