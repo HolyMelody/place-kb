@@ -110,6 +110,12 @@ def loc_rect(ax):
     ax.add_patch(r)
 
 
+def keep_figure_margins(fig):
+    # mapkit.save 裁切到可见元素的边缘；将图幅范围纳入裁切框以保留留白。
+    fig.add_artist(Rectangle((0, 0), 1, 1, transform=fig.transFigure,
+                             facecolor="none", edgecolor="none", clip_on=False))
+
+
 # ---------- w1 流域边界 + 分级河网 + 出口 ----------
 def w1():
     fig, ax = new_map()
@@ -209,41 +215,48 @@ def w4():
 
 # ---------- w5 干流纵剖面 ----------
 def w5():
-    pr = np.array([p // nx for p in stem_p])
-    pc = np.array([p % nx for p in stem_p])
+    pr, pc = np.divmod(stem_p, nx)
     elev = dem[pr, pc]
-    dist = [0.0]
-    for i in range(1, len(stem_p)):
-        dist.append(dist[-1] + math.hypot(abs(pr[i] - pr[i - 1]) * SY,
-                                          abs(pc[i] - pc[i - 1]) * SX))
-    dist = np.array(dist) / 1000.0
-    l0, l1, b0, b1 = LOC
-    in_box = np.array([l0 <= (LON0 + c / (nx - 1) * (LON1 - LON0)) <= l1 and
-                       b0 <= (LAT1 - r / (ny - 1) * (LAT1 - LAT0)) <= b1
-                       for r, c in zip(pr, pc)])
+    step_m = np.hypot(np.diff(pr) * SY, np.diff(pc) * SX)
+    dist = np.r_[0.0, np.cumsum(step_m)] / 1000.0
+    # 链从出口排到沟头。按归档第九部的口径，从沟头向出口取首个等高节点。
+    split_above_outlet_m = 350
+    matches = np.flatnonzero(elev[1:-1] == elev[0] + split_above_outlet_m)
+    if not matches.size:
+        raise ValueError("干流中找不到高于出口 350 m 的分界节点")
+    split = matches[-1] + 1
+    dam_length, mountain_length = dist[split], dist[-1] - dist[split]
+    dam_drop, mountain_drop = elev[split] - elev[0], elev[-1] - elev[split]
+    total_drop = elev[-1] - elev[0]
+
     fig, ax = plt.subplots(figsize=(7.6, 4.4), dpi=210)
-    ax.plot(dist, elev, color="#0a3f5c", lw=2.0)
-    # 坝区段（局部框内）
-    if in_box.any():
-        ib = np.where(in_box)[0]
-        ax.plot(dist[ib], elev[ib], color="#b4573f", lw=3.2, zorder=5)
-        d0, d1 = dist[ib[0]], dist[ib[-1]]
-        e0, e1 = elev[ib[0]], elev[ib[-1]]
-        ax.text((d0 + d1) / 2, min(e0, e1) - 55, "坝区段（局部框内）", fontsize=8.5,
-                color="#b4573f", ha="center")
-    st = S["stem"]
-    # The legacy fields are percentages from the old local-frame calculation.
-    # This figure prints the endpoint-recomputed watershed values used in the
-    # HTML tables. Keep the unit explicitly per mille.
-    ax.text(0.98, 0.95, f"干流 {st['len_km']} km　总落差 {st['drop_m']:.0f} m\n"
-            "坝区段比降 14.5‰　山区段比降 39.0‰",
-            transform=ax.transAxes, ha="right", va="top", fontsize=8.6,
-            bbox=dict(fc="#fffdf9", ec="#e3dccf", lw=0.6))
+    for start, end, name, color, length, drop in (
+        (0, split, "坝区段", "#a74d37", dam_length, dam_drop),
+        (split, len(elev) - 1, "山区段", "#0a3f5c", mountain_length, mountain_drop),
+    ):
+        ax.plot(dist[start:end + 1], elev[start:end + 1], color=color, lw=2.1,
+                label=f"{name}　{length:.2f} km　落差 {drop:.0f} m　{drop / length:.1f}‰")
+    ax.vlines(dist[split], elev.min() - 90, elev[split], color="#7c766b",
+              linestyles="--", lw=0.9, zorder=2)
+    points = [0, split, len(elev) - 1]
+    ax.scatter(dist[points], elev[points], s=19, color="#453d33", zorder=4)
+    for i, name, offset, align in (
+        (0, "出口", (5, -13), "left"),
+        (split, "约定分界", (0, -17), "center"),
+        (len(elev) - 1, "沟头", (-6, 8), "right"),
+    ):
+        ax.annotate(f"{name} {elev[i]:.0f} m", (dist[i], elev[i]), xytext=offset,
+                    textcoords="offset points", ha=align, fontsize=8.5,
+                    color="#453d33", bbox=dict(fc=mk.LAND, ec="none", pad=1.5))
+    ax.set_title(f"干流纵剖面　{dist[-1]:.2f} km　端点落差 {total_drop:.0f} m　"
+                 f"平均比降 {total_drop / dist[-1]:.1f}‰", fontsize=10.5, pad=10)
+    ax.legend(loc="upper left", fontsize=8.5, facecolor="#fffdf9", edgecolor="#e3dccf")
     ax.set_xlabel("距出口距离（km，上游方向）", fontsize=9)
-    ax.set_ylabel("高程 m", fontsize=9)
-    ax.set_ylim(st["elev_min"] - 80, st["elev_max"] + 120)
+    ax.set_ylabel("高程（m）", fontsize=9)
+    ax.set_ylim(elev.min() - 90, elev.max() + 120)
     ax.grid(alpha=0.25)
     fig.tight_layout()
+    keep_figure_margins(fig)
     mk.save(fig, "w5-zongpoumian")
 
 
@@ -319,42 +332,52 @@ def w8():
     # 坝区谷底占比
     dam = S["dam_area_km2"]
     rest = total - dam
-    ax2.bar(["坝区谷底\n(<1700 m)", "其余山地"], [dam, rest], color=["#7fbdd9", "#d9c08a"])
+    ax2.bar(["局部谷底\n(<1700 m)", "其余范围"], [dam, rest], color=["#7fbdd9", "#d9c08a"])
     ax2.text(0, dam + 2, f"{dam:.1f} km²\n{S['dam_share_pct']}%", ha="center", fontsize=8.5)
     ax2.text(1, rest + 2, f"{rest:.1f} km²\n{100 - S['dam_share_pct']}%", ha="center", fontsize=8.5)
     ax2.set_ylabel("面积 km²", fontsize=9)
-    ax2.set_title("坝区谷底 vs 山地", fontsize=9.5)
+    ax2.set_title("局部谷底与其余范围", fontsize=9.5)
     ax2.grid(axis="y", alpha=0.25)
     fig.tight_layout()
     mk.save(fig, "w8-gaocheng-dai")
 
 
-# ---------- w9 暴雨水量账 + 年水账 ----------
+# ---------- w9 同日均匀降水假设下的水量算例 ----------
 def w9():
-    A = S["basin_area_km2"] * 1e6  # m²
-    P = 0.0848  # m（84.8 mm 场次暴雨）
+    area_km2 = S["basin_area_km2"]
+    precipitation_mm = 84.8
+    # 1 mm × 1 km² = 1,000 m³，即 0.1 万 m³。
+    precipitation_vol = precipitation_mm * area_km2 / 10
     rs = [0.3, 0.5, 0.7]
-    vols = [r * P * A / 1e4 for r in rs]  # 万 m³
+    vols = [r * precipitation_vol for r in rs]  # 万 m³
     subs = sorted(S["subbasins"], key=lambda s: -s["area_km2"])[:10]
-    sub_vol = [s["area_km2"] * 1e6 * 0.5 * P / 1e4 for s in subs]
+    sub_vol = [s["area_km2"] * precipitation_mm * 0.5 / 10 for s in subs]
 
-    fig = plt.figure(figsize=(7.6, 5.2), dpi=210)
-    ax1 = fig.add_axes([0.09, 0.58, 0.86, 0.34])
-    ax1.bar(["R=0.3", "R=0.5", "R=0.7"], vols, color=["#9ecbb6", "#368fb8", "#1f5f86"])
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7.6, 5.8), dpi=210)
+    ax1.bar([f"R={r:.1f}" for r in rs], vols, color=["#9ecbb6", "#368fb8", "#1f5f86"])
     for i, v in enumerate(vols):
-        ax1.text(i, v + 20, f"{v:.0f} 万 m³", ha="center", fontsize=8.6)
-    ax1.set_ylabel("产流体积（万 m³）", fontsize=9)
-    ax1.set_title("84.8 mm 场次暴雨 · 全流域三档径流系数", fontsize=9.5)
+        ax1.annotate(f"{v:.0f}", (i, v), xytext=(0, 3), textcoords="offset points",
+                     ha="center", fontsize=8.6)
+    ax1.set_ylim(0, max(vols) * 1.15)
+    ax1.set_ylabel("算例产流量（万 m³）", fontsize=9)
+    ax1.set_title("同日均匀降水假设 · 全流域三档径流系数（R）\n"
+                  f"{area_km2:.2f} km² 均降 {precipitation_mm:.1f} mm，"
+                  f"总降水约 {precipitation_vol:.0f} 万 m³", fontsize=10)
+    ax1.set_axisbelow(True)
     ax1.grid(axis="y", alpha=0.25)
 
-    ax2 = fig.add_axes([0.09, 0.10, 0.86, 0.34])
     labels = [f"#{s['id']}" for s in subs]
     ax2.bar(labels, sub_vol, color="#d9c08a")
-    ax2.set_ylabel("R=0.5 产流（万 m³）", fontsize=9)
-    ax2.set_title("面积前 10 子流域同场次产流（R=0.5）", fontsize=9.5)
+    ax2.set_ylabel("算例产流量（万 m³）", fontsize=9)
+    ax2.set_title("同日均匀降水假设 · 面积前 10 子流域各自计算（R=0.5）", fontsize=10)
     ax2.tick_params(axis="x", labelsize=7.5)
+    ax2.set_axisbelow(True)
     ax2.grid(axis="y", alpha=0.25)
-    fig.tight_layout()
+    fig.tight_layout(rect=(0.04, 0.10, 0.99, 1), h_pad=1.5)
+    fig.text(0.04, 0.028, "84.8 mm 是 Open-Meteo Archive（best_match）的格点最大日累计（2014-06-07）。\n"
+             "格点日累计无法说明当天实测流域面雨量、小时雨强或洪灾频率。",
+             fontsize=8.1, color="#564d40", linespacing=1.4)
+    keep_figure_margins(fig)
     mk.save(fig, "w9-baoyu-shuizhang")
 
 
