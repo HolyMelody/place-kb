@@ -12,7 +12,7 @@ COUNTY = '宾川的水.html'
 RIVER = '沙中村旁的河.html'
 
 
-def verify(page, base, width, branches):
+def verify(page, base, width, branches, access):
     def open_page(name):
         response = page.goto(base + name)
         assert response and response.ok, (name, response)
@@ -34,6 +34,12 @@ def verify(page, base, width, branches):
     follow(COUNTY)
     layout()
     assert page.locator('.metrics dt').count() == 4
+    assert page.locator('[data-basin]').evaluate_all(
+        '(cards) => cards.map(card => card.dataset.basin)') == ['桑园河', '平川河', '朵背箐', '清水河']
+    page.locator('a[href="沙中村旁的河.html#access"]').click()
+    assert urlsplit(page.url).fragment == 'access'
+    assert page.locator('#access h2').is_visible()
+    open_page(COUNTY)
     follow(RIVER)
     layout()
     assert page.locator('figure img').count() == 2
@@ -48,6 +54,16 @@ def verify(page, base, width, branches):
         x, y = t['confluence']['point']
         assert f'{x:.5f}°E，{y:.5f}°N' in row and t['direction_400m_upstream'] in row
         assert f"{t['catchment_km2']:.1f} km²" in row
+    ids = page.locator('#access li').evaluate_all(
+        '(rows) => rows.flatMap(li => li.dataset.candidate.split(",").map(Number))')
+    assert ids == [r['number'] for r in access['rows']]
+    bridge = next(rd for rd in access['rows'][5]['roads']
+                  if rd['tags'].get('bridge') == 'yes' and rd['river_crossings_in_radius'])
+    cross = bridge['river_crossings_in_radius'][0]
+    bridge_text = page.locator(f"a[href='https://www.openstreetmap.org/way/{bridge['way_id']}']").locator('..').inner_text()
+    lon, lat = cross['point']
+    assert f'{lon:.5f}°E、{lat:.5f}°N' in bridge_text
+    assert f"{cross['distance_m']} 米" in bridge_text
     for name in ('03-水与流域.html', '09-水与流域手册.html'):
         open_page(name)
         assert page.locator(f'a[href="{COUNTY}"]').is_visible()
@@ -63,13 +79,14 @@ def main():
     parser.add_argument('--base', default=ATLAS.as_uri())
     base = parser.parse_args().base.rstrip('/') + '/'
     data = json.loads((ROOT/'02-自然/地形水系/宾居河_汇水复核.json').read_text(encoding='utf8'))
+    access = json.loads((ROOT/'02-自然/地形水系/宾居河_村边图上核查.json').read_text(encoding='utf8'))
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel='msedge')
         for width in (320, 390, 1200):
             page = browser.new_page(viewport={'width': width, 'height': 900})
             errors = []
             page.on('pageerror', lambda error: errors.append(str(error)))
-            verify(page, base, width, data['model']['tributaries'])
+            verify(page, base, width, data['model']['tributaries'], access)
             assert not errors, errors
             page.close()
             print(f'{width}px passed: water routes, layout, CSS, maps and 12 model entries')
