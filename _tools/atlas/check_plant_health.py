@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 
 ATLAS = Path(__file__).resolve().parents[2] / "人类阅读/图集"
 GUIDE = "宾川病虫草害.html"
-SECTIONS = ("look", "weeds", "disease", "insects", "choose", "spray", "record", "sources")
+SECTIONS = ("look", "weeds", "disease", "insects", "local", "choose", "spray", "record", "sources")
 
 
 def main():
@@ -28,9 +28,10 @@ def main():
                 assert page.url.endswith("#" + name)
                 assert page.locator("#" + name).is_visible()
             assert page.locator("#record .sheet li").count() == 10
+            assert page.locator("#local article a").count() == 4
             assert page.locator("#spray").get_by_text("保护沟河和饮用水。").is_visible()
             assert page.locator("#sources a").count() >= 6
-            print(f"{width}px: guide loads without scripts, all eight section links and field sheet visible")
+            print(f"{width}px: guide loads without scripts, all {len(SECTIONS)} section links and field sheet visible")
             page.close()
         page = browser.new_page()
         assert page.goto(base + "12-农业手册.html").ok
