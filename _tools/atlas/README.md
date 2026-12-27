@@ -60,6 +60,8 @@ py -3 _tools/atlas/check_climate_handbook.py
 py -3 _tools/atlas/verify_residential_sun.py
 py -3 _tools/atlas/check_plot_water.py
 py -3 _tools/atlas/check_sale.py
+py -3 _tools/atlas/check_plant_health.py
+py -3 _tools/atlas/check_onion_case.py
 py -3 _tools/atlas/publish_atlas.py <现行线上提交>
 py -3 _tools/atlas/publish_atlas.py <待发布提交> --publish-from <现行线上提交>
 ```
