@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 ATLAS = Path(__file__).resolve().parents[2] / '人类阅读/图集'
 ROUTES = {
     '第一次来宾居': (
-        '沙中到宾居.html#road', '沙中周围的山.html', '沙中看山.html',
+        '沙中到宾居.html#road', '沙中村史与地名.html', '沙中周围的山.html', '沙中看山.html',
         '沙中认山记录.html', '01-地形骨架.html',
     ),
     '回乡生活，想做点事': (
@@ -50,7 +50,7 @@ def main():
                     assert unquote(dest.path).endswith('/' + path) and unquote(dest.fragment) == fragment
                     if fragment:
                         assert page.locator('#' + fragment).is_visible(), link
-                    if path == '沙中到宾居.html':
+                    if path in ('沙中到宾居.html', '沙中村史与地名.html'):
                         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
             for name in ('03-水与流域.html', '09-水与流域手册.html'):
                 response = page.goto(base + name)
