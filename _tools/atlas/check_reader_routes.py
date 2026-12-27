@@ -15,7 +15,7 @@ ROUTES = {
     ),
     '回乡生活，想做点事': (
         '沙中到宾居.html#return', '07-把图连起来读.html', '09-水与流域手册.html',
-        '12-农业手册.html', '沙中走访手册.html#trade',
+        '12-农业手册.html', '沙中到宾居.html#trade', '沙中走访手册.html#trade',
     ),
     '在村里种地过日子': (
         '沙中到宾居.html#water', '02-天气与气候.html', '09-水与流域手册.html',
