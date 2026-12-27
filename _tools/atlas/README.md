@@ -42,11 +42,14 @@ python figs6.py   # 第六部 地质与震动
 python figs7.py   # 第七部 综合读法
 ```
 
+同时更新 05–07 时按 5 → 6 → 7 执行。`figs7.py` 读取 `C:\tmp\geo\vol5` 与 `vol6` 中的粗网格和统计缓存。核对本批输出图与正文的色标、分母和引用，再从 `C:\tmp\geo\figs` 更新图集 `img` 内对应的 WebP。第 11 册也引用 `r3-dengshiquan.webp`。
+
 在仓库根目录自检并发布。Windows 使用 `py -3`，部分出图依赖已安装在 `C:\tmp\geo\atlas-venv`。只有本地验证通过的提交才进入发布。
 
 ```
 py -3 _tools/atlas/qa_atlas.py
 py -3 _tools/atlas/check_village.py
+py -3 _tools/atlas/check_map_volumes.py
 py -3 _tools/atlas/check_reader_routes.py
 py -3 _tools/atlas/check_field_handbooks.py
 py -3 _tools/atlas/check_walking_forms.py
@@ -62,7 +65,7 @@ py -3 _tools/atlas/publish_atlas.py <待发布提交> --publish-from <现行线�
 
 ## 依赖
 
-发布工具先核对现行版本，再按 Git 中的内容发布差异，最后逐一核查线上文件。动态天气 `_wx/now.json` 由服务器定时任务更新，静态发布不会覆盖。浏览器自检使用 Python Playwright 与 Microsoft Edge。可用 `check_reader_routes.py --base URL` 复测线上导航。
+发布工具先核对现行版本，再按 Git 中的内容发布差异，最后逐一核查线上文件。动态天气 `_wx/now.json` 由服务器定时任务更新，静态发布不会覆盖。浏览器自检使用 Python Playwright 与 Microsoft Edge。`check_reader_routes.py`、`check_map_volumes.py`、`check_village.py` 均可用 `--base URL` 测线上导航、册页图件及沙中地图交互。
 
 `URL` 用图集目录地址。用 `check_weather.py --local-with-live-feed URL` 将服务器当前的天气数据交给本地页面验证，再用 `check_weather.py --live-base URL` 验证已发布的页面。服务器天气生成脚本备份为 `wx_now_server.py`。服务器每 20 分钟更新一次，本地只查数据不运行生成脚本。
 

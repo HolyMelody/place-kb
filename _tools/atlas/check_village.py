@@ -1,10 +1,13 @@
-"""Run at project root with Playwright Python and installed Edge."""
+"""Test the village terrain pages locally or over HTTP using Edge."""
+import argparse
 import sys
 from pathlib import Path
 sys.path.insert(0, '_tmp/pwlib')
 from playwright.sync_api import sync_playwright
 
-base = (Path('人类阅读/图集').resolve().as_uri()+'/')
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--base', default=(Path(__file__).resolve().parents[2] / '人类阅读/图集').as_uri())
+base = parser.parse_args().base.rstrip('/') + '/'
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel='msedge')
     p = browser.new_page()
@@ -12,7 +15,8 @@ with sync_playwright() as pw:
     p.on('pageerror',lambda error:errors.append(str(error)))
     for width in (390,1200):
         p.set_viewport_size(dict(width=width,height=950))
-        p.goto(base+'沙中周围的山.html')
+        response = p.goto(base+'沙中周围的山.html')
+        assert response and response.ok, response
         assert p.evaluate('document.body.scrollWidth<=innerWidth')
         Path('_tmp').mkdir(exist_ok=True)
         p.screenshot(path=f'_tmp/hills{width}.png')
