@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>同批货问两家 · 沙中卖货问价表</title>
+<style>
+:root{color-scheme:light;--ink:#2f291c;--note:#5e523a;--line:#978a6e;--paper:#fffdf5;--link:#365034}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f1e5;color:var(--ink);font:17px/1.6 "Microsoft YaHei","Noto Sans CJK SC",sans-serif;overflow-wrap:anywhere}
+main{max-width:850px;margin:auto;padding:24px clamp(12px,4vw,32px) 40px}
+a{color:var(--link);text-underline-offset:.2em}
+a:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+nav{margin-bottom:20px;font-size:15px}
+h1,h2{line-height:1.3}
+h1{font-size:clamp(28px,6vw,44px);margin:4px 0 8px}
+h2{font-size:1.15rem;margin:18px 0 6px}
+p{margin:6px 0 10px}
+.meta{font-size:15px;color:var(--note)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 20px;margin:12px 0}
+.field{min-height:36px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:8px}
+.field b{font-size:.94em}
+table{border:1px solid var(--line);width:100%;table-layout:fixed;border-collapse:collapse;background:var(--paper);font:inherit}
+col.label{width:38%}
+th,td{border:1px solid var(--line);text-align:left;padding:6px 8px;vertical-align:top}
+th{font-size:.92em}
+td{height:42px}
+thead th{background:#eee7d5}
+.example{border-left:3px solid var(--line);padding:0 0 0 12px}
+.example ul{margin:4px 0 6px;padding-inline-start:20px}
+.footer{font-size:15px;color:var(--note)}
+@media(max-width:480px){main{padding-top:14px}.fields{grid-template-columns:1fr}.field{min-height:31px}th,td{padding:5px}.meta,.footer{font-size:14px}}
+@page{size:A4 portrait;margin:13mm 14mm}
+@media print{
+body{background:white;color:black;font-size:10pt;line-height:1.4}
+main{max-width:none;margin:0;padding:0}
+.screen{display:none!important}
+.meta,.footer{font-size:9pt;color:black}
+.fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:2mm 6mm;margin:2mm 0 3mm}
+.field{min-height:7mm}
+table{background:white}
+th,td{border-color:#777;padding:1mm 2mm}
+thead th{background:white}
+td{height:10mm}
+tr{break-inside:avoid}
+h1{font-size:22pt;margin:1mm 0 2mm}
+h2{font-size:12pt;margin:4mm 0 1mm}
+p{margin:1.5mm 0}
+.example{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+<nav class="screen" aria-label="相关工具"><a href="沙中到宾居.html#trade">回交易指南</a> · <a href="卖菜算账.html">打开卖菜算账</a> · <a href="沙中走访手册.html#trade">经营走访表</a></nav>
+<header>
+<p class="meta">宾居镇 · 龙口村委会 · 沙中村</p>
+<h1>同批货问两家</h1>
+<p>用同一批货、同样的等级和交货条件去问。先算最后能收多少钱，再问什么时候到账、剩下的货能否带回或另卖。</p>
+<p class="screen meta">保存这一页后可离线打开。用浏览器打印一张 A4 纸手写，现场核对时可以在备注记磅单编号。</p>
+</header>
+<section aria-labelledby="load">
+<h2 id="load">先记这一批货</h2>
+<div class="fields">
+<div class="field"><b>品种／等级</b></div>
+<div class="field"><b>出发净重及单位</b></div>
+</div>
+</section>
+<section aria-labelledby="offers">
+<h2 id="offers">再把两家条件写在一起</h2>
+<table aria-labelledby="offers">
+<colgroup><col class="label"><col><col></colgroup>
+<thead><tr><th scope="col">问什么</th><th scope="col">甲家</th><th scope="col">乙家</th></tr></thead>
+<tbody>
+<tr><th scope="row">收货方、报价日期<br>与交货地</th><td></td><td></td></tr>
+<tr><th scope="row">分级规格与单价<br>元/斤或元/公斤</th><td></td><td></td></tr>
+<tr><th scope="row">毛重与皮重</th><td></td><td></td></tr>
+<tr><th scope="row">扣损及算法</th><td></td><td></td></tr>
+<tr><th scope="row">各档计价净重及单位</th><td></td><td></td></tr>
+<tr><th scope="row">运费、包装、装卸等<br>多少钱，谁付</th><td></td><td></td></tr>
+<tr><th scope="row">拒收、退货条件<br>货退给谁，谁付运费</th><td></td><td></td></tr>
+<tr><th scope="row">全款结清后的净收款</th><td></td><td></td></tr>
+<tr><th scope="row">今天实收、尚欠和<br>约定回款日</th><td></td><td></td></tr>
+<tr><th scope="row">备注／磅单编号</th><td></td><td></td></tr>
+</tbody>
+</table>
+<p>各档单价乘计价净重，合计后减自己付的费用。重量先换成单价对应的单位，1 公斤＝2 斤。已经从净重里扣掉的重量不重复扣钱。</p>
+</section>
+<section aria-labelledby="example" class="example">
+<h2 id="example">假设算例，和沙中行情无关</h2>
+<p>同一批货出发净重 1,000 公斤，只按一档算。</p>
+<ul>
+<li>甲家每斤 2.40 元，计价 900 公斤，自付 260 元。2.40 × 900 × 2 − 260 ＝ 4,060 元。</li>
+<li>乙家每公斤 4.60 元，计价 960 公斤，自付 180 元。4.60 × 960 − 180 ＝ 4,236 元。</li>
+</ul>
+<p>假设两家都结清，乙家多收 176 元。种植成本、没卖掉的货和回款风险要另算。</p>
+</section>
+<p class="footer">这张表留作自家核账。交货后用磅单、扣款明细和到账记录复核。</p>
+</main>
+</body>
+</html>
