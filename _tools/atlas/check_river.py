@@ -12,7 +12,7 @@ COUNTY = '宾川的水.html'
 RIVER = '沙中村旁的河.html'
 
 
-def verify(page, base, width, model, access):
+def verify(page, base, width, model, access, places):
     branches = model['tributaries']
     def open_page(name):
         response = page.goto(base + name)
@@ -43,18 +43,31 @@ def verify(page, base, width, model, access):
     open_page(COUNTY)
     follow(RIVER)
     layout()
-    assert page.locator('figure img').count() == 2
+    assert page.locator('figure img').count() == 3
     assert page.evaluate("""Promise.all([...document.images].map(i=>i.decode()))
         .then(()=>[...document.images].every(i=>i.naturalWidth===660))""")
     page.locator('nav a[href="#model"]').click()
     assert urlsplit(page.url).fragment == 'model'
     assert page.locator('#model').bounding_box()['y'] < 10
-    rows = page.locator('.candidates li').all_text_contents()
+    rows = page.locator('#model .candidates li').all_text_contents()
     assert len(rows) == len(branches) == 12
     for row, t in zip(rows, branches):
         x, y = t['confluence']['point']
         assert f'{x:.5f}°E，{y:.5f}°N' in row and t['direction_400m_upstream'] in row
-        assert f"{t['catchment_km2']:.1f} km²" in row
+        assert f"{t['extended_branch_km2']:.1f} km²" in row
+    page.locator('nav a[href="#places"]').click()
+    assert urlsplit(page.url).fragment == 'places'
+    page.locator('#places summary').click()
+    layout()
+    rows = page.locator('[data-zone-summary]').all()
+    assert len(rows) == 13 and sum(places['group_cell_counts']) == model['extension_check']['upstream_cell_count']
+    for group, row in enumerate(rows):
+        names = [p['name'] for p in places['points'] if list(p['group_samples']) == [str(group)]]
+        assert row.get_attribute('data-zone-summary') == str(group)
+        assert row.locator('small').inner_text() == ('、'.join(names) or '快照中未找到可稳定对应的地名点')
+        assert f"{places['group_areas_km2'][group]:.1f} km²" in row.inner_text()
+    rows[11].locator('a').click()
+    assert urlsplit(page.url).fragment == 'tributary-11'
     ids = page.locator('#access li').evaluate_all(
         '(rows) => rows.flatMap(li => li.dataset.candidate.split(",").map(Number))')
     assert ids == [r['number'] for r in access['rows']]
@@ -70,6 +83,15 @@ def verify(page, base, width, model, access):
         assert page.locator(f'a[href="{COUNTY}"]').is_visible()
         follow(RIVER)
         layout()
+    open_page('img/river-zones.svg')
+    for i, geom in enumerate(places['zones'], 1):
+        assert page.locator(f'[data-zone="{i}"]').count() == len(geom['coordinates'])
+    for p in places['points']:
+        dot = page.locator(f'[data-place="{p["name"]}"]')
+        if dot.count():
+            expected = '#8b4132' if len(p['group_samples']) > 1 else '#233831'
+            assert dot.get_attribute('fill') == expected
+    assert page.locator('[data-place]').count() == 11
     for name in ('overview', 'local'):
         open_page('img/river-' + name + '.svg')
         assert page.locator('svg').is_visible()
@@ -87,13 +109,15 @@ def main():
     base = parser.parse_args().base.rstrip('/') + '/'
     data = json.loads((ROOT/'02-自然/地形水系/宾居河_汇水复核.json').read_text(encoding='utf8'))
     access = json.loads((ROOT/'02-自然/地形水系/宾居河_村边图上核查.json').read_text(encoding='utf8'))
+    places = json.loads((ROOT/'02-自然/地形水系/宾居河_上游地名对照.json').read_text(encoding='utf8'))
+    assert places['group_areas_km2'][1:] == [b['extended_branch_km2'] for b in data['model']['tributaries']]
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel='msedge')
         for width in (320, 390, 1200):
             page = browser.new_page(viewport={'width': width, 'height': 900})
             errors = []
             page.on('pageerror', lambda error: errors.append(str(error)))
-            verify(page, base, width, data['model'], access)
+            verify(page, base, width, data['model'], access, places)
             assert not errors, errors
             page.close()
             print(f'{width}px passed: water routes, layout, CSS, maps and 12 model entries')

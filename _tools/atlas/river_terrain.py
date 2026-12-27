@@ -43,7 +43,7 @@ def d8(w, sx, sy):
     return down.ravel()
 
 
-def outline(upstream, nx, meta, west_cols, cell_size_m):
+def outline(upstream, nx, meta, west_cols, cell_size_m, tolerance=2):
     """Union row runs in grid coordinates, then simplify for the overview map."""
     rectangles = []
     for row, used in enumerate(upstream.reshape(-1, nx)):
@@ -55,7 +55,7 @@ def outline(upstream, nx, meta, west_cols, cell_size_m):
     exact = unary_union(rectangles)
     if not exact.is_valid or exact.area != int(upstream.sum()):
         raise ValueError("Catchment outline differs from raster count")
-    simplified = exact.simplify(2, preserve_topology=True)
+    simplified = exact.simplify(tolerance, preserve_topology=True)
     change = abs(simplified.area - exact.area) / exact.area
     if not simplified.is_valid or change > .01:
         raise ValueError("Catchment outline simplification changed the area")
@@ -68,8 +68,8 @@ def outline(upstream, nx, meta, west_cols, cell_size_m):
 
     polygons = simplified.geoms if simplified.geom_type == "MultiPolygon" else [simplified]
     return {
-        "display_simplification_grid_cells": 2,
-        "approx_display_simplification_m": round(2 * max(cell_size_m)),
+        "display_simplification_grid_cells": tolerance,
+        "approx_display_simplification_m": round(tolerance * max(cell_size_m)),
         "area_difference_percent": round(change * 100, 4),
         "geometry": {"type": "MultiPolygon", "coordinates": [
             [ring(p.exterior.coords)] + [ring(hole.coords) for hole in p.interiors]
@@ -78,7 +78,7 @@ def outline(upstream, nx, meta, west_cols, cell_size_m):
     }
 
 
-def extend_west(cache, meta, dem, original_w, outlet, sx, sy, tributaries):
+def extend_west(cache, meta, dem, original_w, outlet, sx, sy, tributaries, partition=None):
     """Use the existing uncropped west tiles. Hold the eastern 1000+ columns fixed."""
     from PIL import Image
     from scipy.ndimage import gaussian_filter
@@ -155,6 +155,8 @@ def extend_west(cache, meta, dem, original_w, outlet, sx, sy, tributaries):
         if not upstream[leaf] or down[leaf] != confluence:
             raise ValueError("A tributary now takes a different route")
         branch["extended_branch_km2"] = round(float(counts[leaf] * (sx * sy / 1e6)), 5)
+    if partition is not None:
+        partition(meta, expanded.shape, x, sx, sy, order, down, counts, tributaries)
     return {
         "extra_west_columns": x,
         "boundary_margin_cells": int(margin),
@@ -164,7 +166,7 @@ def extend_west(cache, meta, dem, original_w, outlet, sx, sy, tributaries):
     }, outline(upstream, nx, meta, x, (sx, sy))
 
 
-def analyze(cache):
+def analyze(cache, partition=None):
     for filename, expected in INPUTS.items():
         if hashlib.sha256((cache / filename).read_bytes()).hexdigest() != expected:
             raise ValueError(f"Snapshot changed: {filename}")
@@ -296,7 +298,7 @@ def analyze(cache):
                 "distance_to_named_osm_way_m": round(offset),
                 "coordinates": ll(branch.simplify(55, preserve_topology=False).coords),
             })
-    extended, basin_outline = extend_west(cache, meta, dem.reshape(w.shape), w, outlet, sx, sy, tributaries)
+    extended, basin_outline = extend_west(cache, meta, dem.reshape(w.shape), w, outlet, sx, sy, tributaries, partition)
     return {
         "version": 1,
         "coordinate_order": "WGS84 longitude, latitude",

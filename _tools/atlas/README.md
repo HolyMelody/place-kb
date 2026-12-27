@@ -66,7 +66,7 @@ py -3 _tools/atlas/publish_atlas.py <待发布提交> --publish-from <现行线�
 
 ## 宾川的水
 
-宾居河地形复算见 [汇水复核](../../02-自然/地形水系/宾居河_汇水复核.md)。使用保留的地形缓存时先运行 `& C:/tmp/geo/atlas-venv/Scripts/python.exe _tools/atlas/river_terrain.py`，再用 `py -3 _tools/atlas/river_maps.py` 读取版本库中的 JSON，重绘两张 SVG 并同步河流专题的候选点列表。若候选数或顺序变化，先复核编号、文字、图上标注与偏移量。检查图面和 `git diff`。
+宾居河地形复算见 [汇水复核](../../02-自然/地形水系/宾居河_汇水复核.md)。使用保留的地形缓存时先运行 `& C:/tmp/geo/atlas-venv/Scripts/python.exe _tools/atlas/river_terrain.py`，接着运行 `& C:/tmp/geo/atlas-venv/Scripts/python.exe _tools/atlas/river_places.py` 核对 12 支汇水分区及地名样点，再用 `py -3 _tools/atlas/river_maps.py` 读取版本库中的 JSON，重绘三张 SVG 并同步河流专题的候选点、地名分区列表。若候选数或顺序变化，先复核编号、文字、图上标注与偏移量。检查图面和 `git diff`。
 
 `check_river.py` 支持 `--base URL`，以 Edge 验证首页、两册到专题的入口、手机和桌面版布局、CSS、SVG 及清单与 JSON 的对应。静态发布白名单包含图集根目录 CSS 和 img 下的 SVG。数据来源见 [年度水量](../../02-自然/地形水系/宾川县_年度用水证据.md)、[工程来水](../../02-自然/地形水系/宾居河_工程来水证据.md)。
 

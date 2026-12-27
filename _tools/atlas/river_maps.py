@@ -1,11 +1,20 @@
-"""Draw two north-up SVGs and the matching numbered tributary list from river_terrain.py."""
+"""Draw north-up river maps and matching tables from the fixed terrain and place data."""
 import json
+from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 ATLAS = ROOT / '人类阅读/图集'
 data = json.loads((ROOT / '02-自然/地形水系/宾居河_汇水复核.json').read_text(encoding='utf-8'))
 osm, model = data['osm'], data['model']
+places = json.loads((ROOT / '02-自然/地形水系/宾居河_上游地名对照.json').read_text(encoding='utf8'))
+assert places['group_areas_km2'][1:] == [t['extended_branch_km2'] for t in model['tributaries']]
+MARKERS = {
+    '西村': (-14,-20), '甸头': (-15,17), '排营': (13,23),
+    '上杨柳村': (-13,-9), '水碓岭': (-13,17), '河底': (-18,-20),
+    '下龙潭': (-18,-9), '小龙潭': (-18,20), '乌龙坝村': (12,18),
+    '沙中村': (-42,-94), '龙口村委会': (24,-107),
+}
 branches = model['tributaries']
 assert len(branches) == 12
 
@@ -73,17 +82,93 @@ def draw(local):
     (ATLAS / f'img/{name}.svg').write_text('\n'.join(svg)+'\n',encoding='utf-8',newline='\n')
 
 
+def draw_zones():
+    def xy(p):
+        return (p[0]-100.26)*2010, (25.85-p[1])*2010*1.105
+
+    svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="660" height="570" viewBox="0 0 660 570">',
+           '<rect width="100%" height="100%" fill="#f6f7ed"/>',
+           '<g font-family="Microsoft YaHei,sans-serif" fill="#233831" stroke-linejoin="round" stroke-linecap="round">']
+
+    def paths(geometry, fill, stroke, extra):
+        for polygon in geometry['coordinates']:
+            d = ' '.join('M' + ' L'.join('%.1f %.1f' % xy(p) for p in ring) + ' Z' for ring in polygon)
+            svg.append(f'<path {extra} d="{d}" fill="{fill}" stroke="{stroke}" fill-rule="evenodd"/>')
+
+    def line(points, stroke, width):
+        coords = ' '.join('%.1f,%.1f' % xy(p) for p in points)
+        svg.append(f'<polyline points="{coords}" fill="none" stroke="{stroke}" stroke-width="{width}"/>')
+
+    def label(x, y, name, anchor='middle', size=19):
+        svg.append(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" text-anchor="{anchor}" '
+                   f'stroke="#f6f7ed" stroke-width="5" paint-order="stroke">{escape(name)}</text>')
+
+    paths(model['catchment_display_outline']['geometry'], '#e1eadf', '#8ba894', 'class="basin"')
+    colors = ['#dce4b9','#d1dfed','#f3d89e','#cbd9c3','#f4dfbf','#e3cddf',
+              '#c9deeb','#ebd5bb','#e3cddf','#d5e1c0','#e6d2e0','#f3d89e']
+    for i, (zone, color) in enumerate(zip(places['zones'], colors), 1):
+        paths(zone, color, '#647e6d', f'data-zone="{i}"')
+    line(osm['named_binjuriver']['coordinates'], '#146489', 4)
+    for key in ('sangyuan_upstream_way','sangyuan_downstream_way'):
+        line(osm[key]['coordinates'], '#669fb4', 4)
+    offsets = [(-14,12),(0,-22),(12,-18),(10,-20),(-22,32),(-3,52),
+               (10,36),(-21,-31),(-3,-55),(23,-29),(25,26),(0,-23)]
+    for i, (b, (dx,dy)) in enumerate(zip(branches, offsets), 1):
+        x, y = xy(b['confluence']['point'])
+        svg.append(f'<path d="M{x:.1f} {y:.1f}l{dx} {dy}" stroke="#743e25"/>'
+                   f'<circle cx="{x+dx:.1f}" cy="{y+dy:.1f}" r="11" fill="#88421f"/>'
+                   f'<text x="{x+dx:.1f}" y="{y+dy+5:.1f}" font-size="13" text-anchor="middle" fill="white">{i}</text>')
+    for p in places['points']:
+        name = p['name']
+        if name not in MARKERS:
+            continue
+        x, y = xy(p['coordinate'])
+        dx, dy = MARKERS[name]
+        if name in ('沙中村','龙口村委会'):
+            svg.append(f'<path d="M{x:.1f} {y:.1f}l{dx} {dy+7}" stroke="#4c6252" stroke-width="1.2" fill="none"/>')
+        color = '#8b4132' if len(p['group_samples']) > 1 else '#233831'
+        svg.append(f'<circle data-place="{escape(name)}" cx="{x:.1f}" cy="{y:.1f}" r="4" '
+                   f'fill="{color}" stroke="#fff" stroke-width="1.2"/>')
+        label(x+dx, y+dy, name, 'middle' if name in ('沙中村','龙口村委会') else 'end' if dx < 0 else 'start', 16)
+    label(26,32,'哪些地方的雨水可能汇进哪条沟','start',23)
+    svg.append('<path d="M625 85V54l-7 13m7-13 7 13 M26 495v7h100v-7" fill="none" stroke="#253e38" stroke-width="2"/>')
+    label(625,45,'北')
+    label(76,488,'5 千米',size=16)
+    label(26,543,'浅绿为其余汇水地形 · 彩色为 12 处候选沟口的上游分区','start',17)
+    label(26,564,'砖红地名点附近有不同汇水去向     © OpenStreetMap contributors · ODbL','start',14)
+    svg.append('</g></svg>')
+    (ATLAS/'img/river-zones.svg').write_text('\n'.join(svg)+'\n',encoding='utf8',newline='\n')
+
+
+def place_rows():
+    for group in range(13):
+        steady = [p for p in places['points'] if list(p['group_samples']) == [str(group)]]
+        names = '、'.join(escape(p['name']) for p in steady)
+        if group == 0:
+            title = '其余汇水区'
+        else:
+            title = f'<a href="#tributary-{group}">{group} 号</a>'
+        area = places['group_areas_km2'][group]
+        yield f'<li data-zone-summary="{group}"><b>{title}</b>　{area:.1f} km²<br><small>{names or "快照中未找到可稳定对应的地名点"}</small></li>'
+
+
+
 if __name__ == '__main__':
     draw(False)
     draw(True)
+    draw_zones()
     page = ATLAS / '沙中村旁的河.html'
     text = page.read_text(encoding='utf-8')
     rows = []
     for i,t in enumerate(branches,1):
         lon,lat = t['confluence']['point']
-        area, direction = t['catchment_km2'],t['direction_400m_upstream']
+        area, direction = t['extended_branch_km2'],t['direction_400m_upstream']
         region = ('上游山地' if i<4 else '河底水库附近' if i==4 else '沙中附近' if i<8 else '龙口附近' if i<12 else '集镇东面')
-        rows.append(f'<li><b>{region} · {direction}来水</b>　约 {area:.1f} km²<br><small>{lon:.5f}°E，{lat:.5f}°N</small></li>')
+        rows.append(f'<li id="tributary-{i}"><b>{region} · {direction}来水</b>　约 {area:.1f} km²<br><small>{lon:.5f}°E，{lat:.5f}°N</small></li>')
     head,body = text.split('<!-- tributaries -->')
     _,tail = body.split('<!-- /tributaries -->')
-    page.write_text(head+'<!-- tributaries -->\n'+'\n'.join(rows)+'\n<!-- /tributaries -->'+tail, encoding='utf-8',newline='\n')
+    text = head+'<!-- tributaries -->\n'+'\n'.join(rows)+'\n<!-- /tributaries -->'+tail
+    head, body = text.split('<!-- place-groups -->')
+    _, tail = body.split('<!-- /place-groups -->')
+    page.write_text(head+'<!-- place-groups -->\n'+'\n'.join(place_rows())+'\n<!-- /place-groups -->'+tail,
+                    encoding='utf8', newline='\n')
