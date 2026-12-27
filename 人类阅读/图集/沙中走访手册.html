@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>沙中走访手册 · 宾居镇</title>
+<style>
+:root{color-scheme:light;--ink:#183d32;--muted:#465f50;--paper:#fffefa;--line:#b6c4b4;--green:#205644}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:#f6f3e8;color:var(--ink);font:17px/1.65 "Microsoft YaHei","PingFang SC",sans-serif}
+main{max-width:860px;margin:auto;padding:24px clamp(14px,4vw,36px) 48px}
+h1,h2{line-height:1.3;font-family:"Songti SC","SimSun",serif}
+h1{font-size:clamp(34px,7vw,52px);margin:8px 0 12px}
+h2{font-size:clamp(26px,5.6vw,34px);margin:0 0 8px}
+p{margin:7px 0 12px}
+a{color:#18513e;text-underline-offset:.18em}
+a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #a15828;outline-offset:3px}
+.top{font-size:15px;margin-bottom:24px}
+.place,.kicker{margin:0;font-size:15px;color:var(--muted)}
+.intro{margin-bottom:14px}
+.toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:18px 0}
+.toc a{display:block;padding:8px 12px;background:var(--paper);border:1px solid var(--line);border-radius:8px;font-weight:bold}
+.notice{color:var(--muted);font-size:15px}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:clamp(14px,4vw,25px);margin:18px 0;scroll-margin-top:12px}
+.cue{border-left:3px solid #957040;padding-left:11px;margin:8px 0 14px;color:#574426}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.field{display:block;min-width:0;overflow-wrap:anywhere}
+.field b{display:block;font-size:16px}
+.wide{grid-column:1/-1}
+textarea{display:block;width:100%;margin-top:4px;border:1px solid #819384;border-radius:6px;padding:7px 9px;background:#fff;color:var(--ink);font:inherit;resize:vertical}
+textarea::placeholder{color:#536959}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.actions[hidden]{display:none}
+button{font:inherit;color:#fff;background:var(--green);border:1px solid var(--green);border-radius:7px;padding:6px 11px;cursor:pointer;min-height:44px}
+button[data-print]{color:var(--green);background:var(--paper)}
+.status{font-size:14px;color:var(--muted);margin:0}
+.status:not(:empty){margin-top:7px}
+.paper,.paper-header,.paper-note{display:none}
+footer{font-size:15px;color:var(--muted)}
+@media(max-width:540px){.fields{grid-template-columns:1fr}.top{margin-bottom:16px}.toc a{padding:8px 9px}}
+@page{size:A4;margin:14mm 15mm}
+@media print{
+  html,body{background:white;color:black;font:11pt/1.45 "Microsoft YaHei",sans-serif}
+  main{max-width:none;margin:0;padding:0}
+  .screen,textarea,.actions,.status,footer{display:none!important}
+  .sheet{margin:0;border:0;border-radius:0;background:none;padding:0}
+  body:not(.print-one) .sheet+.sheet{break-before:page}
+  body.print-one .sheet:not(.print-selected){display:none}
+  .paper-header{display:block;margin:0 0 4mm;padding:0 0 2mm;border-bottom:1px solid #555;font-size:10pt}
+  h2{font-size:21pt;margin:0 0 2mm}
+  .cue{color:black;font-size:11pt;margin:0 0 5mm;padding-left:3mm;border-color:#777}
+  .fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:5mm 7mm}
+  .field{break-inside:avoid}
+  .field b{font-size:11pt}
+  .paper{display:block;min-height:28mm;border-bottom:1px solid #777;white-space:pre-wrap;overflow-wrap:anywhere}
+  .wide .paper{min-height:54mm}
+  .paper-note{display:block;font-size:9pt;margin:5mm 0 0}
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="screen" id="top">
+    <nav class="top" aria-label="返回"><a href="沙中村.html">← 返回沙中村</a></nav>
+    <p class="place">宾居镇 · 龙口村委会 · 沙中村</p>
+    <h1>沙中走访手册</h1>
+    <p class="intro">第一次来，可以从<a href="沙中认山记录.html">认一认村西的山</a>开始。回乡想做点事，可以问清一笔生意是怎样谈成、怎样结账的。平时下地，可以给一段沟、一处积水或一块地留个记录，过几天再对照。</p>
+    <nav class="toc" aria-label="四张走访表">
+      <a href="#ditch">01 沟渠通水</a><a href="#rain">02 雨后积水</a><a href="#cold">03 地块低温</a><a href="#trade">04 经营惯例</a>
+    </nav>
+    <p class="notice">每换一个地点、日期或受访对象，就另记一张。不清楚可填“待问”，没亲眼看到可填“听说”。可手机填写、下载文字或单张打印。页面不会上传或主动保存，刷新前请先下载。空表每张占一页 A4，可以打印后手写。填写较多时会自动分页。</p>
+    <p class="notice">开口先问对方是否愿意。用公共地标或自定地块编号，不记姓名、门牌和电话。拍照及分享前先征求同意，分享时遮挡可识别信息并移除照片定位。</p>
+    <noscript><p class="notice">脚本关闭。可用浏览器打印四张空表，或自行复制填写内容。</p></noscript>
+  </header>
+
+  <section class="sheet" id="ditch" aria-labelledby="ditch-title">
+    <p class="paper-header">沙中走访手册 · 宾居镇龙口村委会沙中村</p>
+    <p class="kicker screen">01 · 下地时顺路看一段</p>
+    <h2 id="ditch-title">沟渠通水记录</h2>
+    <p class="cue">沿安全的路面看上游来水和下游去向。留在岸上，别下沟，也别自行开启闸门。看不到去向时记“未追到”，可以另找人问。</p>
+    <div class="fields">
+      <label class="field"><b>日期、钟点和天气</b><textarea rows="2" autocomplete="off" placeholder="哪天、几点，近来下没下雨"></textarea><span class="paper" aria-hidden="true"></span></label>
+      <label class="field"><b>沟段和两端的公共参照物</b><textarea rows="2" autocomplete="off" placeholder="从哪处路口到哪座桥，或记自定编号"></textarea><span class="paper" aria-hidden="true"></span></label>
+      <label class="field"><b>上游来水、下游去向和闸口</b><textarea rows="2" autocomplete="off" placeholder="看见从哪边来，往哪边走，途中是否有分口或闸口"></textarea><span class="paper" aria-hidden="true"></span></label>
+      <label class="field"><b>沟宽、沟深或断面大致形状</b><textarea rows="2" autocomplete="off" placeholder="写估计还是实测，带单位。距离不安全就留空"></textarea><span class="paper" aria-hidden="true"></span></label>
+      <label class="field"><b>这一次通水和堵塞情况</b><textarea rows="2" autocomplete="off" placeholder="有水、无水还是看不清，哪里有淤泥、杂草或破损"></textarea><span class="paper" aria-hidden="true"></span></label>
+      <label class="field"><b>轮水和维护事项</b><textarea rows="2" autocomplete="off" placeholder="何时通水，日常谁通知、谁组织清理。注明听哪类人说，例如用水户"></textarea><span class="paper" aria-hidden="true"></span></label>
+      <label class="field wide"><b>亲眼所见、听来的说法和下次要核的事</b><textarea rows="3" autocomplete="off" placeholder="可记照片编号。遇到说法不一，分开记，再约一次复看"></textarea><span class="paper" aria-hidden="true"></span></label>
+    </div>
+    <p class="paper-note">不清楚可写“待问”。向别人打听时先征求同意，分享时隐去姓名、门牌和电话。</p>
+    <div class="actions" hidden><button type="button" data-save>下载文字记录</button><button type="button" data-print>打印这张纸</button></div>
+    <p class="status" role="status"></p>
+  </section>
+
+  <section class="sheet" id="rain" aria-labelledby="rain-title">
+    <p class="paper-header">沙中走访手册 · 宾居镇龙口村委会沙中村</p>
+    <p class="kicker screen">02 · 雨过且安全后再去</p>
+    <h2 id="rain-title">雨后积水记录</h2>
+    <p class="cue">水流仍急、地面松动或通行情况不明，就先别去。不要涉水、穿过漫水路，或靠近脆弱边坡。安全后可从干地看泥线、挂草和水退到哪儿。</p>
+    <div class="fields">
+      <label class="field"><b>雨开始、停下和查看的时间</b><textarea rows="2" autocomplete="off" placeholder="分别写日期与时间，不清楚就写大概或待核"></textarea><span class="paper" aria-hidden="true"></span></label>
+      <label class="field"><b>积水处及公共参照物</b><textarea rows="2" autocomplete="off" placeholder="从哪条路、哪座桥、哪处转弯能辨认"></textarea><span class="paper" aria-hidden="true"></span></label>
+      <label class="field"><b>积水范围、水深线索和痕迹</b><textarea rows="2" autocomplete="off" placeholder="比如泥线到台阶第几级。注明是还看得见的水，还是留下的痕迹"></textarea><span class="paper" aria-hidden="true"></span></label>
+      <label class="field"><b>来水和排水去向</b><textarea rows="2" autocomplete="off" placeholder="从哪里汇来、从哪里流走；分开写看到的和猜测的"></textarea><span class="paper" aria-hidden="true"></span></label>
+      <label class="field"><b>复看时间和消退情况</b><textarea rows="2" autocomplete="off" placeholder="隔多久又看了一次，水退到哪，或者只知道次日上午已干"></textarea><span class="paper" aria-hidden="true"></span></label>
+      <label class="field"><b>道路、地块和沟口受到的影响</b><textarea rows="2" autocomplete="off" placeholder="哪里绕行，哪里冲刷或留下淤泥。只记看到的影响"></textarea><span class="paper" aria-hidden="true"></span></label>
+      <label class="field wide"><b>照片编号、能复查的线索和疑问</b><textarea rows="3" autocomplete="off" placeholder="哪些是本人观察，哪些由乡亲转述，哪个位置适合下次安全复看"></textarea><span class="paper" aria-hidden="true"></span></label>
+    </div>
+    <p class="paper-note">不清楚可写“待问”。向别人打听时先征求同意，分享时隐去姓名、门牌和电话。</p>
+    <div class="actions" hidden><button type="button" data-save>下载文字记录</button><button type="button" data-print>打印这张纸</button></div>
+    <p class="status" role="status"></p>
+  </section>
+
+  <section class="sheet" id="cold" aria-labelledby="cold-title">
+    <p class="paper-header">沙中走访手册 · 宾居镇龙口村委会沙中村</p>
+    <p class="kicker screen">03 · 同一块地也可以分几处记</p>
+    <h2 id="cold-title">地块低温记录</h2>
+    <p class="cue">想比较坡脚和稍高处，尽量选同一夜、相近时刻、相近测量条件。霜迹或叶片变化可以单独记。一次测量适合找待复查的地方。</p>
+    <div class="fields">
+      <label class="field"><b>日期、时间段和天气</b><textarea rows="2" autocomplete="off" placeholder="什么时候开始测、什么时候结束，有无风、云或雾"></textarea><span class="paper" aria-hidden="true"></span></label>
+      <label class="field"><b>地块编号和小地形</b><textarea rows="2" autocomplete="off" placeholder="沟底、坡脚、坡面或较平处，旁边有无树、墙或棚"></textarea><span class="paper" aria-hidden="true"></span></label>
+      <label class="field"><b>仪器和安装条件</b><textarea rows="2" autocomplete="off" placeholder="仪器编号、离地多高、是否遮阳通风、棚内或棚外"></textarea><span class="paper" aria-hidden="true"></span></label>
+      <label class="field"><b>实测温度（°C）及时间</b><textarea rows="2" autocomplete="off" placeholder="此刻读数，或仪器记录的最低值及测量时段。没测就写未测"></textarea><span class="paper" aria-hidden="true"></span></label>
+      <label class="field"><b>所见霜迹和位置</b><textarea rows="2" autocomplete="off" placeholder="叶面、地表或棚外是否见霜，几点看到"></textarea><span class="paper" aria-hidden="true"></span></label>
+      <label class="field"><b>作物、长势和受影响的样子</b><textarea rows="2" autocomplete="off" placeholder="品种或生长阶段，哪一排叶片有变化。是否由低温引起待核"></textarea><span class="paper" aria-hidden="true"></span></label>
+      <label class="field wide"><b>对照记录编号、当夜操作和下次要核的事</b><textarea rows="3" autocomplete="off" placeholder="是否盖膜、灌溉，两处测量条件有哪些不同"></textarea><span class="paper" aria-hidden="true"></span></label>
+    </div>
+    <p class="paper-note">不清楚可写“待问”。向别人打听时先征求同意，分享时隐去姓名、门牌和电话。</p>
+    <div class="actions" hidden><button type="button" data-save>下载文字记录</button><button type="button" data-print>打印这张纸</button></div>
+    <p class="status" role="status"></p>
+  </section>
+
+  <section class="sheet" id="trade" aria-labelledby="trade-title">
+    <p class="paper-header">沙中走访手册 · 宾居镇龙口村委会沙中村</p>
+    <p class="kicker screen">04 · 先问一笔实际发生的生意</p>
+    <h2 id="trade-title">经营惯例走访</h2>
+    <p class="cue">问清这笔交易在哪里、哪一季、对哪类买卖双方成立，再问有没有例外。个案和口头说法都先记为待核。外地零售价、平台挂牌和县域个案不能直接当作沙中的成交价。</p>
+    <div class="fields">
+      <label class="field"><b>询问时间、交易时间和地点</b><textarea rows="2" autocomplete="off" placeholder="写清询问日、成交或报价的日期、所在市场或收货地"></textarea><span class="paper" aria-hidden="true"></span></label>
+      <label class="field"><b>品种、等级、数量和计价单位</b><textarea rows="2" autocomplete="off" placeholder="大小或质量要求，按斤、公斤、筐还是整块地算"></textarea><span class="paper" aria-hidden="true"></span></label>
+      <label class="field"><b>报价或实际成交价</b><textarea rows="2" autocomplete="off" placeholder="写明是报价、成交还是待确认，价格对应哪个单位"></textarea><span class="paper" aria-hidden="true"></span></label>
+      <label class="field"><b>损耗、采收费和运费由谁承担</b><textarea rows="2" autocomplete="off" placeholder="谁负责摘、装、拉，包装损失或运坏了怎样算"></textarea><span class="paper" aria-hidden="true"></span></label>
+      <label class="field"><b>验收、扣重和结款条款</b><textarea rows="2" autocomplete="off" placeholder="到哪儿称，如何扣重，什么情况下退货，多久结账，是否写入约定"></textarea><span class="paper" aria-hidden="true"></span></label>
+      <label class="field"><b>信息出处、适用情形和例外</b><textarea rows="2" autocomplete="off" placeholder="亲见、转述或公开规定，写来源类型或公开链接，说明地点、季节和例外"></textarea><span class="paper" aria-hidden="true"></span></label>
+      <label class="field wide"><b>说法不一致的地方和下一步核对</b><textarea rows="3" autocomplete="off" placeholder="可再分别问生产者和收购者。涉及合同或公开规定时，另核原文和生效日期"></textarea><span class="paper" aria-hidden="true"></span></label>
+    </div>
+    <p class="paper-note">不清楚可写“待问”。向别人打听时先征求同意，分享时隐去姓名、门牌和电话。</p>
+    <div class="actions" hidden><button type="button" data-save>下载文字记录</button><button type="button" data-print>打印这张纸</button></div>
+    <p class="status" role="status"></p>
+  </section>
+
+  <footer><p>这四张是空白走访表。地图上的线索和表里收集的见闻，还要结合日期、地点及来源复查。</p><a href="#top">↑ 回到手册开头</a></footer>
+</main>
+<script>
+const sheets=Array.from(document.querySelectorAll('.sheet'));
+function copyForPrint(){
+  for(const sheet of sheets){
+    for(const field of sheet.querySelectorAll('.field')){
+      field.querySelector('.paper').textContent=field.querySelector('textarea').value;
+    }
+  }
+}
+function clearPrintChoice(){
+  document.body.classList.remove('print-one');
+  for(const sheet of sheets) sheet.classList.remove('print-selected');
+}
+window.addEventListener('beforeprint',copyForPrint);
+window.addEventListener('afterprint',clearPrintChoice);
+for(const sheet of sheets){
+  const actions=sheet.querySelector('.actions');
+  actions.hidden=false;
+  sheet.querySelector('[data-save]').addEventListener('click',()=>{
+    const title=sheet.querySelector('h2').textContent;
+    const entries=Array.from(sheet.querySelectorAll('.field'),field=>
+      field.querySelector('b').textContent+'\n'+(field.querySelector('textarea').value.trim()||'（未填写）')
+    );
+    const file=new Blob(['\uFEFF沙中走访手册 · '+title+'\n宾居镇龙口村委会沙中村\n\n'+entries.join('\n\n')+'\n'],{type:'text/plain;charset=utf-8'});
+    const url=URL.createObjectURL(file);
+    const link=document.createElement('a');
+    link.href=url;
+    link.download='沙中-'+title+'.txt';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+    sheet.querySelector('.status').textContent='已发起下载。请查看浏览器的下载记录。';
+  });
+  sheet.querySelector('[data-print]').addEventListener('click',()=>{
+    clearPrintChoice();
+    copyForPrint();
+    document.body.classList.add('print-one');
+    sheet.classList.add('print-selected');
+    window.print();
+  });
+}
+</script>
+</body>
+</html>
