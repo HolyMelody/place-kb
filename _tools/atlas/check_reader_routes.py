@@ -15,11 +15,11 @@ ROUTES = {
     ),
     '回乡生活，想做点事': (
         '沙中到宾居.html#return', '07-把图连起来读.html', '09-水与流域手册.html',
-        '12-农业手册.html', '沙中到宾居.html#trade', '卖菜算账.html', '沙中走访手册.html#trade',
+        '12-农业手册.html', '宾川病虫草害.html#choose', '沙中到宾居.html#trade', '卖菜算账.html', '沙中走访手册.html#trade',
     ),
     '在村里种地过日子': (
         '沙中到宾居.html#water', '沙中田间用水.html', '02-天气与气候.html', '09-水与流域手册.html',
-        '12-农业手册.html#h7', '沙中走访手册.html', '13-灾害与应急.html#h9',
+        '12-农业手册.html#h7', '宾川病虫草害.html', '沙中走访手册.html', '13-灾害与应急.html#h9',
     ),
 }
 
@@ -50,7 +50,7 @@ def main():
                     assert unquote(dest.path).endswith('/' + path) and unquote(dest.fragment) == fragment
                     if fragment:
                         assert page.locator('#' + fragment).is_visible(), link
-                    if path in ('沙中到宾居.html', '沙中村史与地名.html', '卖菜算账.html', '沙中田间用水.html'):
+                    if path in ('沙中到宾居.html', '沙中村史与地名.html', '卖菜算账.html', '沙中田间用水.html', '宾川病虫草害.html'):
                         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
                     if path == '沙中村.html':
                         assert page.locator('#labels').is_visible()
