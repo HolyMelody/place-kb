@@ -61,6 +61,9 @@ def main():
             assert '脆蜜金柑' in known
             assert '宾居社区一处 113 亩' in known
             assert '不等于已投产或对外收购' in known
+            assert '套种贡菜约 80 亩' in known
+            assert '14000 立方米' in known
+            assert '沙中是否可套种' in known
             fig = page.locator('#fig').inner_text()
             assert '县内已有种植，沙中待核' in fig
             assert '州城镇' in fig and '金牛镇' in fig
