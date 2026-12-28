@@ -79,6 +79,11 @@ def main():
             assert '42 万元' in weather
             assert '逆温暖层带' in weather
             assert '炮点在哪' in weather
+            insurance = page.locator('#insurance').inner_text()
+            assert '四标段' in insurance
+            assert '720 元/亩' in insurance
+            assert '全部布在拉乌乡' in insurance
+            assert '都不在这 16 个大宗里' in insurance
             routes_text = page.locator('#routes').inner_text()
             assert '平川镇历史对照' in routes_text
             assert '不能证明宾居或沙中现在仍接单' in routes_text
