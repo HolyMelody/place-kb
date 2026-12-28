@@ -64,6 +64,9 @@ def main():
             assert '套种贡菜约 80 亩' in known
             assert '14000 立方米' in known
             assert '沙中是否可套种' in known
+            assert '有效供应商不足三家' in known
+            assert '299.5 万元' in known
+            assert '12 个出料分级口' in known
             fig = page.locator('#fig').inner_text()
             assert '县内已有种植，沙中待核' in fig
             assert '州城镇' in fig and '金牛镇' in fig
