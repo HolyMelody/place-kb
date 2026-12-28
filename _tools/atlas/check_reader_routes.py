@@ -56,6 +56,7 @@ def main():
                     if path == '沙中到宾居.html' and fragment == 'trade':
                         body = page.inner_text('body')
                         assert '星期二' in body and '烟火集市' in body, '街天提示缺失'
+                        assert '14 元/公斤' in body and '5500 亩' in body, '零售价口径卡缺失'
                     if path == '沙中到宾居.html' and fragment == 'road':
                         body = page.inner_text('body')
                         assert '宾居邮政支局' in body and '12:30' in body, '邮政节点缺失'
