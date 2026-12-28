@@ -65,6 +65,7 @@ def main():
                         assert '完小' in body and '7140828' in body, '教育节点缺失'
                         assert '1.38 万' in body and '8 度' in body, '镇区规划要点缺失'
                         assert '150 平方米' in body and '农村宅基地批准书' in body, '宅基地口径缺失'
+                        assert '沙中小组' in body and '龙口村委会' in body, '村组建制层级缺失'
                     if path == '沙中村.html':
                         assert page.locator('#labels').is_visible()
                         assert page.locator('canvas').is_visible()
