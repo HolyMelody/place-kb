@@ -63,6 +63,7 @@ def main():
                         assert '07:30' in body and '拖拉机站' in body, '9 路官方口径缺失'
                         assert '不接生' in body and '3061772' in body, '卫生院能力边界缺失'
                         assert '完小' in body and '7140828' in body, '教育节点缺失'
+                        assert '1.38 万' in body and '8 度' in body, '镇区规划要点缺失'
                     if path == '沙中村.html':
                         assert page.locator('#labels').is_visible()
                         assert page.locator('canvas').is_visible()
