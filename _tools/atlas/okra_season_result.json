@@ -1,0 +1,462 @@
+{
+  "boundary": [
+    "输入为 Open-Meteo 历史再分析格点缓存（1996—2025，共 10958 天），格点高程 2435 m，经纬度见 inputs.files[].location。",
+    "目标海拔温度由固定直减率 0.0065 ℃/m 从格点订正得到，不是沙中地块实测，也不是播种深度地温。",
+    "≥15 ℃ 日均温起始日期只说明气温条件，不能替代盐城技术资料要求的终霜后地温稳定 15 ℃ 以上；播种前须实测地温。",
+    "年际分布用于描述气候波动，不构成当季产量、回款或扩种依据；地块水、排水、品种、播期、采收人手和买家仍待核。"
+  ],
+  "definitions": {
+    "date_stats": "把各年日期按 2001 年（平年）换算为年内第几天后取分位，再换回月-日；最早/最晚取实际月-日。",
+    "elevation_correction_c": "（格点高程 - 目标海拔）* 0.0065 ℃/m",
+    "five_day_run": "当日及之前 4 日（年初不足 5 日按实际天数）的日均温滑动平均 >= 阈值的全年最长连续段；首日、末日为达标日，段长为达标天数。",
+    "frost_hot": "霜/低温与高温按日最低/最高气温计；<=2℃ 最晚春霜取每年 1—6 月最后一个 <=2℃ 日，只统计出现过的年份。",
+    "gdd_base_threshold": "以该阈值为基温的全年正积温差：sum(max(日均温 - 阈值, 0))，单位 ℃·日。",
+    "percentiles": "p10/median/p90 采用 numpy.percentile 默认线性插值，结果保留 1 位小数。",
+    "temperature": "日平均气温（temperature_2m_mean）经格点高程订正到目标海拔；未使用日最高/最低气温订正以外的修正。",
+    "threshold_days": "全年日平均气温 >= 阈值 的天数。"
+  },
+  "inputs": {
+    "cache_directory": "C:\\tmp\\geo\\clim_cache",
+    "days": 10958,
+    "files": [
+      {
+        "file": "daily_1996_2000.json",
+        "first": "1996-01-01",
+        "last": "2000-12-31",
+        "location": [
+          25.6239,
+          100.46739,
+          2435.0
+        ],
+        "rows": 1827,
+        "sha256": "76928bb71e05f8d6b6d216d625abb9338a07a5c3e820259233f4c6a0747f4d29"
+      },
+      {
+        "file": "daily_2001_2005.json",
+        "first": "2001-01-01",
+        "last": "2005-12-31",
+        "location": [
+          25.6239,
+          100.46739,
+          2435.0
+        ],
+        "rows": 1826,
+        "sha256": "1fb0c2b9744dfdc266c5ec9c0aaa449f54c030a042173e1d6ae060d212b54e64"
+      },
+      {
+        "file": "daily_2006_2010.json",
+        "first": "2006-01-01",
+        "last": "2010-12-31",
+        "location": [
+          25.6239,
+          100.46739,
+          2435.0
+        ],
+        "rows": 1826,
+        "sha256": "c1c65c357018f85ed734f6fc9a2929ca81e064238bfb265bfa280da2055f7285"
+      },
+      {
+        "file": "daily_2011_2015.json",
+        "first": "2011-01-01",
+        "last": "2015-12-31",
+        "location": [
+          25.6239,
+          100.46739,
+          2435.0
+        ],
+        "rows": 1826,
+        "sha256": "32d1479725f7f7528aa0d0fe54eadb46b6c53ac622fe45e5777156aaa58c6218"
+      },
+      {
+        "file": "daily_2016_2020.json",
+        "first": "2016-01-01",
+        "last": "2020-12-31",
+        "location": [
+          25.6239,
+          100.46739,
+          2435.0
+        ],
+        "rows": 1827,
+        "sha256": "bea1b562cfbcbd858f0d23d603f3c994bf9e5078f13c7aede82a82f2fcd6a6f2"
+      },
+      {
+        "file": "daily_2021_2025.json",
+        "first": "2021-01-01",
+        "last": "2025-12-31",
+        "location": [
+          25.6239,
+          100.46739,
+          2435.0
+        ],
+        "rows": 1826,
+        "sha256": "a607ea16dacd4c1f1b058bdb876c2c3235fd60552da748924d9f4ffb8b098114"
+      }
+    ],
+    "first_day": "1996-01-01",
+    "grid_location_lat_lon_elevation_m": [
+      25.6239,
+      100.46739,
+      2435.0
+    ],
+    "lapse_c_per_m": 0.0065,
+    "last_day": "2025-12-31",
+    "years": "1996-2025"
+  },
+  "sites": [
+    {
+      "correction_c": 4.992,
+      "elevation_m": 1667,
+      "frost_hot": {
+        "last_spring_tmin_le_2_date": {
+          "earliest": "01-13",
+          "latest": "02-05",
+          "median": "01-28",
+          "p10": "01-13",
+          "p90": "02-03",
+          "years_present": 7,
+          "years_total": 30
+        },
+        "tmax_ge_25_days": {
+          "max": 190.0,
+          "mean": 142.2,
+          "median": 145.5,
+          "min": 107.0,
+          "p10": 112.9,
+          "p90": 170.5
+        },
+        "tmax_ge_30_days": {
+          "max": 46.0,
+          "mean": 13.6,
+          "median": 8.0,
+          "min": 0.0,
+          "p10": 1.9,
+          "p90": 33.2
+        },
+        "tmin_le_0_days": {
+          "max": 1.0,
+          "mean": 0.1,
+          "median": 0.0,
+          "min": 0.0,
+          "p10": 0.0,
+          "p90": 0.0
+        },
+        "tmin_le_2_days": {
+          "max": 5.0,
+          "mean": 0.6,
+          "median": 0.0,
+          "min": 0.0,
+          "p10": 0.0,
+          "p90": 2.1
+        }
+      },
+      "id": "shazhong_1667m",
+      "label": "沙中代表点",
+      "thresholds": {
+        "15": {
+          "days": {
+            "max": 288.0,
+            "mean": 255.0,
+            "median": 254.5,
+            "min": 220.0,
+            "p10": 237.0,
+            "p90": 270.7
+          },
+          "gdd": {
+            "max": 1601.3,
+            "mean": 1327.8,
+            "median": 1333.7,
+            "min": 1067.8,
+            "p10": 1146.0,
+            "p90": 1543.0
+          },
+          "longest_run_days": {
+            "max": 268.0,
+            "mean": 233.4,
+            "median": 236.0,
+            "min": 175.0,
+            "p10": 192.7,
+            "p90": 259.4
+          },
+          "run_end": {
+            "earliest": "09-27",
+            "latest": "12-05",
+            "median": "11-08",
+            "p10": "10-28",
+            "p90": "11-23"
+          },
+          "run_start": {
+            "earliest": "02-10",
+            "latest": "05-16",
+            "median": "03-19",
+            "p10": "02-23",
+            "p90": "04-21"
+          },
+          "run_years_present": 30,
+          "run_years_total": 30
+        },
+        "20": {
+          "days": {
+            "max": 181.0,
+            "mean": 146.1,
+            "median": 145.0,
+            "min": 111.0,
+            "p10": 121.9,
+            "p90": 172.1
+          },
+          "gdd": {
+            "max": 460.1,
+            "mean": 291.8,
+            "median": 281.3,
+            "min": 155.8,
+            "p10": 185.0,
+            "p90": 404.5
+          },
+          "longest_run_days": {
+            "max": 180.0,
+            "mean": 104.5,
+            "median": 103.0,
+            "min": 48.0,
+            "p10": 68.7,
+            "p90": 143.8
+          },
+          "run_end": {
+            "earliest": "07-16",
+            "latest": "10-12",
+            "median": "09-10",
+            "p10": "08-10",
+            "p90": "10-03"
+          },
+          "run_start": {
+            "earliest": "04-06",
+            "latest": "07-17",
+            "median": "06-01",
+            "p10": "05-02",
+            "p90": "06-17"
+          },
+          "run_years_present": 30,
+          "run_years_total": 30
+        },
+        "25": {
+          "days": {
+            "max": 19.0,
+            "mean": 3.5,
+            "median": 0.0,
+            "min": 0.0,
+            "p10": 0.0,
+            "p90": 12.2
+          },
+          "gdd": {
+            "max": 19.3,
+            "mean": 3.1,
+            "median": 0.0,
+            "min": 0.0,
+            "p10": 0.0,
+            "p90": 12.4
+          },
+          "longest_run_days": {
+            "max": 14.0,
+            "mean": 2.3,
+            "median": 0.0,
+            "min": 0.0,
+            "p10": 0.0,
+            "p90": 9.3
+          },
+          "run_end": {
+            "earliest": "05-25",
+            "latest": "07-18",
+            "median": "06-09",
+            "p10": "05-27",
+            "p90": "06-30"
+          },
+          "run_start": {
+            "earliest": "05-20",
+            "latest": "07-16",
+            "median": "05-29",
+            "p10": "05-24",
+            "p90": "06-26"
+          },
+          "run_years_present": 9,
+          "run_years_total": 30
+        }
+      }
+    },
+    {
+      "correction_c": 5.85,
+      "elevation_m": 1535,
+      "frost_hot": {
+        "last_spring_tmin_le_2_date": {
+          "earliest": "01-12",
+          "latest": "01-12",
+          "median": "01-12",
+          "p10": "01-12",
+          "p90": "01-12",
+          "years_present": 2,
+          "years_total": 30
+        },
+        "tmax_ge_25_days": {
+          "max": 214.0,
+          "mean": 172.0,
+          "median": 171.5,
+          "min": 142.0,
+          "p10": 145.9,
+          "p90": 200.7
+        },
+        "tmax_ge_30_days": {
+          "max": 65.0,
+          "mean": 24.3,
+          "median": 19.0,
+          "min": 1.0,
+          "p10": 4.9,
+          "p90": 48.9
+        },
+        "tmin_le_0_days": {
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "p10": 0.0,
+          "p90": 0.0
+        },
+        "tmin_le_2_days": {
+          "max": 1.0,
+          "mean": 0.1,
+          "median": 0.0,
+          "min": 0.0,
+          "p10": 0.0,
+          "p90": 0.1
+        }
+      },
+      "id": "town_1535m",
+      "label": "镇政府基准",
+      "thresholds": {
+        "15": {
+          "days": {
+            "max": 303.0,
+            "mean": 272.0,
+            "median": 275.5,
+            "min": 233.0,
+            "p10": 248.9,
+            "p90": 286.2
+          },
+          "gdd": {
+            "max": 1855.2,
+            "mean": 1554.3,
+            "median": 1561.8,
+            "min": 1278.1,
+            "p10": 1363.2,
+            "p90": 1777.8
+          },
+          "longest_run_days": {
+            "max": 288.0,
+            "mean": 251.3,
+            "median": 261.5,
+            "min": 206.0,
+            "p10": 216.8,
+            "p90": 273.2
+          },
+          "run_end": {
+            "earliest": "09-28",
+            "latest": "12-08",
+            "median": "11-16",
+            "p10": "11-02",
+            "p90": "11-25"
+          },
+          "run_start": {
+            "earliest": "02-05",
+            "latest": "05-06",
+            "median": "03-07",
+            "p10": "02-15",
+            "p90": "04-01"
+          },
+          "run_years_present": 30,
+          "run_years_total": 30
+        },
+        "20": {
+          "days": {
+            "max": 205.0,
+            "mean": 172.7,
+            "median": 173.5,
+            "min": 138.0,
+            "p10": 151.0,
+            "p90": 188.3
+          },
+          "gdd": {
+            "max": 611.0,
+            "mean": 430.0,
+            "median": 413.7,
+            "min": 272.8,
+            "p10": 311.9,
+            "p90": 571.2
+          },
+          "longest_run_days": {
+            "max": 187.0,
+            "mean": 134.5,
+            "median": 141.0,
+            "min": 69.0,
+            "p10": 90.2,
+            "p90": 175.3
+          },
+          "run_end": {
+            "earliest": "08-20",
+            "latest": "10-22",
+            "median": "10-01",
+            "p10": "09-09",
+            "p90": "10-16"
+          },
+          "run_start": {
+            "earliest": "04-02",
+            "latest": "07-21",
+            "median": "05-20",
+            "p10": "04-14",
+            "p90": "06-15"
+          },
+          "run_years_present": 30,
+          "run_years_total": 30
+        },
+        "25": {
+          "days": {
+            "max": 40.0,
+            "mean": 9.2,
+            "median": 5.5,
+            "min": 0.0,
+            "p10": 0.0,
+            "p90": 23.0
+          },
+          "gdd": {
+            "max": 39.8,
+            "mean": 8.3,
+            "median": 2.1,
+            "min": 0.0,
+            "p10": 0.0,
+            "p90": 31.7
+          },
+          "longest_run_days": {
+            "max": 20.0,
+            "mean": 4.5,
+            "median": 0.0,
+            "min": 0.0,
+            "p10": 0.0,
+            "p90": 19.0
+          },
+          "run_end": {
+            "earliest": "05-18",
+            "latest": "07-19",
+            "median": "06-08",
+            "p10": "05-25",
+            "p90": "06-23"
+          },
+          "run_start": {
+            "earliest": "05-14",
+            "latest": "07-15",
+            "median": "05-24",
+            "p10": "05-17",
+            "p90": "06-20"
+          },
+          "run_years_present": 14,
+          "run_years_total": 30
+        }
+      }
+    }
+  ],
+  "title": "沙中黄秋葵暖季气温筛选（1996—2025 年逐日格点 + 高程订正）"
+}

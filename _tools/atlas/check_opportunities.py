@@ -48,6 +48,12 @@ def main():
                 assert page.url.endswith('#' + section) and page.locator('#' + section).is_visible()
             for candidate in ('okra', 'fig', 'pool', 'grading'):
                 assert '何时停' in page.locator('#' + candidate).inner_text()
+            okra = page.locator('#okra').inner_text()
+            assert '县内零星线索' in okra
+            assert '未指明乡镇村' in okra
+            assert '日均≥15 ℃年均约 255 天' in okra
+            assert '≥25 ℃仅约 3.5 天' in okra
+            assert '不是播种深度地温' in okra
             assert '仍缺记录' in page.locator('header .note').inner_text()
             routes_text = page.locator('#routes').inner_text()
             assert '平川镇历史对照' in routes_text
