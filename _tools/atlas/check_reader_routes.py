@@ -99,6 +99,9 @@ def main():
                         assert '3,037' in body and '317,170' in body, '宾川护理补贴账缺失'
                         assert '296' in body and '30,950' in body, '宾居镇账缺失'
                         assert '跨省通办' in body and '居住证' in body, '跨省通办口径缺失'
+                        assert '108,400' in body and '34 件' in body, '宾川临时救助账缺失'
+                        assert '4,608' in body and '768' in body, '临时救助上限缺失'
+                        assert '7,000' in body and '1.52' in body, '龙口实例缺失'
                     if path == '沙中村.html':
                         assert page.locator('#labels').is_visible()
                         assert page.locator('canvas').is_visible()
