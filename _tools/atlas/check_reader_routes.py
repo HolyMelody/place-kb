@@ -61,6 +61,7 @@ def main():
                         body = page.inner_text('body')
                         assert '宾居邮政支局' in body and '12:30' in body, '邮政节点缺失'
                         assert '07:30' in body and '拖拉机站' in body, '9 路官方口径缺失'
+                        assert '不接生' in body and '3061772' in body, '卫生院能力边界缺失'
                     if path == '沙中村.html':
                         assert page.locator('#labels').is_visible()
                         assert page.locator('canvas').is_visible()
