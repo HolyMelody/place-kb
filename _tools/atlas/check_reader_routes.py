@@ -105,6 +105,9 @@ def main():
                         assert '920' in body and '360 元/车·次' in body, '殡仪馆价目缺失'
                         assert '1,000 元' in body and '火化补助' in body, '火化补助缺失'
                         assert '2,000 元/人' in body and '没有线上渠道' in body, '特困丧葬费缺失'
+                        assert '0872-7142636' in body and '金城印象天街三楼' in body, '登记窗口缺失'
+                        assert '15 个工作日' in body and '房地一体' in body, '继承公告期与房地一体缺失'
+                        assert '156 户' in body and '36 起' in body, '金牛镇执法数缺失'
                     if path == '沙中村.html':
                         assert page.locator('#labels').is_visible()
                         assert page.locator('canvas').is_visible()
