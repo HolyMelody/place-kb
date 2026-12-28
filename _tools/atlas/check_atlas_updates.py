@@ -45,9 +45,18 @@ def main():
         for section in ('#latest', '#history'):
             links = page.locator(section + ' a').evaluate_all('(links) => links.map(a => a.href)')
             assert links, section
+            seen = set()
             for href in links:
-                assert page.goto(href).ok, href
-                fragment = unquote(urlsplit(href).fragment)
+                key = (unquote(urlsplit(href).path), unquote(urlsplit(href).fragment))
+                if key in seen:
+                    continue
+                seen.add(key)
+                response = page.goto(href)
+                current = unquote(urlsplit(page.url).path)
+                assert current == key[0], (href, page.url)
+                # 同文档锚点跳转时 Playwright 返回 None，此时以落地路径为准
+                assert response is None or response.ok, href
+                fragment = key[1]
                 if fragment:
                     assert page.evaluate('(id) => Boolean(document.getElementById(id))', fragment), href
             assert page.goto(base + UPDATES).ok
