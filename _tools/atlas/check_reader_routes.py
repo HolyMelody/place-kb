@@ -93,6 +93,9 @@ def main():
                         assert '提前 3 天' in body and '提前 15 天' in body, '检疫申报时限缺失'
                         assert '5 万—10 万元' in body and '10—20 倍' in body, '私屠滥宰罚则缺失'
                         assert '48 小时内' in body and '不予理赔' in body, '无害化与理赔前提缺失'
+                        assert '0871-65749549' in body and '121 个品目' in body, '省厅电话与补贴范围缺失'
+                        assert '100%' in body and '6%' in body, '宾川核验比例缺失'
+                        assert '2 万元' in body and '10 台' in body, '报废补贴上限与台数缺失'
                     if path == '沙中村.html':
                         assert page.locator('#labels').is_visible()
                         assert page.locator('canvas').is_visible()
