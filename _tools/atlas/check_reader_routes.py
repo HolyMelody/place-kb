@@ -90,6 +90,9 @@ def main():
                         assert '2400 元' in body and '免申即享' in body, '丧葬补助与高龄津贴缺失'
                         assert '8 立方米' in body and '30 立方米' in body, '采伐两个口子缺失'
                         assert '0872-7142169' in body and '无证采伐' in body, '林草局电话与罚则缺失'
+                        assert '提前 3 天' in body and '提前 15 天' in body, '检疫申报时限缺失'
+                        assert '5 万—10 万元' in body and '10—20 倍' in body, '私屠滥宰罚则缺失'
+                        assert '48 小时内' in body and '不予理赔' in body, '无害化与理赔前提缺失'
                     if path == '沙中村.html':
                         assert page.locator('#labels').is_visible()
                         assert page.locator('canvas').is_visible()
