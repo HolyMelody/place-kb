@@ -10,8 +10,8 @@ from playwright.sync_api import sync_playwright
 ATLAS = Path(__file__).resolve().parents[2] / '人类阅读/图集'
 ROUTES = {
     '第一次来宾居': (
-        '沙中到宾居.html#road', '沙中村.html', '沙中村史与地名.html', '沙中周围的山.html', '沙中看山.html',
-        '沙中认山记录.html', '01-地形骨架.html',
+        '沙中到宾居.html#road', '沙中的钱与手续.html', '沙中村.html', '沙中村史与地名.html', '沙中周围的山.html',
+        '沙中看山.html', '沙中认山记录.html', '01-地形骨架.html',
     ),
     '回乡生活，想做点事': (
         '沙中到宾居.html#return', '07-把图连起来读.html', '09-水与流域手册.html',
@@ -51,8 +51,14 @@ def main():
                     assert unquote(dest.path).endswith('/' + path) and unquote(dest.fragment) == fragment
                     if fragment:
                         assert page.locator('#' + fragment).is_visible(), link
-                    if path in ('沙中到宾居.html', '沙中村史与地名.html', '卖菜算账.html', '沙中田间用水.html', '宾川病虫草害.html', '宾居冬早小葱.html', '宾居种植与卖货机会.html'):
+                    if path in ('沙中到宾居.html', '沙中的钱与手续.html', '沙中村史与地名.html', '卖菜算账.html', '沙中田间用水.html', '宾川病虫草害.html', '宾居冬早小葱.html', '宾居种植与卖货机会.html'):
                         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+                    if path == '沙中的钱与手续.html':
+                        body = page.inner_text('body')
+                        assert '317,170' in body and '30,950' in body, '残疾两项补贴全县对宾居缺失'
+                        assert '108,400' in body and '23,000' in body, '临时救助乡镇分布缺失'
+                        assert '920' in body and '1,120' in body, '殡葬三情形缺失'
+                        assert '7 日' in body and '150 平方米' in body, '宅基地时限与面积缺失'
                     if path == '沙中到宾居.html' and fragment == 'water':
                         body = page.inner_text('body')
                         assert '镇属公司' in body and '村集体' in body, '饮水口径缺失'
