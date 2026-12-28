@@ -76,6 +76,7 @@ def main():
                         assert '乡村清洁条例' in body and '一事一议' in body, '保洁费口径缺失'
                         assert '7326783' in body and '7143850' in body, '供电口径缺失'
                         assert '50 亩以下' in body and '发包方备案' in body, '土地流转口径缺失'
+                        assert 'C 级或 D 级危房' in body and '建新必须拆旧' in body, '危房改造口径缺失'
                         assert '二倍工资' in body and '7140122' in body, '欠薪维权口径缺失'
                         assert '500 元' in body and '7143128' in body, '医保报销口径缺失'
                         assert '7370398' in body and '先付后补' in body, '殡葬办理口径缺失'
