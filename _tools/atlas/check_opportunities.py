@@ -55,6 +55,10 @@ def main():
             assert '≥25 ℃仅约 3.5 天' in okra
             assert '不是播种深度地温' in okra
             assert '仍缺记录' in page.locator('header .note').inner_text()
+            known = page.locator('#known').inner_text()
+            assert '脆蜜金柑' in known
+            assert '宾居社区一处 113 亩' in known
+            assert '不等于已投产或对外收购' in known
             fig = page.locator('#fig').inner_text()
             assert '县内已有种植，沙中待核' in fig
             assert '州城镇' in fig and '金牛镇' in fig
