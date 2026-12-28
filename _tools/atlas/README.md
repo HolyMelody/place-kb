@@ -90,7 +90,7 @@ py -3 _tools/atlas/publish_atlas.py <待发布提交> --publish-from <现行线�
 
 `verify_climate.py` 从现有缓存复算，默认生成 `C:\tmp\geo\climate_verified.json`。主格点有 1996—2025 年逐日资料和 2023—2025 年逐时风资料。正文引用的 5—10 月降水占比为 89.7%。气候手册校验使用同一套缓存。住宅日照校验从镇址太阳几何和月辐射参考数据复算。田间用水、卖菜算账各自是一份自包含 HTML，保存后可以离线打开。
 
-`okra_season.py` 复用同一套逐日缓存和校验，按 1667 m（沙中代表点）与 1535 m（镇政府基准）复算暖季气温指标；运行 `py -3 _tools/atlas/okra_season.py --out _tools/atlas/okra_season_result.json`。结果是格点气温加高程订正的筛查，不是地温或地块实测。
+`okra_season.py` 复用同一套逐日缓存和校验，按 1667 m（沙中代表点）与 1535 m（镇政府基准）复算暖季气温指标；运行 `py -3 _tools/atlas/okra_season.py --out _tools/atlas/okra_season_result.json`。结果是格点气温加高程订正的筛查，不是地温或地块实测。5 日滑动窗口在年初可少于 5 日（按实际天数），最长段同长时取先出现的一段；低温与高温极端统计同样使用经同一高程公式订正的日最低、日最高气温；≤2 ℃ 仅为低温代理指标，`last_spring_tmin_le_2_date` 只统计 1—6 月窗口，不能据此判定实际霜期。
 
 Python 3 + numpy / matplotlib / Pillow。中文字体用系统自带 Microsoft YaHei（`mapkit.py` 里设）。
 工作目录默认 `C:\tmp\geo`（脚本里写死 `G = r"C:\tmp\geo"`），换机器时改这一行。

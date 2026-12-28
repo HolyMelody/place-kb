@@ -54,6 +54,8 @@ def main():
             assert '日均≥15 ℃年均约 255 天' in okra
             assert '≥25 ℃仅约 3.5 天' in okra
             assert '不是播种深度地温' in okra
+            assert '不是同一指标' in okra
+            assert '叙事线索' in okra
             assert '仍缺记录' in page.locator('header .note').inner_text()
             known = page.locator('#known').inner_text()
             assert '脆蜜金柑' in known
