@@ -51,6 +51,8 @@ py -3 _tools/atlas/qa_atlas.py
 py -3 _tools/atlas/check_village.py
 py -3 _tools/atlas/check_map_volumes.py
 py -3 _tools/atlas/check_reader_routes.py
+py -3 _tools/atlas/check_atlas_updates.py
+py -3 _tools/atlas/check_batch_ledger.py
 py -3 _tools/atlas/check_river.py
 py -3 _tools/atlas/check_field_handbooks.py
 py -3 _tools/atlas/check_walking_forms.py
@@ -65,6 +67,12 @@ py -3 _tools/atlas/check_onion_case.py
 py -3 _tools/atlas/publish_atlas.py <现行线上提交>
 py -3 _tools/atlas/publish_atlas.py <待发布提交> --publish-from <现行线上提交>
 ```
+
+## 图集更新记录
+
+每次发布读者可见的内容时，按北京时间填本批日期，同时更新首页和《宾川的水》的 `#updates` 和《图集更新记录》的 `#latest-date`。日内多批按页面顺序区分。把上一批摘要移入 `#history` 顶部，在 `#latest` 列实际改动、可复查的页面锚点和仍待核的事实。天气数据刷新沿用天气页自己的时间。内部提交和验证日志写在 [progress.md](../../progress.md)。
+
+`check_atlas_updates.py` 支持 `--base URL`。发布前跑本地文件，发布后跑线上，核三处日期、两处入口、改动及历史链接和手机排版。若上一批的页面锚点变化，同步修正记录里的链接。
 
 ## 宾川的水
 

@@ -31,12 +31,13 @@ def main():
             page.set_viewport_size({'width': width, 'height': 800})
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
             assert page.get_by_role('rowheader').count() == 14
+            assert page.locator('#evidence').is_visible()
         with pymupdf.open(stream=page.pdf(prefer_css_page_size=True), filetype='pdf') as doc:
             assert len(doc) == 1, len(doc)
             assert abs(doc[0].rect.width - 595.3) < 2 and abs(doc[0].rect.height - 841.9) < 2
             content = ''.join(doc[0].get_text().split())
             for part in ('批号', '采收净重', '巡田及用水', '途中损耗', '各等级结算净重', '磅单编号',
-                         '每笔到账', '对账日', '全成本', '未经同意'):
+                         '每笔到账', '对账日', '全成本', '同一批号', '成交和到账凭据', '未经同意'):
                 assert part in content, part
         browser.close()
     print('PASS: three entrances, three widths, no scripts or additional requests, 14 fields, one A4 page')
