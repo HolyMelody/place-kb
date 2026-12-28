@@ -74,6 +74,11 @@ def main():
             assert '宏源基地所属乡镇待核' in fig
             assert '沙中、宾居仍无正文' in fig
             assert '不是同批实据' in fig
+            weather = page.locator('#weather').inner_text()
+            assert '0872-7142722' in weather
+            assert '42 万元' in weather
+            assert '逆温暖层带' in weather
+            assert '炮点在哪' in weather
             routes_text = page.locator('#routes').inner_text()
             assert '平川镇历史对照' in routes_text
             assert '不能证明宾居或沙中现在仍接单' in routes_text
