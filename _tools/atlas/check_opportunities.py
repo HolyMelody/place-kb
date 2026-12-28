@@ -1,7 +1,7 @@
 """Verify the opportunity page's links, examples and script-free layout."""
 
 import argparse
-from decimal import Decimal as D
+from decimal import ROUND_CEILING, Decimal as D
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -15,12 +15,25 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--base', default=ATLAS.as_uri())
     base = parser.parse_args().base.rstrip('/') + '/'
-    margin = D('0.38') - D('0.08')
+    fee, variable_cost = D('0.38'), D('0.08')
+    margin = fee - variable_cost
     fixed, return_fee = D(180), D(70)
+    farmer_cap = D('0.55') - D('0.12')
+    light, full = D(450), D(800)
+
+    def fee_floor(weight, extra=D(0)):
+        return (variable_cost + (fixed + extra) / weight).quantize(D('0.01'), rounding=ROUND_CEILING)
+
     grade_net = D('0.80') * D('4.80') + D('0.15') * D('2.50') - D('0.40')
     expected = {
         'pool-even': f'{fixed / margin:.0f} 公斤',
-        'pool-return': f'亏 {return_fee + fixed - D(800) * margin:.0f} 元',
+        'pool-return': f'亏 {return_fee + fixed - full * margin:.0f} 元',
+        'pool-cap': f'{farmer_cap:.2f} 元/公斤',
+        'pool-floor-light': f'{fee_floor(light):.2f} 元/公斤',
+        'pool-floor-base': f'{fee_floor(full):.2f} 元/公斤',
+        'pool-floor-extra': f'{fee_floor(full, return_fee):.2f} 元/公斤',
+        'pool-carrier-gain': f'{full * margin - fixed:.0f} 元',
+        'pool-farmer-gain': f'{farmer_cap - fee:.2f} 元/公斤',
         'grade-net': f'{grade_net:.3f} 元/公斤',
         'grade-gain': f'{grade_net - D("3.80"):.3f} 元/公斤',
     }
@@ -39,16 +52,24 @@ def main():
             routes_text = page.locator('#routes').inner_text()
             assert '平川镇历史对照' in routes_text
             assert '不能证明宾居或沙中现在仍接单' in routes_text
+            delivery = page.locator('#delivery-evidence')
+            assert '沙中站点、可收鲜菜、收货时段、收费和赔付仍待核' in delivery.inner_text()
+            assert delivery.get_by_role('link').count() == 2
+            assert '至少两个独立出货日' in page.locator('#pool').inner_text()
+            fee_text = page.locator('#pool-fees').inner_text()
+            assert '以下是假设' in fee_text
+            assert '暂未证实沙中有配送缺口' in fee_text
             assert '假设' in page.locator('#verify .note').inner_text()
             for element_id, value in expected.items():
                 assert page.locator('#' + element_id).inner_text() == value, element_id
-            print(f'{width}px: four sections, four candidates and four values passed without scripts')
+            print(f'{width}px: four sections, four candidates, evidence labels and {len(expected)} values passed without scripts')
             page.close()
         page = browser.new_page(java_script_enabled=False)
         for origin, target in [
             ('12-农业手册.html', PAGE + '#crops'), ('沙中到宾居.html#trade', PAGE + '#routes'),
             (PAGE, '宾川病虫草害.html#record'), (PAGE, '沙中田间用水.html'),
             (PAGE, '沙中卖货问价.html'), (PAGE, '卖菜算账.html'),
+            (PAGE + '#pool', '沙中一批货实账.html'),
         ]:
             assert page.goto(base + origin).ok
             with page.expect_navigation() as navigation:
