@@ -67,6 +67,8 @@ def main():
             fig = page.locator('#fig').inner_text()
             assert '县内已有种植，沙中待核' in fig
             assert '州城镇' in fig and '金牛镇' in fig
+            assert '报道未写基地所属乡镇' in fig
+            assert '宏源基地所属乡镇待核' in fig
             assert '沙中、宾居仍无正文' in fig
             assert '不是同批实据' in fig
             routes_text = page.locator('#routes').inner_text()
