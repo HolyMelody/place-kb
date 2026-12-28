@@ -55,6 +55,11 @@ def main():
             assert '≥25 ℃仅约 3.5 天' in okra
             assert '不是播种深度地温' in okra
             assert '仍缺记录' in page.locator('header .note').inner_text()
+            fig = page.locator('#fig').inner_text()
+            assert '县内已有种植，沙中待核' in fig
+            assert '州城镇' in fig and '金牛镇' in fig
+            assert '沙中、宾居仍无正文' in fig
+            assert '不是同批实据' in fig
             routes_text = page.locator('#routes').inner_text()
             assert '平川镇历史对照' in routes_text
             assert '不能证明宾居或沙中现在仍接单' in routes_text
