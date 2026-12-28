@@ -96,6 +96,9 @@ def main():
                         assert '0871-65749549' in body and '121 个品目' in body, '省厅电话与补贴范围缺失'
                         assert '100%' in body and '6%' in body, '宾川核验比例缺失'
                         assert '2 万元' in body and '10 台' in body, '报废补贴上限与台数缺失'
+                        assert '3,037' in body and '317,170' in body, '宾川护理补贴账缺失'
+                        assert '296' in body and '30,950' in body, '宾居镇账缺失'
+                        assert '跨省通办' in body and '居住证' in body, '跨省通办口径缺失'
                     if path == '沙中村.html':
                         assert page.locator('#labels').is_visible()
                         assert page.locator('canvas').is_visible()
