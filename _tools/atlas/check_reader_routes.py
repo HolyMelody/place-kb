@@ -82,6 +82,8 @@ def main():
                         assert '7370398' in body and '先付后补' in body, '殡葬办理口径缺失'
                         assert '405,156' in body and '31,144' in body, '民政兜底发放账缺失'
                         assert '27,648' in body and '7144804' in body, '临时救助上限与救助电话缺失'
+                        assert '0.51 元/度' in body and '1561—3600' in body, '居民阶梯与多人口电价缺失'
+                        assert '暂停新增接入' in body and '0.3358' in body, '光伏承载力与上网电价缺失'
                     if path == '沙中村.html':
                         assert page.locator('#labels').is_visible()
                         assert page.locator('canvas').is_visible()
