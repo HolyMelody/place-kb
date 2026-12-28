@@ -71,6 +71,7 @@ def main():
                         assert '沙中小组' in body and '龙口村委会' in body, '村组建制层级缺失'
                         assert '龙口完小' in body and '270 余名' in body, '完小线索缺失'
                         assert '150 个' in body and '92%' in body, '物流口径缺失'
+                        assert '乡村清洁条例' in body and '一事一议' in body, '保洁费口径缺失'
                     if path == '沙中村.html':
                         assert page.locator('#labels').is_visible()
                         assert page.locator('canvas').is_visible()
