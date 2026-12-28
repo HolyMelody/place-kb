@@ -80,6 +80,8 @@ def main():
                         assert '二倍工资' in body and '7140122' in body, '欠薪维权口径缺失'
                         assert '500 元' in body and '7143128' in body, '医保报销口径缺失'
                         assert '7370398' in body and '先付后补' in body, '殡葬办理口径缺失'
+                        assert '405,156' in body and '31,144' in body, '民政兜底发放账缺失'
+                        assert '27,648' in body and '7144804' in body, '临时救助上限与救助电话缺失'
                     if path == '沙中村.html':
                         assert page.locator('#labels').is_visible()
                         assert page.locator('canvas').is_visible()
