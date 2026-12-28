@@ -86,6 +86,8 @@ def main():
                         assert '暂停新增接入' in body and '0.3358' in body, '光伏承载力与上网电价缺失'
                         assert '不低于 5000 元/年' in body and '400 万元' in body, '雨露计划口径缺失'
                         assert '住不住校差一倍' in body and '1250' in body, '义务教育两档差额缺失'
+                        assert '236 元/月' in body and '1305 元/月' in body, '养老算例缺失'
+                        assert '2400 元' in body and '免申即享' in body, '丧葬补助与高龄津贴缺失'
                     if path == '沙中村.html':
                         assert page.locator('#labels').is_visible()
                         assert page.locator('canvas').is_visible()
