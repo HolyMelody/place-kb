@@ -1,0 +1,98 @@
+{
+ "aoi": {
+  "lon0": 100.449,
+  "lat0": 25.674,
+  "lon1": 100.52,
+  "lat1": 25.714
+ },
+ "overpass": {
+  "http": 200,
+  "bytes": 18516,
+  "sha256": "5c3082a6d296c7918805c6fa3234214d2dd45b87e7a69c5253510985a7ae9a33",
+  "elements": 110,
+  "top_tags": {
+   "highway:unclassified": 53,
+   "highway:track": 33,
+   "highway:residential": 7,
+   "highway:secondary": 4,
+   "highway:primary": 3,
+   "place:village": 2,
+   "place:hamlet": 2,
+   "waterway:stream": 2,
+   "highway:secondary_link": 2,
+   "place:town": 1,
+   "highway:footway": 1
+  }
+ },
+ "dem_tiles": {
+  "zoom": 13,
+  "count": 6,
+  "tiles": [
+   {
+    "z": 13,
+    "x": 6381,
+    "y": 3490,
+    "http": 200,
+    "bytes": 41689
+   },
+   {
+    "z": 13,
+    "x": 6382,
+    "y": 3490,
+    "http": 200,
+    "bytes": 34044
+   },
+   {
+    "z": 13,
+    "x": 6383,
+    "y": 3490,
+    "http": 200,
+    "bytes": 27188
+   },
+   {
+    "z": 13,
+    "x": 6381,
+    "y": 3491,
+    "http": 200,
+    "bytes": 41940
+   },
+   {
+    "z": 13,
+    "x": 6382,
+    "y": 3491,
+    "http": 200,
+    "bytes": 42300
+   },
+   {
+    "z": 13,
+    "x": 6383,
+    "y": 3491,
+    "http": 200,
+    "bytes": 32216
+   }
+  ]
+ },
+ "dem_sand": {
+  "shape": [
+   259,
+   414
+  ],
+  "min_m": 1522.0,
+  "max_m": 2254.0,
+  "mean_m": 1681.5
+ },
+ "dem_cached": {
+  "cached_shape": [
+   129,
+   207
+  ],
+  "cached_min_m": 1520.0,
+  "cached_max_m": 2251.0,
+  "cached_mean_m": 1678.7,
+  "mean_gap_vs_fresh_m": -2.78
+ },
+ "sources": {
+  "osm": "https://overpass-api.de/api/interpreter (ODbL, © OpenStreetMap contributors)",
+  "dem": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
+ }
+}

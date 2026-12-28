@@ -329,6 +329,19 @@
 - 续跑检查点：当前批次为批次十四（供应中心冷库、越析印象集市与街天线索），已改四份底稿/页面与进度，未提交；下一条可执行动作为 `git add` 这 5 个文件并提交；验证状态为三链接 200、静态与两套浏览器检查通过；无在途命令。
 - 下一步：待 Codex 独立验收本批；批次六至十三仍待验收。发布需另行授权，当前不部署。
 
+## 2026-12-28 · GeoD 实测落卡：能替我们下数据，但不替我们判断
+
+- 主题：用户转来"GeoD 完全免费开源、OSM/Overpass/XYZ 都能下"的说法，要判定对我们的地图有没有用。结论：**对"取数据"这一段有用，对"判断能不能用"没有帮助**，据此落一份实测卡，并顺手把沙中 AOI 的数据复现跑通。
+- 核实：`gaopengbin/geo-downloader` 与 `gaopengbin/geod-global` 是两个项目——前者 **MIT**、Rust、**599 星**、2026-12-28T03:22:36Z 推送；后者 **GPL-3.0**、67 星。用户看到的"508 星"是旧数。最新版本 `v3.6.33`（2026-12-27），Windows 安装包 `GeoDownloader_3.6.33_windows_x64-setup.exe` **10,893,361 字节**，SHA-256 `c2bddb41…af55e3` 与官方 `SHA256SUMS.txt` 逐字一致；静默安装到 `C:\Users\xyh\AppData\Local\GeoDownloader\geo-downloader.exe`（40,534,016 字节、FileVersion 3.6.33），启动进程 pid 48820、窗口标题 `GeoDownloader`、占用 53.6 MB。
+- README 原文口径（这是判定的关键）：OSM 标准底图**只用于交互预览**，README 自己写明 OpenStreetMap 瓦片服务器**不允许批量抓取、预取或离线下载**，并给了 OSMF Tile Usage Policy；内置 ArcGIS、天地图、Carto、高德等配置（天地图／Cesium Ion／Google 需 Token 与代理）；DEM 多源（COP30／SRTM）；3D Tiles 支持 Cesium Ion、Google 与自定义 URL；**MIT 只是代码许可，第三方地图与数据仍受各自条款**。
+- AOI 复现（不靠 GUI）：新增 `_tools/atlas/geod_aoi_check.py`，AOI 与 `人类阅读/_tools/build-tiles.py` 的 05-shazhong 同口径（100.4490—100.5200 E / 25.6740—25.7140 N）。Overpass 查询 HTTP **200**、**18,516 字节**、sha256 `5c3082a6…7ae9a33`、**110 个要素**（highway:unclassified 53、track 33、residential 7、secondary 4、primary 3，place:village 2、hamlet 2，**waterway:stream 仅 2 条**）；Terrarium **z13 共 6 片**全部 200。
+- 高程对账：沙中 AOI 最低 **1522.0 m**、最高 **2254.0 m**、均值 **1681.5 m**（259×414 格）；库里 `C:\tmp\geo\vol3\dem30.npy` 同 AOI 抽样（z12，129×207）为 1520.0／2251.0／1678.7，**均值差 −2.78 m**——同源 Terrarium、仅分辨率不同，量级对得上。换 COP30 必须重新对账，不能平移。
+- 判定：三条用法（证据固定快照、DEM 对账、断网离线包），四个坑（MIT≠数据许可、灰色图源别碰、GeoTIFF／3D Tiles 体积不进 git、工具只负责下不负责分析）。图集是静态 HTML + SVG，**不需要 3D Tiles**。
+- 改动：新增 `_tools/atlas/2026_GeoD工具实测.md`、`_tools/atlas/geod_aoi_check.py`、`_tools/atlas/geod_aoi_check_result.json`；本批**未改读者页，故不发布**。
+- 未验证项：COP30 与 SRTM 在本 AOI 的实际差值（需 GUI 下 GeoTIFF 后读，未做，不写数字）；3D Tiles 离线包体积；天地图 Token 申请与配额；GeoD 是否长期留在本机（已装、已启动一次，卸载器在同目录 `uninstall.exe`）。
+- 续跑检查点：本批 3 文件未提交前为未跟踪状态，提交后无在途命令；下一条可执行动作见"下一步"。
+- 下一步：待 Codex 验收；若要长期用，再决定是否保留安装并固定一份离线底图快照（只放 `C:\tmp\geo`，不进 git）。
+
 ## 2026-12-28 · 医保报销、欠薪维权、殡葬办理：三份底稿一起立册，集镇页加三张卡
 
 - 主题：把"看病能报多少""被欠工钱找谁""家里有人过世先办哪一步"这三件在村里真会撞上的事，各立一份可追原文的口径册，并在集镇指南各开一张卡。起始 `main` 为 `9aa2d6f`；8 个归属未确认改动、`roadmap.md` 治理改动与旧未跟踪文件原样保留。
@@ -679,6 +692,7 @@
 - 下一步：待 Codex 独立验收本批；批次六至十四仍待验收。发布需另行授权，当前不部署。
 
 ## 待 Codex 验收
+- 批次三十四：GeoD 工具实测卡与沙中 AOI 复现。基线 `aa5bde4`；专属文件为新增 `_tools/atlas/2026_GeoD工具实测.md`、`_tools/atlas/geod_aoi_check.py`、`_tools/atlas/geod_aoi_check_result.json`，另加 `progress.md`。验收证据：安装包 SHA-256 与官方 SHA256SUMS 一致；Overpass HTTP 200／18,516 字节／110 要素；Terrarium z13 六片全 200；沙中 AOI 1522.0—2254.0 m、均值 1681.5，旧缓存均值差 −2.78 m；未改读者页故未发布。
 - 批次三十三：医保报销、欠薪维权、殡葬办理三份底稿立册并入页。基线 `9aa2d6f`；专属文件为新增 `05-行政/办事流程/2026_城乡居民医保与就医报销口径.md`、`2026_务工用工与欠薪维权口径.md`、`2026_殡葬与身后事办理口径.md`，改 `人类阅读/图集/沙中到宾居.html`、`_tools/atlas/check_reader_routes.py`、`人类阅读/图集/index.html`、`人类阅读/图集/宾川的水.html`、`人类阅读/图集/图集更新记录.html`，另加 `progress.md`、`接力.md`。验收证据：63 条唯一来源 URL 实测 61 条 200、1 条 403 已换用内置抓取取全文并注明、1 条瞬时超时复测 200；`qa_atlas.py` 0 错误；`check_reader_routes.py` 两档视口通过；发布 `HTTP verification: 96/96`。
 - 批次三十二：土地流转与合同签订口径。基线 `6188d29`；专属文件为新增 `05-行政/办事流程/2026_土地流转与合同签订口径.md`、`人类阅读/图集/沙中到宾居.html`、`_tools/atlas/check_reader_routes.py`、`人类阅读/图集/index.html`、`人类阅读/图集/宾川的水.html`、`人类阅读/图集/图集更新记录.html`、`progress.md`。验收证据：农业农村部 2021 年第 1 号令条文用内置抓取取到并可逐条回查；云南 7 部门办法 HTTP 200、正文 6649 字，四档亩数与升级规则可核；省级指南 HTTP 200、正文 3308 字，核到期限不得超过承包期剩余期限；页面卡已写"50 亩以下／发包方备案"；`qa_atlas.py` 0 错误、`check_reader_routes.py` 390/1200 通过（#road 两条新断言）、`check_atlas_updates.py` PASS；差异不含 8 个归属未确认改动、`roadmap.md` 治理改动及旧未跟踪文件。
 - 批次三十一：农业保险口径。基线 `ec145a3`；专属文件为新增 `03-产业/其他/2026_农业保险口径.md`、`人类阅读/图集/宾居种植与卖货机会.html`、`_tools/atlas/check_opportunities.py`、`人类阅读/图集/index.html`、`人类阅读/图集/宾川的水.html`、`人类阅读/图集/图集更新记录.html`、`progress.md`。验收证据：农业农村部清单 urllib 200 核到 16 个大宗与 45%／50%／完全成本全国实施／以奖代补；ccgp 公告用内置抓取取到“（宾川县）四标段”原文与一采三年；中标表格错位处已明标不填机构与金额；核桃险数字来自转载稿并已标第三方、条款以保单与备案为准；葡萄柑橘小葱大蒜不在 16 个大宗已写进页面与底稿；`qa_atlas.py` 0 错误、`check_opportunities.py` 三宽度通过（含 #insurance 四条断言）、`check_reader_routes.py` 390/1200 通过、`check_atlas_updates.py` PASS；差异不含 8 个归属未确认改动、`roadmap.md` 治理改动及旧未跟踪文件。
