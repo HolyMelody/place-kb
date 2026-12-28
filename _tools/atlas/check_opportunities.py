@@ -36,6 +36,9 @@ def main():
             for candidate in ('okra', 'fig', 'pool', 'grading'):
                 assert '何时停' in page.locator('#' + candidate).inner_text()
             assert '仍缺记录' in page.locator('header .note').inner_text()
+            routes_text = page.locator('#routes').inner_text()
+            assert '平川镇历史对照' in routes_text
+            assert '不能证明宾居或沙中现在仍接单' in routes_text
             assert '假设' in page.locator('#verify .note').inner_text()
             for element_id, value in expected.items():
                 assert page.locator('#' + element_id).inner_text() == value, element_id

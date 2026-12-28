@@ -28,7 +28,12 @@ def main():
                 assert page.url.endswith("#" + name)
                 assert page.locator("#" + name).is_visible()
             assert page.locator("#record .sheet li").count() == 10
-            assert page.locator("#local article a").count() == 4
+            assert page.locator("#local article a").count() == 7
+            local_text = page.locator("#local").inner_text()
+            assert "宾居镇的生产和技术服务记录" in local_text
+            assert "县级检测追查入口" in local_text
+            assert "县内历史供应链对照" in local_text
+            assert "不能证明宾居或沙中当前可接单" in local_text
             assert page.locator("#compare article").count() == 5
             assert "没有证实它们在沙中发生" in page.locator("#compare .note").inner_text()
             assert page.locator('#spray a[href*="chinapesticide.org.cn"]').is_visible()
