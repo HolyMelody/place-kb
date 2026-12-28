@@ -53,6 +53,9 @@ def main():
                         assert page.locator('#' + fragment).is_visible(), link
                     if path in ('沙中到宾居.html', '沙中村史与地名.html', '卖菜算账.html', '沙中田间用水.html', '宾川病虫草害.html', '宾居冬早小葱.html', '宾居种植与卖货机会.html'):
                         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+                    if path == '沙中到宾居.html' and fragment == 'trade':
+                        body = page.inner_text('body')
+                        assert '星期二' in body and '烟火集市' in body, '街天提示缺失'
                     if path == '沙中村.html':
                         assert page.locator('#labels').is_visible()
                         assert page.locator('canvas').is_visible()
