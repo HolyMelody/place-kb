@@ -2,7 +2,7 @@
 
 import argparse
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 
 from playwright.sync_api import sync_playwright
 
@@ -123,6 +123,16 @@ def main():
                 response = page.goto(base + name)
                 assert response and response.ok, (name, response)
                 assert page.evaluate('Promise.all([...document.images].map(img => img.decode())).then(() => true)'), name
+            response = page.goto(base + quote('沙中村旁的河.html'))
+            assert response and response.ok, response
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+            assert page.locator('#flow').is_visible() and page.locator('#flow svg.flow').is_visible()
+            assert page.locator('#flow svg.flow').bounding_box()['width'] > 240
+            river = page.inner_text('body')
+            assert '297.016' in river and '391,642' in river, '汇水与累积数字缺失'
+            assert '150 格' in river and '58 段' in river, '阈值与河段数缺失'
+            assert '828×778' in river and '27.87×30.69' in river, '格网口径缺失'
+            assert '粒子方向 ≠ 流速' in river and '格网累加值' in river, '两条误读提示缺失'
             assert not errors, errors
             print(f'{width}px: three reader entrances, {sum(map(len, ROUTES.values()))} links and both water pages passed')
             page.close()

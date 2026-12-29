@@ -6,6 +6,64 @@
 <meta name="description" content="沙中村旁的宾居河，天然上游、洱海和金沙江来水、沿途汇水与下游去向。">
 <title>沙中村旁这条河 · 宾川的水</title>
 <link rel="stylesheet" href="atlas-water.css">
+<style>
+#flow figure{margin:14px 0}
+#flow .flow{display:block;width:100%;height:auto;background:var(--panel);border:1px solid var(--rule);border-radius:7px}
+#flow .flow text{font:12px/1 system-ui,"Microsoft YaHei",sans-serif;fill:var(--muted)}
+#flow .flow .lbl{fill:var(--green);font-weight:650}
+#flow .catch{fill:#cfe3d6;stroke:#8fb3a2;stroke-width:1.5}
+#flow .river{fill:none;stroke:var(--river);stroke-width:3.4;stroke-linecap:round}
+#flow .sang{fill:none;stroke:#4a93ad;stroke-width:2.4;stroke-dasharray:7 6}
+#flow .gully{fill:none;stroke:#7ba49a;stroke-width:1.6;stroke-dasharray:5 9;stroke-linecap:round}
+#flow .canal{fill:none;stroke:#a5753d;stroke-width:2.6;stroke-dasharray:8 8;stroke-linecap:round}
+#flow .field{fill:#e9f0d8;stroke:#a5753d;stroke-width:1.2}
+#flow .place{fill:#fffefa;stroke:var(--green);stroke-width:2}
+#flow .rain line{stroke:#7fa9c4;stroke-width:2;stroke-linecap:round}
+#flow .rain{animation:p1 12s linear infinite}
+#flow .rain line{animation:rdrop 1.6s linear infinite}
+#flow .rain line:nth-child(3n+2){animation-delay:-.5s}
+#flow .rain line:nth-child(3n){animation-delay:-1s}
+#flow .soak{animation:soak 12s linear infinite}
+#flow .gullies{animation:p2 12s linear infinite}
+#flow .gully{animation:flowdash 1.1s linear infinite}
+#flow .gully:nth-child(2n){animation-delay:-.35s}
+#flow .gully:nth-child(3n){animation-delay:-.7s}
+#flow .mainflow{animation:p23 12s linear infinite}
+#flow .rflow{fill:none;stroke:#9fc4d4;stroke-width:2.2;stroke-dasharray:11 15;stroke-linecap:round;animation:flowdash 1.5s linear infinite}
+#flow .canals,#flow .fields{animation:p3 12s linear infinite}
+#flow .canal{animation:flowdash .9s linear infinite}
+#flow .canals .canal:nth-child(2){animation-delay:-.4s}
+#flow .track{position:relative;height:6px;margin:12px 0 4px;background:var(--soft);border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+#flow .track .fill{display:block;height:100%;width:0;background:linear-gradient(90deg,#7fa9c4,#7ba49a,#a5753d);animation:fillbar 12s linear infinite}
+#flow .phases{display:flex;gap:6px;justify-content:space-between;font-size:.82rem;color:var(--muted);margin:0 0 6px}
+#flow .phases span{flex:1 1 0;min-width:0;text-align:center;padding:3px 2px;border:1px solid var(--rule);border-radius:4px;background:var(--panel);overflow-wrap:anywhere}
+#flow .phases .p1{animation:lit1 12s linear infinite}
+#flow .phases .p2{animation:lit2 12s linear infinite}
+#flow .phases .p3{animation:lit3 12s linear infinite}
+#flow .src,#flow .cal,#flow .mis{margin:8px 0 0;padding:9px 12px;border-left:3px solid var(--rule);background:var(--panel);font-size:.9rem;border-radius:0 6px 6px 0}
+#flow .src{border-left-color:var(--river)}
+#flow .cal{border-left-color:var(--green)}
+#flow .mis{border-left-color:#a5753d;background:var(--warm)}
+#flow .src b,#flow .cal b,#flow .mis b{color:var(--green)}
+@keyframes rdrop{0%{transform:translateY(-7px);opacity:0}25%{opacity:1}100%{transform:translateY(11px);opacity:0}}
+@keyframes flowdash{to{stroke-dashoffset:-64}}
+@keyframes soak{0%{fill-opacity:.2}18%{fill-opacity:.5}38%{fill-opacity:.28}100%{fill-opacity:.28}}
+@keyframes fillbar{from{width:0}to{width:100%}}
+@keyframes p1{0%{opacity:0}2%{opacity:1}29%{opacity:1}33%{opacity:0}100%{opacity:0}}
+@keyframes p2{0%{opacity:0}33%{opacity:0}37%{opacity:1}61%{opacity:1}65%{opacity:0}100%{opacity:0}}
+@keyframes p23{0%{opacity:0}33%{opacity:0}37%{opacity:1}94%{opacity:1}98%{opacity:0}100%{opacity:0}}
+@keyframes p3{0%{opacity:0}63%{opacity:0}67%{opacity:1}92%{opacity:1}96%{opacity:0}100%{opacity:0}}
+@keyframes lit1{0%{background:#dbe9f2}30%{background:#dbe9f2}34%{background:var(--panel)}100%{background:var(--panel)}}
+@keyframes lit2{0%{background:var(--panel)}35%{background:var(--panel)}38%{background:#e2efe4}62%{background:#e2efe4}66%{background:var(--panel)}100%{background:var(--panel)}}
+@keyframes lit3{0%{background:var(--panel)}65%{background:var(--panel)}68%{background:#f4e7d2}92%{background:#f4e7d2}96%{background:var(--panel)}100%{background:var(--panel)}}
+@media (prefers-reduced-motion:reduce){
+#flow .flow *,#flow .track .fill,#flow .phases span{animation:none!important}
+#flow .rain{opacity:0}
+#flow .gullies,#flow .mainflow,#flow .canals,#flow .fields{opacity:1}
+#flow .catch{fill-opacity:.28}
+#flow .track .fill{width:100%}
+}
+</style>
 </head>
 <body>
 <main>
@@ -14,7 +72,7 @@
 <p class="kicker">沿着沙中村旁的河追水</p>
 <h1>沙中村旁这条河</h1>
 <p class="lead">你说的“龙河”，从位置和河道走向看，最吻合公开资料里的<strong>宾居河</strong>。这条河接山沟里的水，也可能接调来的水。流过沙中以后，它先入桑园河，最后到金沙江。</p>
-<nav class="localnav" aria-label="本页目录"><a href="#name">认河</a><a href="#origins">三路来水</a><a href="#water-check">五项核对</a><a href="#along">沿河地图</a><a href="#model">12 处候选沟口</a><a href="#places">沿途哪些地方汇水</a><a href="#access">村边桥位</a><a href="#field">怎么现场核实</a><a href="#sources">资料原文</a></nav>
+<nav class="localnav" aria-label="本页目录"><a href="#name">认河</a><a href="#origins">三路来水</a><a href="#water-check">五项核对</a><a href="#along">沿河地图</a><a href="#model">12 处候选沟口</a><a href="#places">沿途哪些地方汇水</a><a href="#flow">看水怎么走</a><a href="#access">村边桥位</a><a href="#field">怎么现场核实</a><a href="#sources">资料原文</a></nav>
 </header>
 <section id="name">
 <h2>先认河，再认“龙河”这个名字</h2>
@@ -104,6 +162,57 @@
 </article>
 <p class="quiet">这些分区按地形和既有河网推算。一个地名点不能代表全村边界、供水范围或某块田的真实排水。大小沟的正式名称、村内渠线、田埂和闸涵仍需核实。未对应到地名点的分区也会汇水，底图村点有缺漏。</p>
 </section>
+<section id="flow">
+<h2>看水怎么走：降雨、汇流、取水三段动画</h2>
+<p>这张图把同一段河道和它的汇水范围叠在一起，<strong>12 秒一轮循环</strong>演三段：<strong>① 降雨</strong>打在坡面上，<strong>② 汇流</strong>由十二条候选沟把水送进小河，<strong>③ 取水</strong>在沙中村旁从河里分水进田。动的是"水往哪边走"，不是"水走多快"。图上深绿编号对应上面<a href="#model">候选沟口清单</a>，十二条沟的位置按汇水点排，不是实测沟线。</p>
+<figure class="flowfig">
+<svg class="flow" viewBox="0 0 720 340" role="img" aria-labelledby="flow-t flow-d">
+<title id="flow-t">宾居河—沙中段汇水范围与三阶段流向示意</title>
+<desc id="flow-d">第一段雨落在坡面上，第二段十二条沟向小河汇流，第三段沙中村旁两条渠从河里取水进田。范围由 30 米格网模型算出，箭头和粒子只表示方向。</desc>
+<rect x="0" y="0" width="720" height="340" fill="#fffefa"/>
+<path class="catch soak" d="M58,198 C40,148 66,92 118,62 C168,33 246,28 306,46 C356,61 402,38 452,50 C504,63 524,38 574,50 C636,65 692,108 688,158 C684,196 622,208 562,202 C482,193 420,208 340,202 C262,195 138,216 58,198 Z"/>
+<g class="rain" aria-hidden="true">
+<line x1="95" y1="80" x2="95" y2="90"/><line x1="140" y1="58" x2="140" y2="68"/><line x1="190" y1="46" x2="190" y2="56"/>
+<line x1="250" y1="42" x2="250" y2="52"/><line x1="310" y1="60" x2="310" y2="70"/><line x1="365" y1="74" x2="365" y2="84"/>
+<line x1="420" y1="60" x2="420" y2="70"/><line x1="470" y1="68" x2="470" y2="78"/><line x1="520" y1="62" x2="520" y2="72"/>
+<line x1="575" y1="76" x2="575" y2="86"/><line x1="620" y1="94" x2="620" y2="104"/><line x1="660" y1="122" x2="660" y2="132"/>
+</g>
+<g class="gullies" aria-hidden="true">
+<path class="gully" d="M120,92 L128,204"/><path class="gully" d="M176,72 L186,212"/>
+<path class="gully" d="M238,62 L246,216"/><path class="gully" d="M296,96 L302,216"/>
+<path class="gully" d="M350,78 L354,210"/><path class="gully" d="M402,104 L406,213"/>
+<path class="gully" d="M452,86 L460,212"/><path class="gully" d="M508,108 L514,212"/>
+<path class="gully" d="M556,94 L560,208"/><path class="gully" d="M606,122 L610,202"/>
+<path class="gully" d="M648,100 L652,198"/><path class="gully" d="M676,152 L680,196"/>
+</g>
+<path class="sang" d="M702,194 C696,150 690,110 684,74"/>
+<path class="river" d="M18,222 C110,210 190,234 292,216 C392,198 462,228 556,208 C618,196 668,202 702,194"/>
+<g class="mainflow" aria-hidden="true">
+<path class="rflow" d="M18,222 C110,210 190,234 292,216 C392,198 462,228 556,208 C618,196 668,202 702,194"/>
+</g>
+<g class="canals" aria-hidden="true">
+<path class="canal" d="M300,218 C296,246 286,262 280,290"/>
+<path class="canal" d="M322,214 C330,244 342,260 352,286"/>
+</g>
+<g class="fields" aria-hidden="true">
+<rect class="field" x="250" y="288" width="92" height="44" rx="4"/>
+<rect class="field" x="358" y="284" width="86" height="46" rx="4"/>
+</g>
+<circle class="place" cx="300" cy="216" r="4.5"/><text class="lbl" x="306" y="234">沙中</text>
+<circle class="place" cx="560" cy="208" r="4.5"/><text class="lbl" x="566" y="226">龙口</text>
+<text x="612" y="66">桑园河</text>
+<text class="lbl" x="30" y="238">宾居河</text>
+<text x="20" y="30">示意，非比例尺；北朝上</text>
+</svg>
+<div class="track" aria-hidden="true"><span class="fill"></span></div>
+<div class="phases" aria-hidden="true"><span class="p1">① 降雨</span><span class="p2">② 汇流</span><span class="p3">③ 沟渠取水</span></div>
+<figcaption>图四 · 宾居河—沙中段的三段示意，十二秒循环一次，循环条同时走一遍。浅绿是地形模型算出的汇水范围，深蓝是河道主链，虚线是桑园河，棕色是村旁两条取水渠，方块是田。系统开了"减少动效"时停成静帧，内容不变。</figcaption>
+</figure>
+<div class="src"><b>数源</b>：水专题的宾居河—沙中段汇水与流向模型（<code>toys/05-water/data/flow.json</code> 与同目录 <code>报告.md</code>）——DEM 为 Copernicus DEM GLO-30（COG，AWS 开放数据），瓦片 41,204,579 字节；全图格网 828×778＝644,184 格，像元 27.87×30.69 米、单格 855.41 平方米；出口 100.57125°E、25.72226°N，与正文引用的 OSM 汇口是同一点。</div>
+<div class="cal"><b>口径注</b>：面积是格网累加值，347,222 格 × 855.41 平方米＝<strong>297.016 km²</strong>，不是实测流域界线。同一出口用图集原有的 34 米 Terrarium 模型算得 <strong>234.35 km²</strong>（198,524 格），两套模型不能互换、也不能相加。累积量最大 <strong>391,642 格 ≈ 335.013 km²</strong>；把格网画成河道线的门槛是 <strong>150 格（≈0.128 km²）</strong>；全图共 <strong>58 段</strong>河道，落在本流域内的只有 <strong>1 条</strong>与出口连通。</div>
+<div class="mis"><b>容易误读</b>：① <strong>粒子方向 ≠ 流速</strong>——虚线和移动的点只说明水往哪边走，流速、流量、到达时间都没有量，真流速要在村旁断面实测；② <strong>297 km² 是格网累加值</strong>——由单格 855.41 平方米乘格数得到，会随 DEM 平滑与填洼变化（本次填洼 26,264 格、迭代 566 次、ε＝0.05 米），不能当量出来的流域面积；③ 150 格只是画河的门槛，不是"有常流水"的判据。</div>
+</section>
+
 <section id="access">
 <h2>先从哪处看沟口</h2>
 <p>以下是用开放街图道路、水道与地形模型对照得到的找路提示。每处以模型汇水点为中心查 160 米，<strong>七处都没有查到其他标绘水道</strong>。这张地图对小沟、涵洞的覆盖有限。<a href="#ref12">[12]</a></p>
